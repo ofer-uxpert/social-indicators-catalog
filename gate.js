@@ -1,6 +1,6 @@
 /* Password gate (client side). Keeps casual visitors out; the files themselves stay public. */
 (function () {
-  var HASH = 'f5d5b3575b6500bb60715b7bc2f78d81ce05ad83d1aebfaaeafe792cea4d3eb1', SALT = '6d4189de3f98febc', ITER = 250000, KEY = 'jdc-gate-v1';
+  var HASH = 'd3581b414ae2e01d432e9c5cc4746a16b681d2518899ca0b22b04a8f4ae9702c', SALT = '8e7f605448ad202a', ITER = 250000, KEY = 'jdc-gate-v1';
   try { if (localStorage.getItem(KEY) === HASH) return; } catch (e) {}
   var st = document.createElement('style');
   st.textContent = 'html:not(.jdc-ok) body>*:not(#jdc-gate){display:none!important}'
