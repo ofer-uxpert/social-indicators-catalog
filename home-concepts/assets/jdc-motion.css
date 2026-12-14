@@ -1,0 +1,41 @@
+/* jdc-motion.css — the very light motion of the Figma-language sketches (shared by every screen).
+   Rules: short (120-220ms), ease-out, a few pixels of travel at most, opacity first. Nothing moves on its own; only an interaction's result eases in.
+   Uses the individual `translate` / `scale` properties, so it never clashes with a panel's own `transform` (centred dialogs).
+   Every animation uses fill-mode `backwards` (never `both`/`forwards`): a finished opacity animation that keeps filling would leave its element as a stacking context and trap the z-index of anything inside it (this once put the filter panel under its own veil).
+   Everything sits inside no-preference: with "reduce motion" on, all of it is off. */
+:root { --mo-t: .16s; --mo-e: cubic-bezier(.2, .7, .3, 1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes mo-fade { from { opacity: 0; } }
+  @keyframes mo-drop { from { opacity: 0; translate: 0 -4px; } }
+  @keyframes mo-rise { from { opacity: 0; translate: 0 6px; scale: .985; } }
+
+  /* dropdowns and menus: fade in from 4px above */
+  .menu:not([hidden]), .cmenu:not([hidden]), .jsg:not([hidden]) { animation: mo-drop var(--mo-t) var(--mo-e) backwards; }
+  /* dialogs, the AI popup, the filter panel and the map's node card: fade in and rise 6px */
+  .dlg:not([hidden]), .jc:not([hidden]), .fpanel:not([hidden]), .npanel.is-on { animation: mo-rise .2s var(--mo-e) backwards; }
+  /* the veils behind them */
+  .scrim:not([hidden]) { animation: mo-fade .18s ease-out backwards; }
+  /* switching a tab inside a screen (list tabs, the relations sheet's tabs) */
+  .pane:not([hidden]), .plist:not([hidden]) { animation: mo-fade .18s ease-out backwards; }
+  /* rows that open under their parent (the list's components, the composition tree) and the search results' "rest" */
+  tr.lvl1:not([hidden]), tr.lvl2:not([hidden]), .ctree tr[data-parent]:not([hidden]) { animation: mo-fade .2s ease-out backwards; }
+  .res.is-reveal { animation: mo-drop .22s var(--mo-e) backwards; animation-delay: calc(var(--i, 0) * 22ms); }
+  /* the home page's two ways to start: the chosen one (domain cards, or the question field) eases in */
+  .cards:not([hidden]), .ask:not([hidden]) { animation: mo-rise .24s var(--mo-e) backwards; }
+  /* the small row-tool tooltips */
+  .ra a[data-tip]:hover::after, .ra a[data-tip]:focus-visible::after { animation: mo-fade .12s ease-out backwards; }
+
+  /* states: hover / selected / pressed ease instead of snapping */
+  tbody td, .res, .more, .rel, .use, .mi, .jsg__row, .jsg__all, .expander, .rail, .sort, .chp, .filt, .mbtn, .cbx, .cmenu label, .fg label, .jc__card, .jc__sugg {
+    transition: background-color var(--mo-t) ease, border-color var(--mo-t) ease, color var(--mo-t) ease, opacity var(--mo-t) ease;
+  }
+
+  /* the view switch (פרטים | קשרים, מפה | רשימה): moving between its two views slides the white thumb across and cross-fades the content.
+     Needs a browser with cross-document view transitions (Chrome / Edge 126+, Safari 18.2+); elsewhere the switch just changes the view, as before.
+     The screens that carry the switch opt in with `@view-transition { navigation: auto; }` in their own CSS (both ends of a navigation must opt in). */
+  .seg a[aria-current] { view-transition-name: seg-thumb; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; animation-timing-function: ease-out; }
+  ::view-transition-group(seg-thumb) { animation-duration: .26s; animation-timing-function: var(--mo-e); }
+  ::view-transition-old(seg-thumb), ::view-transition-new(seg-thumb) { animation-duration: .26s; height: 100%; }
+}

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head><meta name="robots" content="noindex, nofollow"><script src="../../gate.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תוצאות חיפוש · לפי עיצוב ה-Figma של הפרויקט</title>
+<link rel="stylesheet" href="../assets/jdc-motion.css">
+<style>
+/* S8 full search results (section 4.2): grouped by type, each section collapsible. Built on the list screen's frame (study only: the prototype is untouched).
+   Was: S2 domain map, drawn in the language of the Figma home page (study only: the prototype itself is untouched).
+   Same fonts, header, dotted canvas, white tag nodes with glowing dots and hairline connectors as figma-hero. */
+@font-face { font-family: "Afek 1.5 AAA"; font-weight: 300; src: local("Afek 1.5 AAA Light"), local("Afek1.5AAA-Light"), url("../figma-hero/fonts/Afek-1.5-AAA-Light.woff2") format("woff2"), url("../figma-hero/fonts/Afek-1.5-AAA-Light.otf") format("opentype"), url("../figma-hero/fonts/Afek-1.5-AAA-Light.ttf") format("truetype"); }
+@font-face { font-family: "Afek 1.5 AAA"; font-weight: 400; src: local("Afek 1.5 AAA Regular"), local("Afek1.5AAA-Regular"), url("../figma-hero/fonts/Afek-1.5-AAA-Regular.woff2") format("woff2"), url("../figma-hero/fonts/Afek-1.5-AAA-Regular.otf") format("opentype"), url("../figma-hero/fonts/Afek-1.5-AAA-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Afek 1.5 AAA"; font-weight: 600; src: local("Afek 1.5 AAA DemiBold"), local("Afek1.5AAA-DemiBold"), url("../figma-hero/fonts/Afek-1.5-AAA-DemiBold.woff2") format("woff2"), url("../figma-hero/fonts/Afek-1.5-AAA-DemiBold.otf") format("opentype"), url("../figma-hero/fonts/Afek-1.5-AAA-DemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Afek 1.5 AAA"; font-weight: 700; src: local("Afek 1.5 AAA Bold"), local("Afek1.5AAA-Bold"), url("../figma-hero/fonts/Afek-1.5-AAA-Bold.woff2") format("woff2"), url("../figma-hero/fonts/Afek-1.5-AAA-Bold.otf") format("opentype"), url("../figma-hero/fonts/Afek-1.5-AAA-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Mikhmoret DL 1.1 AAA"; font-weight: 300; src: local("Mikhmoret DL 1.1 AAA Light"), local("MikhmoretDL1.1AAA-Light"), url("../figma-hero/fonts/Mikhmoret-DL-1.1-AAA-Light.woff2") format("woff2"), url("../figma-hero/fonts/Mikhmoret-DL-1.1-AAA-Light.otf") format("opentype"), url("../figma-hero/fonts/Mikhmoret-DL-1.1-AAA-Light.ttf") format("truetype"); }
+@font-face { font-family: "Mikhmoret DL 1.1 AAA"; font-weight: 400; src: local("Mikhmoret DL 1.1 AAA Regular"), local("MikhmoretDL1.1AAA-Regular"), url("../figma-hero/fonts/Mikhmoret-DL-1.1-AAA-Regular.woff2") format("woff2"), url("../figma-hero/fonts/Mikhmoret-DL-1.1-AAA-Regular.otf") format("opentype"), url("../figma-hero/fonts/Mikhmoret-DL-1.1-AAA-Regular.ttf") format("truetype"); }
+:root {
+  --ground: #F6F6F6; --ink: #000; --hair: #E2E2E2; --edge: #CBCBCB; --dot: #BCBCBC;
+  --afek: "Afek 1.5 AAA", "Heebo", "Arial Hebrew", system-ui, sans-serif;
+  --mikh: "Mikhmoret DL 1.1 AAA", "Heebo", "Arial Hebrew", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { background: #fff; }
+body { font-family: var(--afek); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+body { overflow: hidden; height: 100vh; height: 100dvh; display: flex; flex-direction: column; }   /* the screen is exactly the window high; the table scrolls inside the sheet */   /* the screen is exactly the window high: header, content, footer */
+body::before { content: ""; position: fixed; top: 140px; left: 0; right: 0; bottom: 0; z-index: 0; pointer-events: none; border-radius: 50px 50px 0 0; background: var(--ground) radial-gradient(circle, var(--dot) 1px, transparent 1.25px) -3px -4px / 18px 18px; }   /* the canvas: #F6F6F6, 50px top corners, starts under the 76px header */
+.top { position: fixed; z-index: 5; top: 0; left: 0; right: 0; height: 76px; padding: 0 37px 0 32px; background: #fff; direction: ltr; display: flex; align-items: center; justify-content: space-between; }
+.nav { display: flex; align-items: center; gap: 8px; direction: rtl; height: 39px; }   /* two separate capsules: the current one filled black, the other only a hairline outline */
+.nav a { display: grid; place-items: center; height: 39px; padding: 0 24px; font-size: 18px; letter-spacing: 1.26px; white-space: nowrap; font-family: var(--mikh); font-weight: 300; background: #fff; border: 1px solid rgba(0, 0, 0, .22); border-radius: 90px; transition: border-color .2s; }
+.nav a:not([aria-current]):hover { border-color: #000; }
+.nav a[aria-current] { background: #000; border-color: #000; color: #fff; font-weight: 400; }
+.logo { display: block; width: 31.3px; height: 39px; }
+.site { display: flex; align-items: center; gap: 12px; direction: rtl; }   /* the logo and the site name, one link home */
+.site span { font-family: var(--mikh); font-weight: 400; font-size: 22px; letter-spacing: 1.4px; white-space: nowrap; }
+@media (max-width: 640px) { .site span { display: none; } }   /* phones: the bar has no room for the name */
+@media (max-width: 640px) { .top { padding: 0 12px; } .brand { gap: 10px; } .nav { gap: 6px; } .nav a { padding: 0 14px; font-size: 16px; letter-spacing: .6px; } .start { gap: 8px; } }   /* phones: a compact header that fits 360px */
+@media (max-width: 520px) { .ai { width: 39px; padding: 0; justify-content: center; } .ai span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }   /* AI button: icon only (the text stays for screen readers) */
+/* the content scrolls inside the canvas: the white header and two corner masks (the canvas's 50px top corners) hide whatever rises past its top edge */
+.top::before, .top::after { display: none; content: ""; position: absolute; top: 76px; width: 50px; height: 50px; pointer-events: none; }
+.top::before { left: 0; background: radial-gradient(circle at 100% 100%, transparent 49.5px, #fff 50px); }
+.top::after { right: 0; background: radial-gradient(circle at 0 100%, transparent 49.5px, #fff 50px); }
+.brand { display: flex; align-items: center; gap: 22px; }   /* the nav sits next to the logo, at the end of the bar */
+.start { display: flex; align-items: center; gap: 14px; }
+.ai { display: inline-flex; align-items: center; gap: 9px; height: 39px; padding: 0 18px 0 14px; background: #000; color: #fff; border-radius: 90px; font-size: 16px; white-space: nowrap; direction: rtl; transition: opacity .2s; }   /* the prototype's primary header button: ask the AI */
+.ai:hover { opacity: .8; } .ai svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.find { display: flex; align-items: center; gap: 2px; direction: rtl; width: 320px; height: 39px; padding: 0 16px; background: #fff; border: 1px solid rgba(0, 0, 0, .22); border-radius: 90px; transition: border-color .2s; }
+.find:focus-within { border-color: #000; }
+.find { transition: width .22s, padding .22s; overflow: hidden; }
+.find.is-collapsed { width: 39px; padding: 0; justify-content: center; cursor: pointer; }   /* these screens have their own search in the title bar: the header one rests as an icon and opens on click */
+.find.is-collapsed input { display: none; }
+.find.is-collapsed:hover { border-color: #000; }
+.find input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 400 17px var(--afek); letter-spacing: .4px; color: #000; padding: 0 12px 0 10px; text-overflow: clip; }   /* side padding: a letter that overhangs its box (the last one, at the left end) is no longer cut by the field */
+.find input::placeholder { color: #6E6E6E; opacity: 1; }
+.find svg { width: 18px; height: 18px; flex: none; fill: none; stroke: #000; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+/* the screen: breadcrumb row on top, the map under it, panels on the canvas */
+.s2 { position: relative; z-index: 1; padding: 140px 0 0; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.scope { position: fixed; z-index: 6; top: 76px; left: 0; right: 0; height: 64px; padding: 0 56px; background: #fff; display: flex; align-items: center; gap: 10px; direction: rtl; }   /* navigation and filters live in their own white bar, off the map background */
+.scope::before, .scope::after { content: ""; position: absolute; top: 64px; width: 50px; height: 50px; pointer-events: none; }
+.scope::before { left: 0; background: radial-gradient(circle at 100% 100%, transparent 49.5px, #fff 50px); }
+.scope::after { right: 0; background: radial-gradient(circle at 0 100%, transparent 49.5px, #fff 50px); }
+.nav2 { display: inline-flex; align-items: center; height: 40px; background: #fff; border: 1.283px solid var(--hair); border-radius: 90px; box-shadow: 0 0 30.79px rgba(0, 0, 0, .04); }   /* category navigation: ONE joined path */
+.nav2 .crumb { padding: 0 14px 0 6px; font-size: 16px; color: #0068FF; }
+.nav2 .crumb:hover { opacity: .7; }
+.nav2 .sep { width: 8px; height: 14px; flex: none; fill: none; stroke: #868686; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.xbtn { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; }
+.xbtn:hover { background: #fff; } .xbtn svg { width: 14px; height: 14px; stroke: #000; stroke-width: 1.8; stroke-linecap: round; fill: none; }
+.bsearch { display: flex; align-items: center; gap: 8px; width: 280px; flex: 0 1 auto; min-width: 190px; height: 40px; padding: 0 14px; background: #fff; border: 1px solid rgba(0, 0, 0, .22); border-radius: 90px; transition: border-color .2s; }
+.bsearch:focus-within { border-color: #000; } .bsearch svg { width: 17px; height: 17px; flex: none; fill: none; stroke: #000; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.bsearch input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 400 16px var(--afek); padding: 0 8px; text-overflow: ellipsis; }
+.bsearch input::placeholder { color: #6E6E6E; opacity: 1; }
+.gd { position: relative; width: 10px; height: 10px; flex: none; }   /* the home page's dot: two blurred ellipses (the Figma glow), here in the DOMAIN colour */
+.gd img { position: absolute; inset: -6px; width: 22px; height: 22px; max-width: none; pointer-events: none; -webkit-user-drag: none; user-select: none; }   /* the glow is a picture: the browser must never drag it as one */
+.gd.comp { margin-inline: 4px; }
+.gd.comp img { inset: auto; left: 50%; top: 50%; width: 26px; height: 24px; margin: -12px 0 0 -13px; }   /* composite indicator: three small glowing dots, the house dot's own gradient, in a triangle ("made of parts") */
+.scroll { flex: 1; min-width: 0; overflow: auto; }
+.scroll, .fpanel__body { scrollbar-width: thin; scrollbar-color: transparent transparent; transition: scrollbar-color .2s; }   /* a slim scrollbar that shows its thumb only while the pointer is over the area */
+.scroll:hover, .fpanel__body:hover { scrollbar-color: #C9C9C9 transparent; }
+@supports not (scrollbar-width: thin) {   /* older WebKit: the same slim look through the pseudo-elements (modern browsers use the two lines above) */
+  .scroll::-webkit-scrollbar, .fpanel__body::-webkit-scrollbar { width: 14px; height: 14px; }
+  .scroll::-webkit-scrollbar-track, .fpanel__body::-webkit-scrollbar-track, .scroll::-webkit-scrollbar-corner { background: transparent; }
+  .scroll::-webkit-scrollbar-thumb, .fpanel__body::-webkit-scrollbar-thumb { background: #CFCFCF; border: 4px solid #fff; border-radius: 8px; min-height: 48px; }
+  .scroll::-webkit-scrollbar-thumb:hover, .fpanel__body::-webkit-scrollbar-thumb:hover { background: #9A9A9A; }
+}
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.foot { position: relative; z-index: 2; flex: none; height: 76px; background: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 37px 0 32px; font-size: 15px; }
+.foot::before, .foot::after { content: ""; position: absolute; top: -50px; width: 50px; height: 50px; pointer-events: none; }
+.foot::before { left: 0; background: radial-gradient(circle at 100% 0, transparent 49.5px, #fff 50px); }
+.foot::after { right: 0; background: radial-gradient(circle at 0 0, transparent 49.5px, #fff 50px); }
+.foot nav { display: flex; gap: 28px; }
+.foot a:hover { opacity: .6; }
+
+/* ---------- the full search results screen (section 4.2 of the decisions) ---------- */
+.sheetwrap { position: relative; flex: 1; min-height: 0; display: flex; padding: 20px 76px 20px; }   /* the sheet starts under the title row, as on the list and node screens */
+.panel { position: relative; background: #fff; border: 1.283px solid var(--hair); border-radius: 15.6px; box-shadow: 0 0 30.79px rgba(0, 0, 0, .04); }
+.scope .typechip { display: inline-flex; align-items: center; height: 26px; padding: 0 12px; margin: 0 4px 0 0; flex: none; border: 1px solid rgba(0, 0, 0, .22); border-radius: 90px; font-size: 14px; white-space: nowrap; }
+.nav2 { padding: 0; background: none; border: 0; box-shadow: none; } .nav2 .crumb { padding: 0 12px; display: inline-flex; align-items: center; height: 100%; }   /* frameless, as on the node page (the framed capsule belongs to the domain views); a trailing chevron hands over to the search's own title */
+.scope .typechip:empty { display: none; }
+.scope h1.cur { font-family: var(--mikh); font-weight: 400; font-size: 26px; letter-spacing: 1.6px; line-height: 1.2; min-width: 0; flex: 0 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* the search, named like the item on the node page: beside the path capsule */
+.sheet { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: #fff; border: 1.283px solid var(--hair); border-radius: 15.6px; box-shadow: 0 0 30.79px rgba(0, 0, 0, .04); overflow: hidden; }
+.scroll { flex: 1; min-width: 0; overflow: auto; padding-bottom: 12px; }
+.grp + .grp { border-top: 1px solid var(--hair); }
+.grp__h { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 1px solid #F0F0F0; }
+.grp__h { display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 22px; font-family: var(--mikh); font-weight: 400; font-size: 20px; letter-spacing: .9px; }
+.grp__h small { font-family: var(--afek); font-size: 15px; font-weight: 300; letter-spacing: 0; margin-inline-start: -2px; }
+.grp__l[hidden] { display: none; }
+.more { display: flex; align-items: center; gap: 8px; width: 100%; height: 52px; padding: 0 22px; font-size: 16px; color: #0068FF; border-bottom: 1px solid #F0F0F0; } .more:hover { background: #FAFAFA; } .res[hidden] { display: none; }
+.res { display: grid; gap: 3px; padding: 15px 22px 15px 60px; border-bottom: 1px solid #F0F0F0; cursor: pointer; }
+.res:hover, .res:focus-visible { background: #F6F6F6; outline-offset: -3px; }
+.res__t { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.res__n { font-size: 17px; font-weight: 600; line-height: 26px; color: #0068FF; } .res__n b { font-weight: 700; background: #E6F0FF; border-radius: 3px; }   /* the matched words are marked */
+.res__tag { flex: none; padding: 0 10px; font-size: 14px; line-height: 22px; border: 1px solid #CBCBCB; border-radius: 7px; color: #3C3C3C; }
+.res__d { max-width: 86ch; font-size: 16px; font-weight: 300; line-height: 24px; color: #3C3C3C; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; } .res__d b { font-weight: 600; background: #E6F0FF; border-radius: 3px; }
+.res__m { display: flex; flex-wrap: wrap; gap: 0 18px; font-size: 14px; color: #6E6E6E; line-height: 22px; }
+.res__m span + span::before { content: "·"; margin-inline-end: 18px; color: #A8A8A8; }
+.empty { padding: 70px 24px; text-align: center; font-size: 18px; font-weight: 300; color: #3C3C3C; line-height: 30px; } .empty b { font-weight: 600; }
+.empty small { display: block; font-size: 15px; color: #6E6E6E; }
+@media (max-width: 1100px) { .scope { padding: 0 24px; overflow-x: auto; } .sheetwrap { padding: 20px 16px 20px; } .foot { height: auto; flex-direction: column; gap: 10px; padding: 18px 24px; } .res { padding-inline-start: 22px; } }
+</style>
+</head>
+<body>
+<header class="top">
+    <div class="start">
+      <form class="find" role="search" onsubmit="return false"><input type="search" name="q" placeholder="חיפוש תוצאה, מדד או שימוש" aria-label="חיפוש" autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></form>
+      <button class="ai" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/></svg><span>נשאל את ה-AI</span></button>
+    </div>
+    <div class="brand">
+      <nav class="nav" aria-label="ראשי"><a href="#" aria-current="page">אינדקס</a><a href="#">אודות</a></nav>
+      <a class="site" href="../figma-hero/index.html" aria-label="הקטלוג החברתי של הג'וינט"><img class="logo" src="../figma-hero/assets/8eb0a.svg" alt=""><span>הקטלוג החברתי</span></a>
+    </div>
+  </header>
+<main class="s2">
+  <div class="scope" role="group" aria-label="מיקום">
+    <nav class="nav2" id="crumbs" aria-label="מיקום"><a class="crumb" href="../figma-hero/index.html">ראשי</a><svg class="sep" viewBox="0 0 8 14" aria-hidden="true"><path d="M6 1L2 7l4 6"/></svg><span class="crumb" style="color:#000" aria-current="page">תוצאות חיפוש</span><svg class="sep" viewBox="0 0 8 14" aria-hidden="true"><path d="M6 1L2 7l4 6"/></svg></nav>
+    <span class="typechip" id="sum" aria-live="polite"></span>
+    <h1 class="cur" id="ttl"></h1>
+  </div>
+  <div class="sheetwrap">
+    <section class="sheet" aria-label="תוצאות החיפוש"><div class="scroll" id="scroll"></div></section>
+  </div>
+</main>
+<footer class="foot">
+    <nav aria-label="תחתית"><a href="#">מידע מתודולוגי</a><a href="#">תנאי שימוש</a><a href="#">מדיניות פרטיות</a><a href="#">צור קשר</a></nav>
+    <span>© 2026 הג'וינט. כל הזכויות שמורות.</span>
+  </footer>
+<script src="../../prototype-client/assets/graph-data.js"></script>
+<script src="../assets/jdc-suggest.js"></script>
+<script src="../assets/jdc-chat.js"></script>
+<script>
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var DOM = {
+    wellbeing: { d: '#5FBF3B' }, edu: { d: '#8D6CE0' }, econ: { d: '#F0A04B' }, health: { d: '#4FB4BF' }, belong: { d: '#D9C928' }
+  };
+  var GLOW = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" overflow="visible"><g filter="url(#a)"><circle cx="11" cy="11" r="5" fill="@"/></g><g filter="url(#b)"><circle cx="11" cy="11" r="2" fill="@"/></g><defs><filter id="a" x="0" y="0" width="22" height="22" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3"/></filter><filter id="b" x="7" y="7" width="8" height="8" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1"/></filter></defs></svg>';   /* same geometry and blur as the home page's dot assets */
+  var GLOWC = '<svg xmlns="http://www.w3.org/2000/svg" width="26" height="24" viewBox="0 0 26 24" fill="none" overflow="visible"><defs><filter id="a" x="-10" y="-10" width="46" height="44" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.8"/></filter><filter id="b" x="-10" y="-10" width="46" height="44" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation=".6"/></filter></defs><g filter="url(#a)"><circle cx="8.5" cy="15" r="3" fill="@"/><circle cx="17.5" cy="15" r="3" fill="@"/><circle cx="13" cy="7" r="3" fill="@"/></g><g filter="url(#b)"><circle cx="8.5" cy="15" r="1.2" fill="@"/><circle cx="17.5" cy="15" r="1.2" fill="@"/><circle cx="13" cy="7" r="1.2" fill="@"/></g></svg>';   /* a composite: three small glowing dots (the same blurred dot, at 60%) */
+  var glowCacheC = {};
+  function glowSrcC(key) { return glowCacheC[key] || (glowCacheC[key] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(GLOWC.replace(/@/g, DOM[key].d))); }
+  var glowCache = {};
+  function glowSrc(key) { return glowCache[key] || (glowCache[key] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(GLOW.replace(/@/g, DOM[key].d))); }
+  function glowDot(key, comp) { var i = document.createElement('i'), im = document.createElement('img'); i.className = 'gd' + (comp ? ' comp' : ''); i.style.setProperty('--cd', DOM[key].d); im.src = comp ? glowSrcC(key) : glowSrc(key); im.alt = ''; im.draggable = false; i.appendChild(im); return i; }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function sv(t, a, p) { var e = document.createElementNS(NS, t); Object.keys(a).forEach(function (k) { e.setAttribute(k, a[k]); }); if (p) p.appendChild(e); return e; }
+  function norm(s) { return String(s || '').toLowerCase().replace(/[֑-ׇ]/g, '').replace(/["'׳״”“]/g, '').replace(/\s+/g, ' ').trim(); }
+  /* the matched words in bold (DOM API) */
+  function mark(parent, text, toks) {
+    var low = text.toLowerCase(), spans = [];
+    toks.forEach(function (t) { var i = low.indexOf(t); if (i > -1) spans.push([i, i + t.length]); });
+    spans.sort(function (a, b) { return a[0] - b[0]; });
+    var pos = 0; spans.forEach(function (s) { if (s[0] < pos) return; if (s[0] > pos) parent.appendChild(document.createTextNode(text.slice(pos, s[0]))); parent.appendChild(el('b', '', text.slice(s[0], s[1]))); pos = s[1]; });
+    if (pos < text.length) parent.appendChild(document.createTextNode(text.slice(pos)));
+  }
+
+  var GROUPS = [['outcome', 'תוצאות'], ['indicator', 'מדדים'], ['usage', 'שימושים']];   /* section 4.2: grouped by entity type */
+  var TAG = { outcome: 'תוצאה', indicator: 'מדד', composite: 'מדד מורכב', usage: 'שימוש' };
+  var SHOW = 3, all = {}, scroll = document.getElementById('scroll'), inp = document.querySelector('.find input'), sum = document.getElementById('sum'), ttl = document.getElementById('ttl');
+
+  function row(it, toks) {
+    var a = el('a', 'res'); a.href = it.href;
+    var t = el('div', 'res__t');
+    if (it.type !== 'usage' && it.domain) t.appendChild(glowDot(it.domain, it.type === 'composite'));
+    var n = el('span', 'res__n'); mark(n, it.name, toks); t.appendChild(n); if (it.type === 'composite') t.appendChild(el('span', 'res__tag', TAG[it.type])); a.appendChild(t);   /* the section already names the type; only a composite keeps its tag, to tell it from the plain indicators beside it */
+    if (it.desc) { var d = el('p', 'res__d'); mark(d, it.desc, toks); a.appendChild(d); }
+    var m = el('div', 'res__m');
+    if (it.type === 'usage') { m.appendChild(el('span', '', it.org)); m.appendChild(el('span', '', it.utype)); }   /* a usage's Impact Outcome is a routing detail, not shown (section 4.3) */
+    else { if (it.pop) m.appendChild(el('span', '', 'אוכלוסייה: ' + it.pop)); if (it.cat) m.appendChild(el('span', '', it.cat)); }
+    a.appendChild(m); return a;
+  }
+  function render() {
+    var q = inp.value.trim(); scroll.textContent = ''; ttl.textContent = q ? '"' + q + '"' : ''; ttl.title = q;
+    document.title = (q ? q + ' · ' : '') + 'תוצאות חיפוש';
+    if (!q) { sum.textContent = ''; var e0 = el('div', 'empty'); e0.appendChild(document.createTextNode('הקלידו מילה כדי לחפש תוצאה, מדד או שימוש.')); scroll.appendChild(e0); return; }
+    var toks = norm(q).split(' ').filter(Boolean), res = window.JDCSuggest ? JDCSuggest.search(q) : [];
+    if (!res.length) {
+      sum.textContent = 'לא נמצאו פריטים';
+      var e = el('div', 'empty'); e.appendChild(document.createTextNode('לא נמצאו תוצאות, מדדים או שימושים עבור ')); e.appendChild(el('b', '', '"' + q + '"')); e.appendChild(document.createTextNode('.')); e.appendChild(el('small', '', 'נסו מילה קצרה יותר, או את הצורה היסודית של המילה.')); scroll.appendChild(e); return;
+    }
+    sum.textContent = res.length === 1 ? 'נמצא פריט אחד' : 'נמצאו ' + res.length + ' פריטים';
+    GROUPS.forEach(function (g, gi) {
+      var items = res.filter(function (it) { return g[0] === 'indicator' ? (it.type === 'indicator' || it.type === 'composite') : it.type === g[0]; });
+      var sec = el('section', 'grp'), h = el('h2', 'grp__h');   /* a plain heading: the sections are not collapsible */
+      h.appendChild(el('span', '', g[1])); h.appendChild(el('small', '', '(' + items.length + ')'));
+      var l = el('div', 'grp__l');
+      var rest = [];
+      items.forEach(function (it, i) { var r = row(it, toks); if (i >= SHOW) { r.hidden = !all[g[0]]; rest.push(r); } l.appendChild(r); });   /* the first 3 of each group; the rest opens in place, on request */
+      if (rest.length) {
+        var mb = el('button', 'more'); mb.type = 'button'; var ex = all[g[0]]; mb.setAttribute('aria-expanded', String(!!ex));
+        var lab = el('span'); mb.appendChild(lab);
+        function setLab() { var what = { outcome: 'התוצאות', indicator: 'המדדים', usage: 'השימושים' }[g[0]]; lab.textContent = (all[g[0]] ? 'הסתרת שאר ' : 'הצגת שאר ') + what;   /* named after the group it belongs to */ }
+        setLab();
+        mb.addEventListener('click', function () { all[g[0]] = !all[g[0]]; rest.forEach(function (r, k) { r.hidden = !all[g[0]]; r.classList.remove('is-reveal'); if (all[g[0]]) { r.style.setProperty('--i', Math.min(k, 8)); void r.offsetWidth; r.classList.add('is-reveal'); } }); mb.setAttribute('aria-expanded', String(!!all[g[0]])); setLab(); });
+        l.appendChild(mb);
+      }
+      if (!items.length) { var none = el('div', 'empty'); none.style.padding = '22px'; none.style.fontSize = '16px'; none.textContent = 'אין ' + g[1] + ' שמתאימים לחיפוש'; l.appendChild(none); }
+      sec.appendChild(h); sec.appendChild(l); scroll.appendChild(sec);
+    });
+  }
+
+  var q0 = new URLSearchParams(location.search).get('q') || ''; inp.value = q0;   /* the current query is kept and can be edited */
+  /* the header search stays open and holds the query; Enter (or the suggestion list's last row) opens this page again for the edited query */
+  render(); if (!q0) inp.focus();
+})();
+</script>
+</body>
+</html>

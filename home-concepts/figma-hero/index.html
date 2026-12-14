@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head><meta name="robots" content="noindex, nofollow"><script src="../../gate.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דף הבית · לפי עיצוב ה-Figma של הפרויקט</title>
+<link rel="stylesheet" href="../assets/jdc-motion.css">
+<style>
+/* Home page built from the project's Figma design (file SCI2LwiQNlok5Udv3AIGv7, node 58:751, "MacBook Pro 16 - 5").
+   A project-specific design requirement, not a general reference. Values come from the frame: Afek 1.5 AAA + Mikhmoret DL 1.1 AAA,
+   #F6F6F6 ground with an 18px dot grid, white 301x165 cards with a 1.28px #E2E2E2 hairline, hairline connectors, glowing dots on the map tags.
+   Study only: it does not change the prototype. Fonts: drop the files into ./fonts (see the @font-face names below). */
+
+@font-face { font-family: "Afek 1.5 AAA"; font-weight: 300; src: local("Afek 1.5 AAA Light"), local("Afek1.5AAA-Light"), url("fonts/Afek-1.5-AAA-Light.woff2") format("woff2"), url("fonts/Afek-1.5-AAA-Light.otf") format("opentype"), url("fonts/Afek-1.5-AAA-Light.ttf") format("truetype"); }
+@font-face { font-family: "Afek 1.5 AAA"; font-weight: 400; src: local("Afek 1.5 AAA Regular"), local("Afek1.5AAA-Regular"), url("fonts/Afek-1.5-AAA-Regular.woff2") format("woff2"), url("fonts/Afek-1.5-AAA-Regular.otf") format("opentype"), url("fonts/Afek-1.5-AAA-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Afek 1.5 AAA"; font-weight: 600; src: local("Afek 1.5 AAA DemiBold"), local("Afek1.5AAA-DemiBold"), url("fonts/Afek-1.5-AAA-DemiBold.woff2") format("woff2"), url("fonts/Afek-1.5-AAA-DemiBold.otf") format("opentype"), url("fonts/Afek-1.5-AAA-DemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Afek 1.5 AAA"; font-weight: 700; src: local("Afek 1.5 AAA Bold"), local("Afek1.5AAA-Bold"), url("fonts/Afek-1.5-AAA-Bold.woff2") format("woff2"), url("fonts/Afek-1.5-AAA-Bold.otf") format("opentype"), url("fonts/Afek-1.5-AAA-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Mikhmoret DL 1.1 AAA"; font-weight: 300; src: local("Mikhmoret DL 1.1 AAA Light"), local("MikhmoretDL1.1AAA-Light"), url("fonts/Mikhmoret-DL-1.1-AAA-Light.woff2") format("woff2"), url("fonts/Mikhmoret-DL-1.1-AAA-Light.otf") format("opentype"), url("fonts/Mikhmoret-DL-1.1-AAA-Light.ttf") format("truetype"); }
+@font-face { font-family: "Mikhmoret DL 1.1 AAA"; font-weight: 400; src: local("Mikhmoret DL 1.1 AAA Regular"), local("MikhmoretDL1.1AAA-Regular"), url("fonts/Mikhmoret-DL-1.1-AAA-Regular.woff2") format("woff2"), url("fonts/Mikhmoret-DL-1.1-AAA-Regular.otf") format("opentype"), url("fonts/Mikhmoret-DL-1.1-AAA-Regular.ttf") format("truetype"); }
+
+:root {
+  --ground: #F6F6F6; --ink: #000; --hair: #E2E2E2; --edge: #CBCBCB; --dot: #BCBCBC;
+  --afek: "Afek 1.5 AAA", "Heebo", "Arial Hebrew", system-ui, sans-serif;
+  --mikh: "Mikhmoret DL 1.1 AAA", "Heebo", "Arial Hebrew", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { background: #fff; }
+/* the page scrolls section by section: every content DIV is one stop, never a continuous scroll */
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+@media (pointer: coarse) { html { scroll-snap-type: y mandatory; } }   /* touch: native snapping; mouse and keyboard: paged by the script below */
+.page, .explore, .steps-sec, .last { scroll-snap-align: start; scroll-snap-stop: always; }
+body { font-family: var(--afek); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+
+/* the stage: 1728 x 899 in the design */
+.page { position: relative; z-index: 1; min-height: 899px; overflow: hidden; }   /* the frame's own height: a taller window no longer adds empty space under the cards */
+/* the dot grid is the canvas: one fixed layer behind every section, it does not scroll with the content */
+body::before { content: ""; position: fixed; top: 76px; left: 0; right: 0; bottom: 0; z-index: 0; pointer-events: none; border-radius: 50px 50px 0 0; background: var(--ground) radial-gradient(circle, var(--dot) 1px, transparent 1.25px) -3px -4px / 18px 18px; }   /* the canvas: #F6F6F6, 50px top corners, starts under the 76px header */
+.page > * { position: relative; z-index: 1; }
+
+/* top bar: the nav pill at the start, the logo at the end */
+.top { position: fixed; z-index: 5; top: 0; left: 0; right: 0; height: 76px; padding: 0 37px 0 32px; background: #fff; direction: ltr; display: flex; align-items: center; justify-content: space-between; }
+.nav { display: flex; align-items: center; gap: 8px; direction: rtl; height: 39px; }   /* two separate capsules: the current one filled black, the other only a hairline outline */
+.nav a { display: grid; place-items: center; height: 39px; padding: 0 24px; font-size: 18px; letter-spacing: 1.26px; white-space: nowrap; font-family: var(--mikh); font-weight: 300; background: #fff; border: 1px solid rgba(0, 0, 0, .22); border-radius: 90px; transition: border-color .2s; }
+.nav a:not([aria-current]):hover { border-color: #000; }
+.nav a[aria-current] { background: #000; border-color: #000; color: #fff; font-weight: 400; }
+.logo { display: block; width: 31.3px; height: 39px; }
+.site { display: flex; align-items: center; gap: 12px; direction: rtl; }   /* the logo and the site name, one link home */
+.site span { font-family: var(--mikh); font-weight: 400; font-size: 22px; letter-spacing: 1.4px; white-space: nowrap; }
+@media (max-width: 640px) { .site span { display: none; } }   /* phones: the bar has no room for the name */
+/* the content scrolls inside the canvas: the white header and two corner masks (the canvas's 50px top corners) hide whatever rises past its top edge */
+.top::before, .top::after { content: ""; position: absolute; top: 76px; width: 50px; height: 50px; pointer-events: none; }
+.top::before { left: 0; background: radial-gradient(circle at 100% 100%, transparent 49.5px, #fff 50px); }
+.top::after { right: 0; background: radial-gradient(circle at 0 100%, transparent 49.5px, #fff 50px); }
+.brand { display: flex; align-items: center; gap: 22px; }   /* the nav sits next to the logo, at the end of the bar */
+.find { display: flex; align-items: center; gap: 2px; direction: rtl; width: 320px; height: 39px; padding: 0 16px; background: #fff; border: 1px solid rgba(0, 0, 0, .22); border-radius: 90px; transition: border-color .2s; }
+.find:focus-within { border-color: #000; }
+.find input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 400 17px var(--afek); letter-spacing: .4px; color: #000; padding: 0 12px 0 10px; text-overflow: clip; }   /* side padding: a letter that overhangs its box (the last one, at the left end) is no longer cut by the field */
+.find input::placeholder { color: #6E6E6E; opacity: 1; }
+.find svg { width: 18px; height: 18px; flex: none; fill: none; stroke: #000; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* hero text */
+.hero { position: absolute; top: 169px; right: 86px; width: min(906px, calc(100% - 172px)); }
+.hero__dot { position: absolute; right: 0; top: 17px; width: 10px; height: 10px; }
+.hero h1 { font-family: var(--mikh); font-weight: 400; font-size: 55px; line-height: 60px; letter-spacing: 3.85px; width: 706px; max-width: 100%; margin-left: auto; text-wrap: balance; }
+.hero h1 span { display: block; white-space: nowrap; }   /* two lines, as in the frame */
+.hero h1 .lead { padding-right: 26px; }   /* room for the bullet, as the leading spaces in the frame */
+.hero p { margin-top: 1px; margin-left: auto; width: 606px; max-width: 100%; font-weight: 300; font-size: 20px; line-height: 38px; letter-spacing: -0.4px; }
+
+/* the map: loose tags on the dot grid, joined by two hairline curves */
+.map { position: absolute; left: 100px; top: 0; width: calc(100% - 706px - 86px - 100px - 40px); min-width: 420px; max-width: 700px; height: 600px; }
+.tag { position: absolute; display: flex; align-items: center; justify-content: flex-end; gap: 7px; padding: 6px 10px; background: var(--ground); border-radius: 7px; filter: drop-shadow(0 0 2px rgba(0, 0, 0, .07)); font-size: 15px; white-space: nowrap; }
+.map .tag { box-shadow: 0 0 0 1px var(--edge); }   /* the illustration's grey nodes are outlined with the very line that joins the domain cards to the "לחקור תחום" choice (1px #CBCBCB) */
+.explore .tag { background: #fff; }   /* the exploration map keeps its white nodes; only the opening illustration is grey */
+.tag i { position: relative; width: 10px; height: 10px; flex: none; }
+.tag i img { position: absolute; inset: -6px; width: 22px; height: 22px; max-width: none; }
+.curves { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+
+/* "I want to": the two ways in */
+.choose { position: absolute; top: 491px; right: 86px; display: flex; align-items: center; height: 60px; }
+.choose__lead { font-size: 25px; letter-spacing: 1.25px; white-space: nowrap; margin-inline-start: 0; }
+.opt { display: flex; align-items: center; gap: 15px; height: 42px; margin-inline-start: 36px; white-space: nowrap; font-size: 20px; letter-spacing: 2px; font-weight: 400; transition: opacity .25s; }
+.opt img { width: 42px; height: 42px; flex: none; }
+.opt { position: relative; }
+.opt .on, .opt .off { transition: opacity .22s ease; }
+.opt .on { position: absolute; inset-inline-start: 6px; top: 50%; margin-top: -21px; opacity: 0; }   /* the two radio drawings sit on top of each other and cross-fade, instead of swapping */
+.opt[aria-checked="true"] .on { opacity: 1; } .opt[aria-checked="true"] .off { opacity: 0; }
+.opt[aria-checked="true"] span { font-weight: 700; }
+.opt:hover:not([aria-checked="true"]) { opacity: .65; }
+.choose__lead + .opt { margin-inline-start: 83px; }   /* a 89px gap in the frame (1541 - 1452), net of the trailing letter-space */
+
+/* the five domains */
+.cards { position: absolute; top: 663px; left: 71px; right: 86px; max-width: 1571px; display: flex; gap: 16.5px; align-items: stretch; }
+.card { position: relative; flex: 1 1 0; min-width: 0; max-width: 301px; height: 165px; background: color-mix(in srgb, #fff, var(--dd, #fff) var(--ctint, 4%)); border: 1.283px solid var(--hair); border-radius: 15.6px; box-shadow: 0 0 30.79px rgba(0, 0, 0, .04); overflow: hidden; transition: box-shadow .3s, transform .3s; }
+.card:hover { box-shadow: 0 0 30.79px rgba(0, 0, 0, .09); transform: translateY(-3px); }
+.card__ic { position: absolute; right: 18.3px; top: 20.7px; width: 53px; height: 53px; }
+.card__ic img { display: block; width: 53px; height: 53px; }
+.card__ic b { position: absolute; left: 8.28px; top: 8.28px; width: 36.44px; height: 36.44px; background: url("assets/590c4.png") no-repeat; background-size: 232.8px 77.6px; background-position: var(--sx) -20.36px; }
+.card__txt { position: absolute; inset-inline: 18px; top: 83.7px; text-align: start; }
+.card h2 { font-weight: 600; font-size: 18px; line-height: normal; white-space: nowrap; }
+.card p { margin-top: 0; font-weight: 400; font-size: 15px; letter-spacing: -0.6px; line-height: normal; }
+.lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: visible; }
+
+/* the AI field, shown instead of the cards */
+.ask { position: absolute; top: 663px;   /* the cards' own top: the field sits as far under the options as the cards do, joined to the chosen one by a hairline */ left: 71px; right: 86px; max-width: 1571px; display: flex; gap: 12px; align-items: center; height: 60px; }
+.ask__field { flex: 1; min-width: 0; height: 60px; display: flex; align-items: center; padding: 0 26px; background: #fff; border: 1.283px solid var(--hair); border-radius: 90px; box-shadow: 0 0 30.79px rgba(0, 0, 0, .04); }
+.ask__field:focus-within { border-color: #000; }
+.ask__field input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 20px; letter-spacing: 1px; }
+.ask__field input::placeholder { color: #7A7A7A; font-weight: 300; }
+.ask__send { flex: none; width: 60px; height: 60px; border-radius: 50%; background: #000; color: #fff; display: grid; place-items: center; }
+.ask__send svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+[hidden] { display: none !important; }
+
+.fb .hero h1 { font-size: 44px; line-height: 56px; letter-spacing: 1.4px; width: 800px; }
+.fb .hero p { font-size: 19px; }
+
+/* ===== next section: "to discover how social outcomes really connect" — the same language: dot grid, white tags with glowing dots, hairline curves, round radio options ===== */
+.explore { position: relative; display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); column-gap: 72px; align-content: start; padding: 64px 86px 64px 100px; z-index: 1; }
+.explore__text { position: relative; }
+.explore__text .hero__dot { top: 17px; }
+.explore h2, .steps-sec h2, .last h2 { font-family: var(--mikh); font-weight: 400; font-size: 44px; line-height: 52px; letter-spacing: 3px; text-indent: 26px; }   /* the bullet indents the first line only */
+.explore__text > p, .steps-sec .explore__text > p, .last .explore__text > p { margin-top: 22px; font-weight: 300; font-size: 20px; line-height: 34px; letter-spacing: -0.4px; max-width: 540px; }
+.ex-opts { margin-top: 38px; display: grid; gap: 14px; }
+.ex-opt { display: block; width: 100%; padding: 16px 22px; text-align: start; font-size: 19px; letter-spacing: .6px; line-height: 1.35; font-weight: 400; background: #fff; border: 1.283px solid var(--hair); border-radius: 15.6px; box-shadow: 0 0 30.79px rgba(0, 0, 0, .04); transition: box-shadow .3s, transform .3s, border-color .2s; }   /* white cards, as the five domains */
+.ex-opt:hover { box-shadow: 0 0 30.79px rgba(0, 0, 0, .09); transform: translateY(-2px); }
+.ex-opt[aria-checked="true"] { border-color: #000; font-weight: 600; box-shadow: 0 0 0 .5px #000, 0 0 30.79px rgba(0, 0, 0, .06); }
+.explore__map { min-width: 0; }
+.stage { position: relative; height: 430px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }   /* narrow screens: swipe sideways, no bar */
+.stage::-webkit-scrollbar { display: none; }
+.stage.is-scroll { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 28px, #000 calc(100% - 28px), transparent 100%); }   /* the map is wider than its frame: fading edges say it goes on */
+.stage__in { position: relative; min-width: 440px; height: 100%; }   /* 440 = the width the node positions were laid out on */
+.stage__edges { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.node { position: absolute; transform: translate(-50%, -50%); animation: pop .45s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(var(--n) * 45ms); }
+.node.is-pivot { padding: 9px 14px; font-weight: 700; font-size: 17px; box-shadow: 0 0 0 1px #000; border-radius: 9px; }
+@keyframes pop { from { opacity: 0; transform: translate(-50%, -46%); } to { opacity: 1; transform: translate(-50%, -50%); } }
+.legend { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 26px; padding: 0; list-style: none; font-size: 15px; }
+.legend li { display: inline-flex; align-items: center; gap: 8px; }
+.legend i.k { position: relative; width: 10px; height: 10px; }
+.legend i.k img { position: absolute; inset: -6px; width: 22px; height: 22px; max-width: none; }
+.legend i.l { width: 30px; height: 0; border-top: 1px solid #868686; }
+.legend i.l.d { border-top-style: dashed; }
+.result { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--hair); }
+.result h3 { display: flex; align-items: center; gap: 14px; font-weight: 600; font-size: 20px; }
+.result .pill { padding: 2px 12px; border: 1px solid rgba(0, 0, 0, .22); border-radius: 90px; font-weight: 400; font-size: 15px; letter-spacing: .5px; }
+.result p { margin-top: 6px; font-weight: 300; font-size: 17px; line-height: 28px; }
+.result a { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 17px; color: #0068FF; }
+.result a svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .node { animation: none; } }
+@media (max-width: 1100px) { .explore { grid-template-columns: 1fr; row-gap: 40px; padding: 70px 32px 80px; } }
+
+/* ===== third section: "from a question to the full picture" — four steps on white cards, joined by hairlines ===== */
+.steps-sec { position: relative; z-index: 1; display: grid; align-content: start; row-gap: 40px; padding: 64px 86px 64px 100px; }
+.steps-sec .explore__text { max-width: 760px; margin-left: auto; width: 100%; }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; background: #fff; border: 1.283px solid var(--hair); border-radius: 15.626px; box-shadow: 0 0 30.79px rgba(0, 0, 0, .04); }   /* one card, divided into four: not clickable, so no per-step cards and no hover */
+.step { min-width: 0; padding: 30px 28px 32px; }
+.step + .step { border-inline-start: 1px solid var(--hair); }
+.step__art { display: block; width: 100%; height: auto; max-height: 150px; }
+.step:nth-child(4) .step__art { transform: scaleX(-1); }   /* the fourth illustration is mirrored: the dot on the start side, the card on the end side (the drawing has no text) */
+.step__row { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.step__num { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 50%; background: #000; color: #fff; font-weight: 600; font-size: 15px; }
+.step__label { font-weight: 600; font-size: 18px; line-height: 1.3; }
+.more { display: inline-flex; align-items: center; gap: 8px; width: fit-content; font-size: 18px; color: #0068FF; }
+.more svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 1100px) { .steps-sec { padding: 70px 32px 80px; } .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .step + .step { border-inline-start: 0; } .step:nth-child(even) { border-inline-start: 1px solid var(--hair); } .step:nth-child(n+3) { border-top: 1px solid var(--hair); } }
+@media (max-width: 640px) { .steps { grid-template-columns: 1fr; } .step:nth-child(even) { border-inline-start: 0; } .step + .step { border-top: 1px solid var(--hair); } }
+
+/* ===== last section: four features on white cards, then the footer bar (a white bar under the canvas, like the header above it) ===== */
+.last { position: relative; z-index: 1; display: grid; grid-template-rows: 1fr auto; }
+.last__body { display: grid; align-content: start; row-gap: 40px; padding: 64px 86px 64px 100px; }
+.last .explore__text { max-width: 760px; margin-left: auto; width: 100%; position: relative; }
+.feats { display: grid; grid-template-columns: 1fr; row-gap: 30px; width: 100%; max-width: 980px; margin: 0 0 0 auto; padding: 0; list-style: none; }   /* a plain vertical list: not clickable, so no cards and no hover */
+.feat { display: grid; grid-template-columns: 53px minmax(170px, 250px) minmax(0, 1fr); column-gap: 26px; align-items: center; }
+.feat__ic { position: relative; width: 53px; height: 53px; }
+.feat__ic img { display: block; width: 53px; height: 53px; }
+.feat__ic svg { position: absolute; left: 8.28px; top: 8.28px; width: 36.44px; height: 36.44px; fill: #000; }   /* dot icons, like the ones on the domain cards */
+.feat h3 { font-weight: 600; font-size: 18px; }
+.feat p { font-weight: 400; font-size: 15px; letter-spacing: -0.3px; line-height: 1.55; max-width: 60ch; }
+.foot { position: relative; height: 76px; background: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 37px 0 32px; font-size: 15px; }
+.foot::before, .foot::after { content: ""; position: absolute; top: -50px; width: 50px; height: 50px; pointer-events: none; }
+.foot::before { left: 0; background: radial-gradient(circle at 100% 0, transparent 49.5px, #fff 50px); }
+.foot::after { right: 0; background: radial-gradient(circle at 0 0, transparent 49.5px, #fff 50px); }
+.foot nav { display: flex; gap: 28px; }
+.foot a:hover { opacity: .6; }
+@media (max-width: 1100px) { .last__body { padding: 70px 32px 50px; } .foot { height: auto; flex-direction: column; gap: 10px; padding: 18px 24px; } }
+@media (max-width: 760px) { .feat { grid-template-columns: 53px minmax(0, 1fr); row-gap: 6px; } .feat p { grid-column: 2; } }
+
+/* ===== a column of dots on the right edge: one per section, it follows the vertical scroll ===== */
+.dots { position: fixed; z-index: 6; right: 24px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 4px; }
+.dots button { display: grid; place-items: center; width: 28px; height: 28px; }
+.dots i { display: block; width: 8px; height: 8px; border-radius: 50%; background: #BCBCBC; transition: width .3s, height .3s, background-color .3s; }
+.dots button:hover i { background: #7A7A7A; }
+.dots button[aria-current="true"] i { width: 12px; height: 12px; background: #000; }
+@media (max-width: 1100px) { .dots { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .dots i { transition: none; } .card, .opt, .ex-opt { transition: none; } }
+/* narrower than the design (1100): the map steps aside, the cards wrap */
+@media (max-width: 1100px) {
+  .map, .lines { display: none; }
+  .hero { position: relative; top: auto; right: auto; margin: 110px 32px 0; width: auto; }
+  .choose { position: relative; top: auto; right: auto; margin: 36px 32px 0; flex-wrap: wrap; height: auto; row-gap: 14px; }
+  .choose__lead + .opt { margin-inline-start: 36px; }
+  .cards { position: relative; top: auto; left: auto; right: auto; margin: 36px 32px 40px; flex-wrap: wrap; }
+  .card { flex: 1 1 260px; max-width: none; }
+  .ask { position: relative; top: auto; left: auto; right: auto; margin: 36px 32px 40px; }
+  .page { min-height: 0; }
+}
+/* phones: header fits, hero text wraps, options wrap */
+@media (max-width: 640px) {
+  .top { padding: 0 16px; gap: 10px; }
+  .brand { gap: 10px; flex: none; }
+  .nav a { font-size: 16px; letter-spacing: .6px; padding: 0 14px; }
+  .find { flex: 1; min-width: 0; width: auto; padding: 0 12px; }
+  .find input { text-overflow: ellipsis; padding: 0 8px; }
+  .hero { margin: 104px 20px 0; }
+  .hero h1 { font-size: 36px; line-height: 44px; letter-spacing: 1.4px; width: auto; }
+  .hero h1 span { white-space: normal; }
+  .hero h1 .lead { padding-right: 0; text-indent: 22px; }
+  .hero p { font-size: 18px; line-height: 30px; margin-top: 14px; }
+  .choose, .cards, .ask { margin-left: 20px; margin-right: 20px; }
+  .ask { gap: 10px; }
+  .ask__field { padding: 0 18px; }
+  .ask__field input { font-size: 15px; letter-spacing: 0; text-overflow: ellipsis; }
+  .ask__send { width: 54px; height: 54px; }
+  .opt { white-space: normal; font-size: 18px; letter-spacing: 1px; height: auto; min-height: 42px; margin-inline-start: 0; }
+  .choose__lead { font-size: 22px; flex-basis: 100%; }
+  .choose__lead + .opt { margin-inline-start: 0; }
+}
+</style>
+</head>
+<body data-chat-modal="true" data-context="דף הבית">
+  <header class="top">
+    <form class="find" role="search" onsubmit="return false"><input type="search" name="q" placeholder="חיפוש תוצאה, מדד או שימוש" aria-label="חיפוש" autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></form>
+    <div class="brand">
+      <nav class="nav" aria-label="ראשי"><a href="#" aria-current="page">אינדקס</a><a href="#">אודות</a></nav>
+      <a class="site" href="#" aria-label="הקטלוג החברתי של הג'וינט"><img class="logo" src="assets/8eb0a.svg" alt=""><span>הקטלוג החברתי</span></a>
+    </div>
+  </header>
+<div class="page" id="page">
+
+  <svg class="lines" id="lines" aria-hidden="true"></svg>
+
+  <div class="map" id="map" aria-hidden="true">
+    <svg class="curves" id="curves"></svg>
+  </div>
+
+  <section class="hero">
+    <img class="hero__dot" src="assets/445a8.svg" alt="">
+    <h1><span class="lead">קטלוג התוצאות והמדדים החברתי</span><span>לתכנון ולמדידה של תוכניות חברתיות</span></h1>
+    <p>כלי חשיבה לתכנון שינויים חברתיים, חקירת תחומי חיים, איתור תוצאות ומדדים רלוונטיים וגילוי הקשרים ביניהם לבין תוצאות רצויות.</p>
+  </section>
+
+  <div class="choose" role="radiogroup" aria-label="איך להתחיל">
+    <span class="choose__lead">אני רוצה</span>
+    <button class="opt" type="button" role="radio" aria-checked="true" data-mode="domain"><img class="off" src="assets/782aa.svg" alt=""><img class="on" src="assets/340bd.svg" alt=""><span>לחקור תחום</span></button>
+    <button class="opt" type="button" role="radio" aria-checked="false" data-mode="ai"><img class="off" src="assets/782aa.svg" alt=""><img class="on" src="assets/340bd.svg" alt=""><span>עזרה בבחירת מדדים ותוצאות</span></button>
+  </div>
+
+  <nav class="cards" id="cards" aria-label="בחירת תחום"></nav>
+  <form class="ask" id="ask" hidden>
+    <label class="ask__field"><input type="text" name="q" placeholder="תארו בשפה חופשית מה תרצו להבין" aria-label="שאלה" autocomplete="off"></label>
+    <button class="ask__send" type="submit" aria-label="שליחה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+  </form>
+</div>
+
+<section class="explore" id="explore" aria-labelledby="ex-title">
+  <div class="explore__text">
+    <img class="hero__dot" src="assets/445a8.svg" alt="">
+    <h2 id="ex-title">לגלות איך תוצאות חברתיות באמת מתחברות</h2>
+    <p>חפשו מדד או תוצאה, התחילו משאלה או בחרו תחום - וגלו את רשת התוצאות, המדדים והקשרים שמאחוריהם, למשל:</p>
+    <div class="ex-opts" id="ex-opts" role="radiogroup" aria-label="שאלות לדוגמה"></div>
+  </div>
+  <div class="explore__map">
+    <div class="stage" id="stage"><div class="stage__in" id="stage-in"><svg class="stage__edges" id="stage-edges" aria-hidden="true"></svg></div></div>
+    <ul class="legend" id="legend" aria-label="מקרא"></ul>
+    <div class="result" id="result" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="steps-sec" id="steps" aria-labelledby="st-title">
+  <div class="explore__text">
+    <img class="hero__dot" src="assets/445a8.svg" alt="">
+    <h2 id="st-title">משאלה לתמונה מלאה</h2>
+    <p>המערכת מאפשרת להתחיל מכל נקודה, להרחיב את ההקשר ולהתמקד בפריטים הרלוונטיים</p>
+  </div>
+  <ol class="steps" id="step-list"></ol>
+  <a class="more" href="#">עוד על הקטלוג והמתודולוגיה</a>
+</section>
+
+<section class="last" id="last" aria-labelledby="ft-title">
+  <div class="last__body">
+    <div class="explore__text">
+      <img class="hero__dot" src="assets/445a8.svg" alt="">
+      <h2 id="ft-title">קטלוג מקצועי, מתועד ומתעדכן</h2>
+    </div>
+    <ul class="feats" id="feats"></ul>
+  </div>
+  <footer class="foot">
+    <nav aria-label="תחתית"><a href="#">מידע מתודולוגי</a><a href="#">תנאי שימוש</a><a href="#">מדיניות פרטיות</a><a href="#">צור קשר</a></nav>
+    <span>© 2026 הג'וינט. כל הזכויות שמורות.</span>
+  </footer>
+</section>
+
+<nav class="dots" id="dots" aria-label="ניווט בין מקטעים"></nav>
+<script src="../../prototype-client/assets/graph-data.js"></script>
+<script src="../assets/jdc-suggest.js"></script>
+<script src="../assets/jdc-chat.js"></script>
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg', page = document.getElementById('page');
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
+  function icon(paths, cls) { var v = document.createElementNS(NS, 'svg'); v.setAttribute('viewBox', '0 0 24 24'); v.setAttribute('aria-hidden', 'true'); if (cls) v.setAttribute('class', cls); paths.forEach(function (d) { var p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); v.appendChild(p); }); return v; }
+  function sv(tag, attrs, parent) { var e = document.createElementNS(NS, tag); Object.keys(attrs || {}).forEach(function (k) { e.setAttribute(k, attrs[k]); }); if (parent) parent.appendChild(e); return e; }
+
+  /* ---- the five domains: approved order and texts; circle + icon crop from the frame ---- */
+  var D = [
+    { key: 'wellbeing', t: 'רווחה נפשית וחברתית', d: 'בריאות נפשית, קשרים חברתיים ואיכות חיים סובייקטיבית.', c: '3366f', sx: '-98.2px' },
+    { key: 'edu', t: 'חינוך ופיתוח', d: 'הישגים לימודיים, כישורי חיים ופיתוח אישי.', c: '37424', sx: '-51.7px' },
+    { key: 'econ', t: 'ביטחון כלכלי', d: 'מצב כלכלי, רווחה חומרית ותעסוקה.', c: '9d2c7', sx: '-144px' },
+    { key: 'health', t: 'בריאות', d: 'בריאות גופנית, גישה לשירותי בריאות ובריאות הנפש.', c: 'cdc2e', sx: '-4.7px' },
+    { key: 'belong', t: 'שייכות ומעורבות', d: 'שייכות חברתית, זהות ומעורבות אזרחית.', c: '993cd', sx: '-191.2px' }
+  ];
+  var DOMD = { wellbeing: '#5FBF3B', edu: '#8D6CE0', econ: '#F0A04B', health: '#4FB4BF', belong: '#D9C928' };   /* the domain dot colours: each card carries a 4% hint of its own */
+  var cards = document.getElementById('cards');
+  D.forEach(function (x) {
+    var a = el('a', 'card'); a.style.setProperty('--dd', DOMD[x.key]); a.href = '../s2-figma/index.html?domain=' + x.key;   /* the domain map of the new screens, opened on that domain */
+    var ic = el('span', 'card__ic'), im = el('img'); im.src = 'assets/' + x.c + '.svg'; im.alt = ''; ic.appendChild(im); ic.appendChild(el('b'));
+    ic.lastChild.style.setProperty('--sx', x.sx); a.appendChild(ic);
+    var tx = el('div', 'card__txt'); tx.appendChild(el('h2', '', x.t)); tx.appendChild(el('p', '', x.d)); a.appendChild(tx);
+    cards.appendChild(a);
+  });
+
+  /* ---- the map tags (positions and sizes from the frame, in a zone that follows the free width) ---- */
+  var TAGS = [
+    ['מצוקה תזונתית', 560, 101, '4f743'], ['שיעור עוני', 126, 230, '4f743'], ['מוביליות', 429, 268, '13a79'], ['יכולת חיסכון', 200, 311, '4f743'],
+    ['מדד עוני רב-ממדי', 612, 304, 'a04da'], ['דיור בר-השגה', 222, 393, '13a79'], ['חוב משקי בית', 382, 407, 'c5c86'], ['ביטחון כלכלי', 191, 521, 'a04da']
+  ];
+  var map = document.getElementById('map'), tagEls = {};
+  TAGS.forEach(function (t) {
+    var g = el('div', 'tag'), i = el('i'), im = el('img'); im.src = 'assets/' + t[3] + '.svg'; im.alt = ''; i.appendChild(im); g.appendChild(i); g.appendChild(el('span', '', t[0]));   /* the dot sits to the right of the text */
+    g.style.left = ((t[1] - 100) / 700 * 100) + '%'; g.style.top = t[2] + 'px'; map.appendChild(g); tagEls[t[0]] = g;
+  });
+
+  function rel(node, base) { var r = node.getBoundingClientRect(), b = base.getBoundingClientRect(); return { l: r.left - b.left, r: r.right - b.left, t: r.top - b.top, b: r.bottom - b.top, w: r.width, h: r.height, cx: (r.left + r.right) / 2 - b.left }; }
+  function path(svg, d, fill, stroke) { var p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('fill', fill || 'none'); if (stroke) { p.setAttribute('stroke', stroke); p.setAttribute('stroke-width', '1'); } svg.appendChild(p); return p; }
+  function dot(svg, x, y, r, f) { var c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.setAttribute('r', r); c.setAttribute('fill', f); svg.appendChild(c); }
+
+  function drawMap() {
+    var svg = document.getElementById('curves'); svg.textContent = '';
+    var a = rel(tagEls['חוב משקי בית'], map), b = rel(tagEls['מדד עוני רב-ממדי'], map), c = rel(tagEls['ביטחון כלכלי'], map);
+    /* debts -> multidimensional poverty index: an S-curve, a dot at the index */
+    var sx = a.r, sy = a.t + a.h / 2, ex = b.l, ey = b.t + b.h / 2, mx = (sx + ex) / 2;
+    path(svg, 'M' + sx + ' ' + sy + ' C' + mx + ' ' + sy + ' ' + mx + ' ' + ey + ' ' + ex + ' ' + ey, 'none', '#868686'); dot(svg, ex, ey, 2.67, '#868686');
+    /* economic security -> debts: a quarter arc up into the bottom of the tag */
+    var s2x = c.r, s2y = c.t + c.h / 2, e2x = a.l + 35, e2y = a.b, r = Math.min(e2x - s2x, s2y - e2y);
+    path(svg, 'M' + s2x + ' ' + s2y + ' H' + (e2x - r) + ' A' + r + ' ' + r + ' 0 0 0 ' + e2x + ' ' + (s2y - r) + ' V' + e2y, 'none', '#868686'); dot(svg, e2x, e2y, 2.67, '#868686');
+  }
+
+  /* ---- hairline connectors, with the geometry of the frame's five vectors:
+     one short trunk from the bottom of the chosen circle, a corner of radius 20, a horizontal run at its own level (the farthest card the highest),
+     a corner at the card (radius 30 for the two farthest, 20 for the rest) and a drop onto the card's icon, ending in a 2.67px dot.
+     Levels below the trunk start: 28.6, 53, 74.6, 98.1; the card to the other side shares the last level. ---- */
+  var LEVELS = [28.6, 53, 74.6, 98.1];
+  function drawLines() {
+    var svg = document.getElementById('lines'); svg.textContent = '';
+    if (matchMedia('(max-width: 1100px)').matches) return;
+    var on = document.querySelector('.opt[aria-checked="true"] img.on'); if (!on) return;
+    if (!ask.hidden) {                       /* the AI field: one hairline from the chosen circle straight down onto the field, ending in the same dot */
+      var oo = rel(on, page), ff = rel(ask.querySelector('.ask__field'), page), x = Math.round(oo.cx * 2) / 2;
+      path(svg, 'M' + x + ' ' + oo.b + ' V' + ff.t, 'none', '#CBCBCB'); dot(svg, x, ff.t, 2.67, '#CBCBCB'); return;
+    }
+    if (cards.hidden) return;
+    var o = rel(on, page), ox = Math.round(o.cx * 2) / 2, oy = o.b, R1 = 20;
+    var items = [].slice.call(cards.children).map(function (c) { var ic = rel(c.querySelector('.card__ic'), page), cr = rel(c, page); return { x: ic.cx, top: cr.t }; });
+    var left = items.filter(function (c) { return c.x < ox - 2; }).sort(function (p, q) { return p.x - q.x; }), right = items.filter(function (c) { return c.x > ox + 2; }).sort(function (p, q) { return q.x - p.x; });
+    function lvl(i, n) { return LEVELS[Math.min(i + (LEVELS.length - n), LEVELS.length - 1)] ; }
+    function run(c, level, i, n, dir) {
+      var L = oy + level, R2 = (i < 2 && n > 2 ? 30 : 20), x = c.x, d;
+      if (dir < 0) d = 'M' + ox + ' ' + oy + ' V' + (L - R1) + ' A' + R1 + ' ' + R1 + ' 0 0 1 ' + (ox - R1) + ' ' + L + ' H' + (x + R2) + ' A' + R2 + ' ' + R2 + ' 0 0 0 ' + x + ' ' + (L + R2) + ' V' + c.top;
+      else d = 'M' + ox + ' ' + oy + ' V' + (L - R1) + ' A' + R1 + ' ' + R1 + ' 0 0 0 ' + (ox + R1) + ' ' + L + ' H' + (x - R2) + ' A' + R2 + ' ' + R2 + ' 0 0 1 ' + x + ' ' + (L + R2) + ' V' + c.top;
+      path(svg, d, 'none', '#CBCBCB'); dot(svg, x, c.top, 2.67, '#CBCBCB');
+    }
+    left.forEach(function (c, i) { run(c, lvl(i, left.length), i, left.length, -1); });
+    right.forEach(function (c) { run(c, LEVELS[LEVELS.length - 1], 9, 0, 1); });
+  }
+  function draw() { drawMap(); drawLines(); }
+
+  /* ---- the choice ---- */
+  var opts = document.querySelectorAll('.opt'), ask = document.getElementById('ask');
+  function choose(mode) {
+    [].forEach.call(opts, function (o) { o.setAttribute('aria-checked', o.getAttribute('data-mode') === mode ? 'true' : 'false'); });
+    var ln = document.getElementById('lines'); ln.style.transition = 'none'; ln.style.opacity = '0';   /* the connectors are redrawn for the new layout and fade back in */
+    cards.hidden = mode !== 'domain'; ask.hidden = mode !== 'ai';
+    if (mode === 'ai') ask.querySelector('input').focus();
+    drawLines();
+    requestAnimationFrame(function () { requestAnimationFrame(function () { ln.style.transition = 'opacity .25s ease'; ln.style.opacity = ''; }); });
+  }
+  [].forEach.call(opts, function (o) { o.addEventListener('click', function () { choose(o.getAttribute('data-mode')); }); });
+  ask.addEventListener('submit', function (e) { e.preventDefault(); var q = ask.querySelector('input').value.trim(); if (q && window.JDCChat) { JDCChat.start(q); ask.querySelector('input').value = ''; } });   /* the question opens the AI window and is asked there */
+
+  function fb() { document.documentElement.classList.add('fb'); draw(); }   /* the two font files are not in ./fonts yet */
+  if (document.fonts && document.fonts.load) document.fonts.load('16px "Mikhmoret DL 1.1 AAA"').then(function (f) { if (!f.length) fb(); }, fb);
+
+  /* ---- the next section: example relations (the approved hand-laid graphs), drawn as tags and hairline curves ---- */
+  var DOT = { out: 'a04da', ext: '13a79', ind: '4f743', comp: 'c5c86' };
+  var EXNODE = [['w1-0', 'wellbeing'], ['e1-3', 'econ'], ['b0-0', 'belong'], ['d1-0', 'edu']];   /* the node each example opens in the drilldown (same order as EX) */
+  var EX = [
+    { q: 'איך בדידות קשורה לבריאות ולתעסוקה?', title: 'תחושת בדידות', topic: 'רווחה נפשית וחברתית',
+      n: { a: [60, 112, 'בדידות', 'out', 1], b: [195, 45, 'בריאות נפשית', 'out'], c: [195, 175, 'תחושת שייכות', 'out'], d: [345, 40, 'תחלואה כרונית', 'ext'], e: [372, 135, 'תעסוקה', 'ext'], g: [60, 212, 'סקר בדידות', 'ind'] },
+      e: [['a', 'b', 'solid', 1], ['a', 'c', 'solid', 1], ['b', 'd', 'dash', 1], ['b', 'e', 'dash', 1], ['c', 'e', 'dash', 1], ['a', 'g', 'solid', 0]] },
+    { q: 'אילו מדדים משקפים ביטחון כלכלי?', title: 'ביטחון כלכלי', topic: 'רווחה ובטחון כלכלי',
+      n: { p: [130, 125, 'ביטחון כלכלי', 'out', 1], x: [38, 72, 'מוביליות', 'ext'], m: [270, 85, 'מדד עוני רב-ממדי', 'comp'], s1: [405, 55, 'שיעור עוני', 'ind'], s2: [395, 112, 'דיור בר-השגה', 'ind'], s3: [360, 195, 'מצוקה תזונתית', 'ind'], i1: [225, 185, 'חוב משקי בית', 'ind'] },
+      e: [['p', 'm', 'solid', 0], ['m', 's1', 'solid', 0], ['m', 's2', 'solid', 0], ['m', 's3', 'solid', 0], ['p', 'i1', 'solid', 0], ['p', 'x', 'dash', 1]] },
+    { q: 'מה משפיע על תחושת שייכות?', title: 'תחושת שייכות', topic: 'קשרים חברתיים וקהילה',
+      n: { s: [205, 110, 'תחושת שייכות', 'out', 1], k: [50, 40, 'קשרים חברתיים', 'out'], t: [55, 185, 'תמיכה חברתית', 'out'], r1: [355, 38, 'בריאות נפשית', 'ext'], r2: [375, 160, 'השתתפות אזרחית', 'ext'], i: [215, 208, 'אמון חברתי', 'ind'] },
+      e: [['k', 't', 'solid', 0], ['k', 's', 'solid', 1], ['t', 's', 'solid', 1], ['s', 'r1', 'dash', 1], ['s', 'r2', 'dash', 1], ['r1', 'r2', 'dash', 0], ['s', 'i', 'solid', 0]] },
+    { q: 'איזה תפקיד משחקת חינוך כלכלי בשיפור מצב רוח?', title: 'חינוך כלכלי', topic: 'חינוך והשכלה',
+      n: { e: [55, 118, 'חינוך כלכלי', 'out', 1], b: [205, 48, 'ביטחון כלכלי', 'out'], w: [205, 185, 'חוסן משפחתי', 'out'], m: [370, 118, 'מצב רוח', 'ext'], f: [55, 215, 'אוריינות פיננסית', 'ind'] },
+      e: [['e', 'b', 'solid', 1], ['e', 'w', 'dash', 1], ['b', 'm', 'dash', 1], ['w', 'm', 'dash', 1], ['e', 'f', 'solid', 0]] }
+  ];
+  var exOpts = document.getElementById('ex-opts'), stageIn = document.getElementById('stage-in'), stageEdges = document.getElementById('stage-edges'), curEx = 0, exTags = {};
+  function exEdges() {
+    stageEdges.textContent = '';
+    var ex = EX[curEx], base = stageIn.getBoundingClientRect();
+    ex.e.forEach(function (ed) {
+      var A = rel(exTags[ed[0]], stageIn), B = rel(exTags[ed[1]], stageIn), sx, sy, ex_, ey, d;
+      if (Math.abs(A.cx - B.cx) > (A.w + B.w) / 2 * 0.7) {      /* side by side: leave the facing sides */
+        var right = B.cx > A.cx; sx = right ? A.r : A.l; ex_ = right ? B.l : B.r; sy = A.t + A.h / 2; ey = B.t + B.h / 2;
+        var mx = (sx + ex_) / 2; d = 'M' + sx + ' ' + sy + ' C' + mx + ' ' + sy + ' ' + mx + ' ' + ey + ' ' + ex_ + ' ' + ey;
+      } else {                                                   /* stacked: bottom to top */
+        var down = B.t > A.t; sx = A.cx; ex_ = B.cx; sy = down ? A.b : A.t; ey = down ? B.t : B.b;
+        var my = (sy + ey) / 2; d = 'M' + sx + ' ' + sy + ' C' + sx + ' ' + my + ' ' + ex_ + ' ' + my + ' ' + ex_ + ' ' + ey;
+      }
+      var pth = path(stageEdges, d, 'none', '#868686'); if (ed[2] === 'dash') pth.setAttribute('stroke-dasharray', '5 4');
+      if (ed[3]) dot(stageEdges, ex_, ey, 2.67, '#868686');
+    });
+  }
+  function centerPivot() {   /* narrow screens: open the map on its pivot, not on an edge */
+    var stage = document.getElementById('stage'), pv = stageIn.querySelector('.is-pivot'), max = stage.scrollWidth - stage.clientWidth;
+    stage.classList.toggle('is-scroll', max > 0);
+    if (max <= 0 || !pv) return;
+    var x0 = Math.max(0, Math.min(max, pv.offsetLeft - stage.clientWidth / 2));
+    stage.scrollLeft = getComputedStyle(stage).direction === 'rtl' ? x0 - max : x0;
+  }
+  function showEx(i) {
+    curEx = i; var ex = EX[i], nOut = 0, nInd = 0, n = 0;
+    [].forEach.call(exOpts.children, function (b, j) { b.setAttribute('aria-checked', j === i ? 'true' : 'false'); });
+    [].slice.call(stageIn.querySelectorAll('.node')).forEach(function (x) { x.remove(); }); exTags = {};
+    Object.keys(ex.n).forEach(function (k) {
+      var v = ex.n[k], g = el('div', 'tag node' + (v[4] ? ' is-pivot' : '')), dt = el('i'), im = el('img');
+      im.src = 'assets/' + DOT[v[3]] + '.svg'; im.alt = ''; dt.appendChild(im); g.appendChild(dt); g.appendChild(el('span', '', v[2]));
+      g.style.left = (v[0] / 440 * 100) + '%'; g.style.top = (v[1] / 250 * 100) + '%'; g.style.setProperty('--n', n++);
+      stageIn.appendChild(g); exTags[k] = g;
+      if ((v[3] === 'out' || v[3] === 'ext') && !v[4]) nOut++; if (v[3] === 'ind' || v[3] === 'comp') nInd++;
+    });
+    exEdges();
+    centerPivot();
+    var kinds = {}, styles = {}; Object.keys(ex.n).forEach(function (k) { kinds[ex.n[k][3]] = 1; }); ex.e.forEach(function (e) { styles[e[2]] = 1; });
+    var lg = document.getElementById('legend'); lg.textContent = '';
+    [['out', 'תוצאה'], ['ext', 'תוצאה מתחום אחר'], ['ind', 'מדד'], ['comp', 'מדד מורכב']].forEach(function (x) {
+      if (kinds[x[0]]) { var li = el('li'), k = el('i', 'k'), im = el('img'); im.src = 'assets/' + DOT[x[0]] + '.svg'; im.alt = ''; k.appendChild(im); li.appendChild(k); li.appendChild(el('span', '', x[1])); lg.appendChild(li); }
+    });
+    [['solid', '', 'קשר קיים'], ['dash', ' d', 'עקיף או עם פער']].forEach(function (x) {
+      if (styles[x[0]]) { var li = el('li'); li.appendChild(el('i', 'l' + x[1])); li.appendChild(el('span', '', x[2])); lg.appendChild(li); }
+    });
+    var res = document.getElementById('result'); res.textContent = '';
+    var h = el('h3'); h.appendChild(el('span', 'pill', 'תוצאה')); h.appendChild(document.createTextNode(ex.title)); res.appendChild(h);
+    res.appendChild(el('p', '', ex.topic)); res.appendChild(el('p', '', 'קשורה ל-' + nOut + ' תוצאות ול-' + nInd + ' מדדים'));
+    var a = el('a'); a.href = '../drill-figma/index.html?id=' + EXNODE[i][0] + '&dom=' + EXNODE[i][1] + '&src=map';   /* the new relationship drilldown, on the real node of this example */ a.appendChild(document.createTextNode('לפתיחת מפת הקשרים'));
+    var sv = document.createElementNS(NS, 'svg'); sv.setAttribute('viewBox', '0 0 24 24'); sv.setAttribute('aria-hidden', 'true'); var pp = document.createElementNS(NS, 'path'); pp.setAttribute('d', 'M15 6l-6 6 6 6'); sv.appendChild(pp); a.appendChild(sv); res.appendChild(a);
+  }
+  /* phones: the fields are narrow, so the placeholders are short */
+  (function () {
+    var q = document.querySelector('.find input'), full = q.placeholder, mq = matchMedia('(max-width: 640px)');
+    var a = document.querySelector('.ask__field input'), aFull = a.placeholder;
+    function ph() { q.placeholder = mq.matches ? 'חיפוש' : full; a.placeholder = mq.matches ? 'תארו מה תרצו להבין' : aFull; }
+    ph(); mq.addEventListener('change', ph);
+  })();
+  var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(centerPivot, 120); });
+  EX.forEach(function (ex, i) {
+    var b = el('button', 'ex-opt'); b.type = 'button'; b.setAttribute('role', 'radio');
+    b.appendChild(el('span', '', ex.q)); b.addEventListener('click', function () { showEx(i); }); exOpts.appendChild(b);
+  });
+  showEx(0); addEventListener('resize', exEdges); if (document.fonts) document.fonts.ready.then(exEdges);
+
+  /* ---- the third section: four steps, drawn in the same language (hairlines, glowing dots, white cards) ---- */
+  var STEPS = ['מתחילים בשאלה, בפריט או בתחום', 'מגלים את אשכול התוצאות', 'מרחיבים לקשרים בין תחומים', 'מתמקדים במדד או בתוצאה'];
+  var COL = { o: '#FF8C00', p: '#AF8EFF', g: '#63E5B1', y: '#FFB050' };
+  function stepArt(i) {
+    var s = sv('svg', { viewBox: '0 0 200 100', 'class': 'step__art', 'aria-hidden': 'true' });
+    function ln(a, b, c, d) { sv('line', { x1: a, y1: b, x2: c, y2: d, stroke: '#868686', 'stroke-width': 1 }, s); }
+    function nd(x, y, c, r) { sv('circle', { cx: x, cy: y, r: r * 2, fill: c, opacity: .2 }, s); sv('circle', { cx: x, cy: y, r: r, fill: c }, s); }
+    if (i === 0) { sv('rect', { x: 18, y: 31, width: 164, height: 38, rx: 19, fill: '#fff', stroke: '#CBCBCB', 'stroke-width': 1.28 }, s); nd(160, 50, COL.g, 5); sv('rect', { x: 44, y: 47, width: 84, height: 6, rx: 3, fill: '#E2E2E2' }, s); }
+    if (i === 1) { [[50, 20], [150, 20], [44, 80], [156, 80]].forEach(function (p) { ln(100, 50, p[0], p[1]); }); nd(100, 50, COL.o, 8); nd(50, 20, COL.g, 5); nd(150, 20, COL.p, 5); nd(44, 80, COL.g, 5); nd(156, 80, COL.y, 5); }
+    if (i === 2) { ln(60, 50, 140, 50); ln(60, 50, 30, 22); ln(60, 50, 36, 80); ln(140, 50, 172, 22); ln(140, 50, 166, 80); nd(60, 50, COL.o, 8); nd(140, 50, COL.p, 8); nd(30, 22, COL.g, 5); nd(36, 80, COL.y, 5); nd(172, 22, COL.g, 5); nd(166, 80, COL.y, 5); }
+    if (i === 3) { ln(54, 50, 88, 50); sv('rect', { x: 88, y: 26, width: 96, height: 48, rx: 7, fill: '#fff', stroke: '#E2E2E2', 'stroke-width': 1.28 }, s); sv('rect', { x: 98, y: 36, width: 56, height: 5, rx: 2.5, fill: '#000' }, s); sv('rect', { x: 98, y: 48, width: 74, height: 4, rx: 2, fill: '#E2E2E2' }, s); sv('rect', { x: 98, y: 58, width: 50, height: 4, rx: 2, fill: '#E2E2E2' }, s); nd(46, 50, COL.o, 8); }
+    return s;
+  }
+  var stepList = document.getElementById('step-list');
+  STEPS.forEach(function (t, i) {
+    var li = el('li', 'step'); li.appendChild(stepArt(i));
+    var row = el('div', 'step__row'); row.appendChild(el('span', 'step__num', String(i + 1))); row.appendChild(el('span', 'step__label', t)); li.appendChild(row); stepList.appendChild(li);
+  });
+  var more = document.querySelector('.more'), msv = document.createElementNS(NS, 'svg'), mp = document.createElementNS(NS, 'path'); msv.setAttribute('viewBox', '0 0 24 24'); msv.setAttribute('aria-hidden', 'true'); mp.setAttribute('d', 'M15 6l-6 6 6 6'); msv.appendChild(mp); more.appendChild(msv);
+
+  /* ---- last section: the four features ---- */
+  /* dot icons, in the language of the domain cards. Measured off the sprite (590c4.png): dots are ~4.3 across (r 2.15) on a 36 x 36 field, pitch ~6.4
+     (the cards' cross, bars and ring run 6.2-6.8; the sparse ones go up to ~10), glyph extent ~3..33, centred on 18.2. Coordinates are explicit, one list per icon. */
+  var DOT_R = 2.15;
+  var DOTS = {
+    /* sources: a document page (a dotted outline with its top corner folded away, two lines of text inside); ONE pitch (6.4) both across and down */
+    list: [[8.6, 5.4], [15, 5.4], [21.4, 5.4], [8.6, 11.8], [27.8, 11.8], [8.6, 18.2], [27.8, 18.2], [8.6, 24.6], [27.8, 24.6], [8.6, 31], [15, 31], [21.4, 31], [27.8, 31], [15, 11.8], [21.4, 11.8], [15, 18.2]],
+    /* relationships: two linked hubs, each branching to two nodes */
+    graph: [[12.3, 18.2], [24.1, 18.2], [18.2, 18.2], [9.1, 12.7], [5.9, 7.2], [9.1, 23.7], [5.9, 29.2], [27.3, 12.7], [30.5, 7.2], [27.3, 23.7], [30.5, 29.2]],
+    /* structure: a regular 4 x 3 grid, ONE pitch (6.4) both across and down */
+    grid: [[8.6, 11.8], [15.0, 11.8], [21.4, 11.8], [27.8, 11.8], [8.6, 18.2], [15.0, 18.2], [21.4, 18.2], [27.8, 18.2], [8.6, 24.6], [15.0, 24.6], [21.4, 24.6], [27.8, 24.6]],
+    /* updating: ~255 degrees of an evenly spaced dot arc (pitch ~6.4, r 12), open on the right, ending in an arrow head (apex + two barbs) that points clockwise */
+    refresh: [[18.6, 9.1], [12.4, 10.8], [8, 15.5], [6.6, 21.8], [8.7, 27.8], [13.6, 32], [19.9, 33.1], [25.9, 30.7], [29.8, 25.6], [25.4, 9.1], [21, 3.3], [21, 14.9]]
+  };
+  function dotIcon(kind) {
+    var v = document.createElementNS(NS, 'svg'); v.setAttribute('viewBox', '0 0 36 36'); v.setAttribute('aria-hidden', 'true');
+    DOTS[kind].forEach(function (p) { var c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); c.setAttribute('r', DOT_R); v.appendChild(c); });
+    return v;
+  }
+  var FEAT = [
+    ['3366f', 'list', 'מקורות מתועדים', 'כל מדד ותוצאה כוללים מקורות, שימושים, הגדרות והקשרים מתודולוגיים.'],
+    ['37424', 'graph', 'קשרים מוסברים', 'ניתן להבין מדוע תוצאות ומדדים מוצגים יחד. כמו כן מתועדים הקשרים לתוכניות, מחקרים ומסגרות מדידה שמסבירים היכן וכיצד נעשה שימוש בתוצאות ובמדדים.'],
+    ['9d2c7', 'grid', 'מבנה אחיד', 'מידע ממקורות שונים מוצג בשפה ובמבנה עקביים.'],
+    ['cdc2e', 'refresh', 'עדכון שוטף', 'מועד העדכון והסטטוס מוצגים לכל פריט.']
+  ];
+  var featBox = document.getElementById('feats');
+  FEAT.forEach(function (f) {
+    var li = el('li', 'feat'), ic = el('div', 'feat__ic'), im = el('img'); im.src = 'assets/' + f[0] + '.svg'; im.alt = ''; ic.appendChild(im); ic.appendChild(dotIcon(f[1]));
+    li.appendChild(ic); li.appendChild(el('h3', '', f[2])); li.appendChild(el('p', '', f[3])); featBox.appendChild(li);
+  });
+
+  /* ---- the dot column: one dot per section, the current one follows the scroll; a dot jumps to its section ---- */
+  var SECS = [['.page', 'פתיחה'], ['.explore', 'לגלות איך תוצאות חברתיות מתחברות'], ['.steps-sec', 'משאלה לתמונה מלאה'], ['.last', 'קטלוג מקצועי, מתועד ומתעדכן']];
+  var dotsBox = document.getElementById('dots'), dotBtns = SECS.map(function (x, i) {
+    var b = el('button'); b.type = 'button'; b.setAttribute('aria-label', x[1]); b.title = x[1]; b.appendChild(el('i'));
+    b.addEventListener('click', function () { goPage(i); });
+    dotsBox.appendChild(b); return b;
+  });
+  function markDot() {
+    var y = window.scrollY, vh = window.innerHeight, atEnd = y + vh >= document.documentElement.scrollHeight - 4, cur = 0;
+    SECS.forEach(function (x, i) { if (document.querySelector(x[0]).getBoundingClientRect().top <= vh * 0.35 + 76) cur = i; });
+    if (atEnd) cur = SECS.length - 1;
+    dotBtns.forEach(function (b, i) { b.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
+  }
+  var ticking = false; addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(function () { markDot(); ticking = false; }); } }, { passive: true }); addEventListener('resize', markDot); markDot();
+
+  /* ---- discrete paging: one wheel gesture / key press moves exactly one section (never a continuous scroll) ---- */
+  var pageLock = false, wheelAcc = 0, wheelTimer = null;
+  var HEADER_H = 76;   /* a section stops just under the header, so its title is never cut by it */
+  function targets() { var max = document.documentElement.scrollHeight - window.innerHeight; return SECS.map(function (x, i) { var top = Math.round(document.querySelector(x[0]).getBoundingClientRect().top + window.scrollY) - (i === 0 ? 0 : HEADER_H); return Math.max(0, Math.min(max, top)); }); }
+  function curIndex() { var t = targets(), y = window.scrollY, best = 0; t.forEach(function (v, i) { if (Math.abs(v - y) < Math.abs(t[best] - y)) best = i; }); return best; }
+  function goPage(i) { var t = targets(); i = Math.max(0, Math.min(t.length - 1, i)); pageLock = true; window.scrollTo({ top: t[i], behavior: 'smooth' }); setTimeout(function () { pageLock = false; }, 800); }
+  function tallEdge(dir) { var r = document.querySelector(SECS[curIndex()][0]).getBoundingClientRect(); return dir > 0 ? r.bottom > window.innerHeight + 8 : r.top < -8; }   /* a section taller than the window scrolls normally until its edge */
+  function stepPage(dir) {   /* stateless: the next / previous stop relative to where the page is now */
+    var t = targets(), y = window.scrollY, i = -1;
+    if (dir > 0) i = t.findIndex(function (v) { return v > y + 4; }); else for (var k = t.length - 1; k >= 0; k--) { if (t[k] < y - 4) { i = k; break; } }
+    if (i >= 0) goPage(i);
+  }
+  window.addEventListener('wheel', function (e) {
+    if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+    var dir = e.deltaY > 0 ? 1 : -1;
+    if (pageLock) { e.preventDefault(); return; }
+    if (tallEdge(dir)) return;
+    e.preventDefault(); wheelAcc += e.deltaY; clearTimeout(wheelTimer); wheelTimer = setTimeout(function () { wheelAcc = 0; }, 160);
+    if (Math.abs(wheelAcc) >= 24) { wheelAcc = 0; stepPage(dir); }
+  }, { passive: false });
+  window.addEventListener('keydown', function (e) {
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable || e.altKey || e.ctrlKey || e.metaKey) return;
+    var k = e.key;
+    if (k === 'Home') { e.preventDefault(); goPage(0); return; } if (k === 'End') { e.preventDefault(); goPage(SECS.length - 1); return; }
+    var dir = (k === 'ArrowDown' || k === 'PageDown' || (k === ' ' && !e.shiftKey)) ? 1 : (k === 'ArrowUp' || k === 'PageUp' || (k === ' ' && e.shiftKey)) ? -1 : 0;
+    if (!dir || (k === ' ' && /^(BUTTON|A)$/.test(e.target.tagName))) return;
+    if (pageLock) { e.preventDefault(); return; } if (tallEdge(dir)) return; e.preventDefault(); stepPage(dir);
+  });
+
+  draw(); addEventListener('resize', draw); if (document.fonts) document.fonts.ready.then(draw);
+})();
+</script>
+</body>
+</html>

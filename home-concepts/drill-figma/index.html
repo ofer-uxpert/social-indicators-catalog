@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head><meta name="robots" content="noindex, nofollow"><script src="../../gate.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מפת קשרים · חקירה</title>
+<link rel="stylesheet" href="../assets/jdc-motion.css">
+<style>
+/* S2 domain map, drawn in the language of the Figma home page (study only: the prototype itself is untouched).
+   Same fonts, header, dotted canvas, white tag nodes with glowing dots and hairline connectors as figma-hero. */
+@font-face { font-family: "Afek 1.5 AAA"; font-weight: 300; src: local("Afek 1.5 AAA Light"), local("Afek1.5AAA-Light"), url("../figma-hero/fonts/Afek-1.5-AAA-Light.woff2") format("woff2"), url("../figma-hero/fonts/Afek-1.5-AAA-Light.otf") format("opentype"), url("../figma-hero/fonts/Afek-1.5-AAA-Light.ttf") format("truetype"); }
+@font-face { font-family: "Afek 1.5 AAA"; font-weight: 400; src: local("Afek 1.5 AAA Regular"), local("Afek1.5AAA-Regular"), url("../figma-hero/fonts/Afek-1.5-AAA-Regular.woff2") format("woff2"), url("../figma-hero/fonts/Afek-1.5-AAA-Regular.otf") format("opentype"), url("../figma-hero/fonts/Afek-1.5-AAA-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Afek 1.5 AAA"; font-weight: 600; src: local("Afek 1.5 AAA DemiBold"), local("Afek1.5AAA-DemiBold"), url("../figma-hero/fonts/Afek-1.5-AAA-DemiBold.woff2") format("woff2"), url("../figma-hero/fonts/Afek-1.5-AAA-DemiBold.otf") format("opentype"), url("../figma-hero/fonts/Afek-1.5-AAA-DemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Afek 1.5 AAA"; font-weight: 700; src: local("Afek 1.5 AAA Bold"), local("Afek1.5AAA-Bold"), url("../figma-hero/fonts/Afek-1.5-AAA-Bold.woff2") format("woff2"), url("../figma-hero/fonts/Afek-1.5-AAA-Bold.otf") format("opentype"), url("../figma-hero/fonts/Afek-1.5-AAA-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Mikhmoret DL 1.1 AAA"; font-weight: 300; src: local("Mikhmoret DL 1.1 AAA Light"), local("MikhmoretDL1.1AAA-Light"), url("../figma-hero/fonts/Mikhmoret-DL-1.1-AAA-Light.woff2") format("woff2"), url("../figma-hero/fonts/Mikhmoret-DL-1.1-AAA-Light.otf") format("opentype"), url("../figma-hero/fonts/Mikhmoret-DL-1.1-AAA-Light.ttf") format("truetype"); }
+@font-face { font-family: "Mikhmoret DL 1.1 AAA"; font-weight: 400; src: local("Mikhmoret DL 1.1 AAA Regular"), local("MikhmoretDL1.1AAA-Regular"), url("../figma-hero/fonts/Mikhmoret-DL-1.1-AAA-Regular.woff2") format("woff2"), url("../figma-hero/fonts/Mikhmoret-DL-1.1-AAA-Regular.otf") format("opentype"), url("../figma-hero/fonts/Mikhmoret-DL-1.1-AAA-Regular.ttf") format("truetype"); }
+:root {
+  --ground: #F6F6F6; --tint: 3%; --stage: color-mix(in srgb, var(--ground), var(--dd, var(--ground)) var(--tint)); --ink: #000; --hair: #E2E2E2; --edge: #CBCBCB; --dot: #BCBCBC;
+  --afek: "Afek 1.5 AAA", "Heebo", "Arial Hebrew", system-ui, sans-serif;
+  --mikh: "Mikhmoret DL 1.1 AAA", "Heebo", "Arial Hebrew", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { background: #fff; }
+body { font-family: var(--afek); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+body { overflow: hidden; height: 100vh; height: 100dvh; display: flex; flex-direction: column; }   /* the screen is exactly the window high: header, content, footer */
+body::before { content: ""; position: fixed; top: 140px; left: 0; right: 0; bottom: 0; z-index: 0; pointer-events: none; border-radius: 50px 50px 0 0; background: var(--stage) radial-gradient(circle, var(--dot) 1px, transparent 1.25px) -3px -4px / 18px 18px; transition: background-color .5s ease; }   /* --stage: the canvas grey with a 3% hint of the domain colour (--dd), set only where a map is shown */   /* the canvas: #F6F6F6, 50px top corners, starts under the 76px header */
+.top { position: fixed; z-index: 5; top: 0; left: 0; right: 0; height: 76px; padding: 0 37px 0 32px; background: #fff; direction: ltr; display: flex; align-items: center; justify-content: space-between; }
+.nav { display: flex; align-items: center; gap: 8px; direction: rtl; height: 39px; }   /* two separate capsules: the current one filled black, the other only a hairline outline */
+.nav a { display: grid; place-items: center; height: 39px; padding: 0 24px; font-size: 18px; letter-spacing: 1.26px; white-space: nowrap; font-family: var(--mikh); font-weight: 300; background: #fff; border: 1px solid rgba(0, 0, 0, .22); border-radius: 90px; transition: border-color .2s; }
+.nav a:not([aria-current]):hover { border-color: #000; }
+.nav a[aria-current] { background: #000; border-color: #000; color: #fff; font-weight: 400; }
+.logo { display: block; width: 31.3px; height: 39px; }
+.site { display: flex; align-items: center; gap: 12px; direction: rtl; }   /* the logo and the site name, one link home */
+.site span { font-family: var(--mikh); font-weight: 400; font-size: 22px; letter-spacing: 1.4px; white-space: nowrap; }
+@media (max-width: 640px) { .site span { display: none; } }   /* phones: the bar has no room for the name */
+@media (max-width: 640px) { .top { padding: 0 12px; } .brand { gap: 10px; } .nav { gap: 6px; } .nav a { padding: 0 14px; font-size: 16px; letter-spacing: .6px; } .start { gap: 8px; } }   /* phones: a compact header that fits 360px */
+@media (max-width: 520px) { .ai { width: 39px; padding: 0; justify-content: center; } .ai span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }   /* AI button: icon only (the text stays for screen readers) */
+/* the content scrolls inside the canvas: the white header and two corner masks (the canvas's 50px top corners) hide whatever rises past its top edge */
+.top::before, .top::after { display: none; content: ""; position: absolute; top: 76px; width: 50px; height: 50px; pointer-events: none; }
+.top::before { left: 0; background: radial-gradient(circle at 100% 100%, transparent 49.5px, #fff 50px); }
+.top::after { right: 0; background: radial-gradient(circle at 0 100%, transparent 49.5px, #fff 50px); }
+.brand { display: flex; align-items: center; gap: 22px; }   /* the nav sits next to the logo, at the end of the bar */
+.start { display: flex; align-items: center; gap: 14px; }
+.ai { display: inline-flex; align-items: center; gap: 9px; height: 39px; padding: 0 18px 0 14px; background: #000; color: #fff; border-radius: 90px; font-size: 16px; white-space: nowrap; direction: rtl; transition: opacity .2s; }   /* the prototype's primary header button: ask the AI */
+.ai:hover { opacity: .8; } .ai svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.find { display: flex; align-items: center; gap: 2px; direction: rtl; width: 320px; height: 39px; padding: 0 16px; background: #fff; border: 1px solid rgba(0, 0, 0, .22); border-radius: 90px; transition: border-color .2s; }
+.find:focus-within { border-color: #000; }
+.find { transition: width .22s, padding .22s; overflow: hidden; }
+.find.is-collapsed { width: 39px; padding: 0; justify-content: center; cursor: pointer; }   /* these screens have their own search in the title bar: the header one rests as an icon and opens on click */
+.find.is-collapsed input { display: none; }
+.find.is-collapsed:hover { border-color: #000; }
+.find input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 400 17px var(--afek); letter-spacing: .4px; color: #000; padding: 0 12px 0 10px; text-overflow: clip; }   /* side padding: a letter that overhangs its box (the last one, at the left end) is no longer cut by the field */
+.find input::placeholder { color: #6E6E6E; opacity: 1; }
+.find svg { width: 18px; height: 18px; flex: none; fill: none; stroke: #000; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.tag { position: absolute; display: flex; align-items: center; justify-content: flex-end; gap: 7px; padding: 6px 10px; background: #fff; border-radius: 7px; filter: drop-shadow(0 0 2px rgba(0, 0, 0, .07)); font-size: 15px; white-space: nowrap; cursor: pointer; transition: filter .2s, opacity .25s; }
+.gd { position: relative; width: 10px; height: 10px; flex: none; }   /* the home page's dot: two blurred ellipses (the Figma glow), here in the DOMAIN colour */
+.gd img { position: absolute; inset: -6px; width: 22px; height: 22px; max-width: none; pointer-events: none; -webkit-user-drag: none; user-select: none; }   /* the glow is a picture: the browser must never drag it as one */
+.gd.comp { margin-inline: 4px; }
+.gd.comp img { inset: auto; left: 50%; top: 50%; width: 26px; height: 24px; margin: -12px 0 0 -13px; }   /* composite indicator: three small glowing dots, the house dot's own gradient, in a triangle ("made of parts") */
+.tag.is-out { box-shadow: 0 0 0 1px #000; }   /* outcomes carry a contour... */
+.tag.is-ind { background: none; filter: none; padding: 6px 4px; }   /* ...indicators do not */
+.tag.is-far { box-shadow: 0 0 0 1px #CBCBCB; color: #6E6E6E; }   /* outside the current domain: light contour, grey text; the dot keeps its own domain colour */
+.tag.is-out:hover { filter: drop-shadow(0 0 6px rgba(0, 0, 0, .16)); } .tag.is-ind:hover { background: #fff; }
+.tag.is-sel { background: #fff; box-shadow: 0 0 0 2px #000; color: #000; }
+.tag.is-dim { opacity: .3; }
+.node { transform: translate(-50%, -50%); }
+
+/* the screen: breadcrumb row on top, the map under it, panels on the canvas */
+.s2 { position: relative; z-index: 1; padding: 140px 0 0; flex: 1; min-height: 620px; display: flex; flex-direction: column; }
+.scope { position: fixed; z-index: 6; top: 76px; left: 0; right: 0; height: 64px; padding: 0 56px; background: #fff; display: flex; align-items: center; gap: 10px; direction: rtl; }   /* navigation and filters live in their own white bar, off the map background */
+.scope::before, .scope::after { content: ""; position: absolute; top: 64px; width: 50px; height: 50px; pointer-events: none; }
+.scope::before { left: 0; background: radial-gradient(circle at 100% 100%, transparent 49.5px, #fff 50px); }
+.scope::after { right: 0; background: radial-gradient(circle at 0 100%, transparent 49.5px, #fff 50px); }
+.nav2 { display: inline-flex; align-items: center; height: 40px; background: #fff; border: 1.283px solid var(--hair); border-radius: 90px; box-shadow: 0 0 30.79px rgba(0, 0, 0, .04); }   /* category navigation: ONE joined path */
+.nav2 .crumb { padding: 0 14px 0 6px; font-size: 16px; color: #0068FF; }
+.nav2 .crumb:hover { opacity: .7; }
+.nav2 .sep { width: 8px; height: 14px; flex: none; fill: none; stroke: #868686; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.mw { position: relative; height: 100%; }
+.mbtn { display: inline-flex; align-items: center; gap: 8px; height: 100%; padding: 0 14px; font-size: 16px; font-weight: 600; border-radius: 90px; }
+.mbtn:hover, .mbtn[aria-expanded="true"] { background: #F6F6F6; }
+.mbtn svg { width: 14px; height: 14px; fill: none; stroke: #000; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.menu { position: absolute; top: calc(100% + 8px); inset-inline-start: 0; min-width: 230px; padding: 6px; background: #fff; border: 1.283px solid var(--hair); border-radius: 15.6px; box-shadow: 0 8px 40px rgba(0, 0, 0, .12); z-index: 20; }
+.menu[hidden] { display: none; }
+.mi { white-space: nowrap; display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border-radius: 9px; font-size: 16px; text-align: start; }
+.mi:hover, .mi:focus-visible { background: #F6F6F6; }
+.mi .ck { width: 16px; height: 16px; flex: none; fill: none; stroke: #000; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
+.mi.is-sel .ck { visibility: visible; } .mi.is-sel { font-weight: 600; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chips[hidden] { display: none; }
+.chp { height: 32px; padding: 0 14px; font-size: 15px; background: #fff; border: 1.283px solid var(--hair); border-radius: 90px; }
+.chp:hover { border-color: #000; } .chp.is-sel { background: #000; color: #fff; border-color: #000; }
+.vr { width: 1px; height: 26px; background: var(--hair); margin-inline: 8px; flex: none; }
+.filtwrap { display: inline-flex; align-items: center; gap: 6px; }
+.filt { display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 16px 0 14px; background: #fff; border: 1px solid #000; border-radius: 10px; font-size: 16px; transition: background .2s; }   /* a FILTER: black contour, its own icon; not part of the category path */
+.filt:hover { background: #F6F6F6; } .filt.is-active { background: #000; color: #fff; } .filt.is-active svg { stroke: #fff; }
+.filt svg { width: 18px; height: 18px; fill: none; stroke: #000; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.cnt { min-width: 22px; height: 22px; padding: 0 6px; display: inline-grid; place-items: center; border-radius: 11px; background: #fff; color: #000; font-size: 14px; font-weight: 600; }
+.cnt[hidden], .xbtn[hidden] { display: none; }
+.xbtn { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; }
+.xbtn:hover { background: #fff; } .xbtn svg { width: 14px; height: 14px; stroke: #000; stroke-width: 1.8; stroke-linecap: round; fill: none; }
+.bsearch { display: flex; align-items: center; gap: 8px; width: 280px; flex: 0 1 auto; min-width: 190px; height: 40px; padding: 0 14px; background: #fff; border: 1px solid rgba(0, 0, 0, .22); border-radius: 90px; transition: border-color .2s; }
+.bsearch:focus-within { border-color: #000; } .bsearch svg { width: 17px; height: 17px; flex: none; fill: none; stroke: #000; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.bsearch input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 400 16px var(--afek); padding: 0 8px; text-overflow: ellipsis; }
+.bsearch input::placeholder { color: #6E6E6E; opacity: 1; }
+.scope__lead { font-size: 17px; font-weight: 300; margin-inline-end: 6px; white-space: nowrap; }
+.scope__end { margin-inline-start: auto; display: flex; align-items: center; gap: 18px; min-width: 0; }
+.seg { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; height: 40px; background: #EDEDED; border: 1px solid transparent; border-radius: 90px; padding: 3px; direction: rtl; }   /* view switch: grey track + white thumb; black fill is reserved for site nav */
+.seg a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 74px; padding: 0 14px; color: #000; transition: background .2s; border-radius: 77px; font-size: 16px; font-family: var(--mikh); font-weight: 300; letter-spacing: .6px; }
+.seg a:not([aria-current]):hover { background: rgba(255, 255, 255, .6); }
+.seg a[aria-current] { background: #fff; color: #000; font-weight: 400; box-shadow: 0 1px 3px rgba(0, 0, 0, .18), 0 0 0 1px rgba(0, 0, 0, .05); }
+.seg a .si { width: 16px; height: 16px; flex: none; }
+.sw { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; font-size: 16px; cursor: pointer; }
+.sw i { position: relative; width: 38px; height: 22px; border-radius: 22px; background: #CBCBCB; transition: background .2s; }
+.sw i::after { content: ""; position: absolute; top: 3px; inset-inline-start: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.sw[aria-checked="true"] i { background: #000; } .sw[aria-checked="true"] i::after { transform: translateX(-16px); }
+
+.panel { position: relative; background: #fff; border: 1.283px solid var(--hair); border-radius: 15.6px; box-shadow: 0 0 30.79px rgba(0, 0, 0, .04); }
+.lgcard { position: absolute; top: 14px; inset-inline-end: 76px; z-index: 6; width: 118px; height: 52px; border-radius: 90px; }   /* a second, separate card, continuing the title bar on its left */
+.legend__tog { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 100%; border-radius: 90px; font-size: 16px; font-weight: 600; }
+.legend__tog:hover { background: #F6F6F6; }
+.legend__tog svg { width: 16px; height: 16px; fill: none; stroke: #000; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; transform: rotate(90deg); }   /* shut: points down (it opens downward) */
+.legend__tog[aria-expanded="true"] svg { transform: rotate(-90deg); }   /* open: points up (it closes upward) */
+.legend { position: absolute; top: 74px; inset-inline-end: 76px; z-index: 7; padding: 18px 24px 20px; border-radius: 22px; font-size: 15px; box-shadow: 0 8px 40px rgba(0, 0, 0, .12); }   /* opens under its card, three columns */
+.legend[hidden] { display: none; }
+.legend__body { display: grid; grid-template-columns: repeat(3, max-content); gap: 22px 34px; }
+.lg { display: grid; gap: 7px; align-content: start; }
+.lg h4 { font-size: 14px; font-weight: 600; color: #6E6E6E; }
+.lg ul { list-style: none; padding: 0; display: grid; grid-template-columns: max-content max-content; gap: 7px 9px; align-items: center; justify-content: start; }   /* two columns for the whole group: the symbols share one column (centred), so every label starts at the same place */
+.lg li { display: contents; } .lg li > :first-child { justify-self: center; } .lg li > :last-child { white-space: nowrap; }
+.legend .tg { display: inline-flex; padding: 5px 9px; border-radius: 7px; background: #fff; }
+.legend .tg.o { box-shadow: 0 0 0 1px #000; } .legend .tg.f { box-shadow: 0 0 0 1px #CBCBCB; }
+.legend svg.ln { width: 34px; height: 10px; flex: none; overflow: visible; }
+.ctl { position: absolute; left: 50%; transform: translateX(-50%); bottom: 14px; z-index: 3; display: flex; flex-direction: row; align-items: center; height: 44px; border-radius: 90px; overflow: hidden; }   /* view controls: horizontal, bottom centre of the map */
+.ctl button { height: 44px; min-width: 44px; display: grid; place-items: center; padding: 0 12px; font-size: 15px; }
+.ctl > button + button, .ctl > .zs { border-inline-start: 1px solid var(--hair); }
+.ctl button:hover { background: #F6F6F6; } .ctl button.is-sel { background: #000; color: #fff; }
+.ctl svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.ctl .zs { display: flex; align-items: center; height: 44px; padding-inline: 14px 4px; font-size: 15px; font-weight: 300; white-space: nowrap; letter-spacing: 0; border-inline-start: 1px solid var(--hair); }
+.ntip { position: fixed; z-index: 70; max-width: 300px; padding: 9px 14px; display: grid; gap: 2px; color: #fff; background: #000; border-radius: 10px; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; }   /* hover / keyboard focus: name, then "type · topic" */
+.ntip.is-on { opacity: 1; transform: none; }
+.ntip strong { font-size: 15px; font-weight: 600; line-height: 22px; } .ntip span { font-size: 14px; font-weight: 300; line-height: 20px; color: #D8D8D8; }
+.ntip::after { content: ""; position: absolute; top: 100%; left: var(--ax, 50%); width: 10px; height: 10px; background: #000; transform: translate(-50%, -5px) rotate(45deg); border-radius: 2px; }
+.npanel { position: fixed; z-index: 60; width: 360px; max-height: calc(100vh - 160px); overflow: auto; padding: 20px 22px 20px; display: none; }   /* click: a white card next to the node */
+.npanel.is-on { display: block; }
+.npanel__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.npanel h2 { font-weight: 600; font-size: 20px; line-height: 28px; }
+.npanel .chip2 { flex: none; margin-top: 3px; padding: 1px 12px; border: 1px solid rgba(0, 0, 0, .22); border-radius: 90px; font-size: 14px; line-height: 22px; white-space: nowrap; }
+.npanel p.desc { margin-top: 10px; font-weight: 300; font-size: 16px; line-height: 26px; }
+.npanel p.cat { margin-top: 8px; font-size: 14px; line-height: 22px; color: #6E6E6E; }
+.npanel hr { border: 0; border-top: 1px solid var(--hair); margin: 14px 0; }
+.npanel dl { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 10px 8px; }
+.npanel dt { font-size: 14px; font-weight: 300; line-height: 18px; color: #6E6E6E; } .npanel dd { margin-top: 2px; font-size: 22px; font-weight: 600; line-height: 28px; }
+.npanel .nacts { display: grid; gap: 10px; }   /* each action spans the card's full width */
+.nbtn { display: flex; align-items: center; justify-content: center; width: 100%; gap: 8px; height: 42px; padding: 0 18px; border: 1px solid #000; border-radius: 90px; font-size: 16px; background: #fff; transition: opacity .2s; }
+.nbtn:hover { opacity: .75; } .nbtn.is-primary { background: #000; color: #fff; }
+.nbtn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+[hidden] { display: none !important; }
+/* ---------- the node page (outcome / indicator / composite): bar, title bar, then details or relations ---------- */
+.s2 { padding-top: 140px; min-height: 0; }
+.world { position: absolute; inset: 0; transform-origin: 50% 50%; transition: transform .25s; }
+.world svg.edges { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.crumbs { display: flex; align-items: center; gap: 0; height: 40px; background: #fff; border: 1.283px solid var(--hair); border-radius: 90px; box-shadow: 0 0 30.79px rgba(0, 0, 0, .04); padding: 0 6px; }
+.crumbs a, .crumbs .cur { display: inline-flex; align-items: center; gap: 8px; height: 100%; padding: 0 12px; font-size: 16px; }
+.crumbs a { color: #0068FF; } .crumbs a:hover { opacity: .7; }
+.crumbs .sep { width: 8px; height: 14px; flex: none; fill: none; stroke: #868686; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.typechip { display: inline-flex; align-items: center; height: 26px; padding: 0 12px; margin-inline-start: 6px; border: 1px solid rgba(0, 0, 0, .22); border-radius: 90px; font-size: 14px; white-space: nowrap; }
+.scope .acts { margin-inline-start: auto; display: flex; align-items: center; gap: 10px; }
+.pbtn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; background: #fff; border: 1px solid #000; border-radius: 90px; font-size: 16px; transition: background .2s; }
+.pbtn:hover { background: #F6F6F6; } .pbtn svg, .ibtn svg { width: 18px; height: 18px; fill: none; stroke: #000; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ibtn { width: 40px; height: 40px; display: grid; place-items: center; background: #fff; border: 1px solid rgba(0, 0, 0, .22); border-radius: 50%; } .ibtn:hover { border-color: #000; }
+.stagewrap { position: relative; flex: 1; min-height: 0; display: flex; padding: 78px 76px 20px; gap: 16px; }
+.stagewrap > .tbar { position: absolute; top: 14px; inset-inline-start: 76px; inset-inline-end: 206px; z-index: 5; height: 52px; display: flex; align-items: center; gap: 16px; padding: 0 22px 0 8px; border-radius: 90px; }   /* the title bar: type, name, view */
+.tbar h1 { flex: 1; min-width: 0; font-family: var(--mikh); font-weight: 400; font-size: 26px; letter-spacing: 1.6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tbar .seg { flex: none; } .tbar .typechip { margin: 0; flex: none; }
+.tbar .pbtn { height: 38px; flex: none; }
+.stagewrap > .lgcard { top: 14px; }
+.stagewrap.no-lg > .tbar { inset-inline-end: 76px; }
+.dscroll { flex: 1; min-width: 0; min-height: 0; overflow: auto; padding: 0 0 8px; }
+.dcol { max-width: 920px; margin: 0 auto; display: grid; gap: 14px; }
+.dcard { background: #fff; border: 1.283px solid var(--hair); border-radius: 15.6px; box-shadow: 0 0 30.79px rgba(0, 0, 0, .04); padding: 22px 26px 24px; }
+.dcard h2 { font-family: var(--mikh); font-weight: 400; font-size: 24px; letter-spacing: 1.4px; margin-bottom: 14px; }
+.meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 24px; margin-bottom: 18px; }
+.meta .full { grid-column: 1 / -1; }
+.meta dt, .kv dt { font-size: 14px; font-weight: 300; color: #6E6E6E; } .meta dd { margin-top: 2px; font-size: 17px; display: flex; align-items: center; gap: 6px; }
+.prose p { font-weight: 300; font-size: 17px; line-height: 30px; max-width: 70ch; } .prose p + p { margin-top: 12px; }
+.kv { display: grid; grid-template-columns: 200px 1fr; gap: 0 24px; padding: 12px 0; border-top: 1px solid #F0F0F0; } .kv:first-of-type { border-top: 0; }
+.kv dd { font-size: 17px; line-height: 28px; font-weight: 300; } .kv dd a { color: #0068FF; }
+.dcard table { width: 100%; border-collapse: collapse; } .dcard th { text-align: start; font-size: 14px; font-weight: 600; color: #6E6E6E; padding: 8px 10px; border-bottom: 1px solid var(--hair); } .dcard td { padding: 12px 10px; font-size: 16px; border-bottom: 1px solid #F0F0F0; vertical-align: top; } .dcard td a { color: #0068FF; }
+.dcard .note2 { font-size: 15px; color: #6E6E6E; margin: -8px 0 12px; }
+/* relations */
+.sheet { position: relative; z-index: 3; flex: none; width: 400px; min-height: 0; display: flex; flex-direction: column; background: #fff; border: 1.283px solid var(--hair); border-radius: 15.6px; box-shadow: 0 0 30.79px rgba(0, 0, 0, .04); overflow: hidden; }
+.sheet .tabs { display: flex; gap: 4px; padding: 10px 14px 0; border-bottom: 1px solid var(--hair); }
+.sheet .tab { height: 42px; padding: 0 12px; font-size: 16px; color: #6E6E6E; border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap; } .sheet .tab:hover { color: #000; } .sheet .tab[aria-selected="true"] { color: #000; font-weight: 600; border-bottom-color: #000; }
+.plist { flex: 1; min-height: 0; overflow: auto; padding: 8px 10px 12px; display: grid; gap: 6px; align-content: start; } .plist[hidden] { display: none; }
+.rel, .use { display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; text-align: start; border: 1px solid transparent; cursor: pointer; } .rel:hover, .use:hover { background: #F6F6F6; } .rel.is-sel, .use.is-sel { border-color: #000; background: #fff; }
+.rel__t, .use__t { font-size: 16px; font-weight: 600; line-height: 24px; color: #0068FF; } .use__t { color: #000; } .rel__m, .use__o { font-size: 14px; color: #6E6E6E; } .rel__l { font-size: 15px; font-weight: 300; display: flex; align-items: center; gap: 6px; } .rel__l svg { width: 14px; height: 14px; fill: none; stroke: #000; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.use__d { font-size: 15px; font-weight: 300; line-height: 24px; } .use__tag { justify-self: start; margin-top: 4px; padding: 0 10px; font-size: 14px; border: 1px solid #CBCBCB; border-radius: 7px; color: #3C3C3C; }
+.selrow { display: flex; align-items: center; gap: 10px; padding: 6px 6px 10px; font-size: 15px; } .selrow select { flex: 1; height: 38px; padding: 0 12px; background: #fff; border: 1px solid rgba(0, 0, 0, .22); border-radius: 90px; font: inherit; }
+.empty { padding: 24px 14px; font-size: 16px; font-weight: 300; color: #6E6E6E; }
+.rboard { position: relative; flex: 1; min-width: 0; min-height: 0; }
+.rboard { touch-action: none; } .rboard.is-pan, .rboard.is-pan * { cursor: grabbing; }   /* the empty board is dragged to pan */
+.rboard .world { inset: 0 0 56px 0; }
+.rboard .ctl { bottom: 8px; }
+.tag.is-pivot { box-shadow: 0 0 0 2px #000; font-weight: 700; font-size: 17px; padding: 8px 16px; cursor: default; }
+.tag.is-off, .e-off { display: none; }
+.tag.is-grey { opacity: .3; filter: grayscale(1); } .edges path.is-grey { stroke: #E0E0E0; }   /* previewing a usage: what it does not cover is greyed out */
+@media (max-width: 1100px) { .stagewrap { padding: 78px 16px 20px; flex-direction: column; overflow: auto; } .stagewrap > .tbar { inset-inline: 16px 146px; } .sheet { width: auto; max-height: 360px; } .rboard { min-height: 420px; } .meta { grid-template-columns: 1fr 1fr; } .kv { grid-template-columns: 1fr; } }
+/* footer, as on the home page */
+.foot { position: relative; z-index: 2; flex: none; height: 76px; background: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 37px 0 32px; font-size: 15px; }
+.foot::before, .foot::after { content: ""; position: absolute; top: -50px; width: 50px; height: 50px; pointer-events: none; }
+.foot::before { left: 0; background: radial-gradient(circle at 100% 0, transparent 49.5px, #fff 50px); }
+.foot::after { right: 0; background: radial-gradient(circle at 0 0, transparent 49.5px, #fff 50px); }
+.foot nav { display: flex; gap: 28px; }
+.foot a:hover { opacity: .6; }
+
+@media (max-width: 1100px) { .foot { height: auto; flex-direction: column; gap: 10px; padding: 18px 24px; } }
+
+/* ---------- the drilldown: a state of exploration, not a page ---------- */
+.stagewrap { padding-top: 78px; }
+.stagewrap > .phead { position: absolute; top: 14px; inset-inline-start: 76px; inset-inline-end: 206px; z-index: 5; height: 52px; display: flex; align-items: center; gap: 8px; padding: 0 calc(6px - 1.283px); border-radius: 90px; }   /* the Pivot Header: one 52px bar like the map's title bar and the legend card. Up, Back, Forward, the pivot, its page. 6px from the outer edge at both ends = the 6px above and below the 40px buttons */
+.phead .nbtn2 { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .22); background: #fff; transition: border-color .2s, opacity .2s; }
+.phead .nbtn2:hover { border-color: #000; } .phead .nbtn2[aria-disabled="true"] { opacity: .35; pointer-events: none; }
+.phead .nbtn2 svg { width: 18px; height: 18px; fill: none; stroke: #000; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.phead .nbtn2 + .nbtn2 { margin-inline-start: -4px; }   /* the three round buttons read as one group: 4px apart */
+.phead .vsep { width: 1px; height: 32px; background: var(--hair); margin-inline: 8px; flex: none; }   /* 8 gap + 8 margin = 16px each side */
+.phead .ptext { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; }   /* domain tag, name, info icon */
+.phead h1 { flex: 0 1 auto; min-width: 0; font-family: var(--mikh); font-weight: 400; font-size: 24px; letter-spacing: 1.4px; line-height: 30px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.phead h1 a:hover { opacity: .75; }
+.phead .info { flex: none; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; margin-inline-start: -4px; }   /* the description, as the info tool of the tables */
+.phead .info:hover, .phead .info:focus-visible { background: #F0F0F0; } .phead .info svg { width: 16px; height: 16px; fill: none; stroke: #000; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+#tt { position: fixed; z-index: 60; max-width: 340px; padding: 10px 14px; font-size: 15px; font-weight: 300; line-height: 22px; text-align: start; color: #fff; background: #000; border-radius: 10px; pointer-events: none; opacity: 0; transition: opacity .12s; } #tt.is-on { opacity: 1; }
+.phead .typechip { margin: 0; flex: none; }
+.phead .dpill { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; border: 1px solid #868686; border-radius: 90px; font-size: 14px; color: #3C3C3C; white-space: nowrap; }
+.phead .pbtn { flex: none; height: 40px; }
+.stagewrap > .lgcard { height: 52px; }
+.stagewrap { gap: 16px; }
+.upanel { flex: none; width: 320px; min-height: 0; display: flex; flex-direction: column; background: #fff; border: 1.283px solid var(--hair); border-radius: 15.6px; box-shadow: 0 0 30.79px rgba(0, 0, 0, .04); overflow: hidden; align-self: stretch; }
+.upanel__head { display: flex; align-items: center; gap: 10px; padding: 12px 14px 12px 12px; border-bottom: 1px solid var(--hair); }
+.upanel__t { flex: 1; min-width: 0; text-align: start; font-size: 16px; font-weight: 600; line-height: 22px; }
+.upanel__t small { display: block; font-size: 14px; font-weight: 300; color: #6E6E6E; }
+.upanel__list { flex: 1; min-height: 0; overflow: auto; padding: 8px 10px 12px; display: grid; gap: 4px; align-content: start; }
+.uitem { display: grid; grid-template-columns: 1fr; gap: 4px 10px; align-items: start; padding: 10px 10px; border-radius: 12px; border: 1px solid transparent; text-align: start; cursor: pointer; }
+.uitem:hover { background: #F6F6F6; } .uitem.is-sel { border-color: #000; background: #F6F6F6; }   /* the marked card is only coloured: no checkbox, no label */
+.uitem__t { font-size: 15px; font-weight: 600; line-height: 22px; } .uitem__o { font-size: 14px; color: #6E6E6E; } .uitem__tag { justify-self: start; padding: 0 9px; font-size: 14px; border: 1px solid #CBCBCB; border-radius: 7px; color: #3C3C3C; }
+.node { touch-action: none; user-select: none; -webkit-user-select: none; transition: left .5s cubic-bezier(.16, 1, .3, 1), top .5s cubic-bezier(.16, 1, .3, 1), opacity .3s, filter .2s, scale .5s cubic-bezier(.3, 1.8, .5, 1), box-shadow .2s; }   /* a springy answer to the pointer; a re-pivot still glides the nodes */
+.world.is-phys .node { transition: opacity .3s, filter .2s, scale .5s cubic-bezier(.3, 1.8, .5, 1), box-shadow .2s; }   /* while the springs move the nodes, they follow without a glide */
+.tag:hover { scale: 1.07; } .tag:active { scale: .93; } .tag.is-drag { scale: 1.1; cursor: grabbing; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .22)); z-index: 4; } .tag.is-ind.is-drag { background: #fff; } .tag.is-pivot:hover { scale: 1.03; }
+@media (prefers-reduced-motion: reduce) { .tag, .tag:hover, .tag:active { scale: 1; } }
+.node.is-new { animation: nin .4s ease both; } @keyframes nin { from { opacity: 0; } to { opacity: 1; } }
+.tag.is-pivot { cursor: default; } .tag:not(.is-pivot) { cursor: pointer; }
+.ntip .hint { margin-top: 2px; padding-top: 4px; border-top: 1px solid #3C3C3C; font-size: 14px; color: #FFFFFF; }
+.world svg.edges { transition: opacity .2s; } .world.is-moving svg.edges { opacity: 0; }
+.empty { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-size: 18px; font-weight: 300; color: #6E6E6E; }
+/* composite pivot: the "+ / −" control that reveals or folds its components (as on the domain map) */
+.cx { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border-radius: 50%; background: #fff; border: 1px solid rgba(0, 0, 0, .35); cursor: pointer; z-index: 2; transition: background .2s, border-color .2s, opacity .2s; opacity: 0; pointer-events: none; }
+.cx[hidden] { display: none; }
+.cx.is-hov, .cx[aria-expanded="true"], .cx:focus-visible { opacity: 1; pointer-events: auto; }   /* "+" only on hover / focus; "−" stays while the components are shown */
+.cx:hover { border-color: #000; background: #F6F6F6; } .cx svg { width: 12px; height: 12px; fill: none; stroke: #000; stroke-width: 2.2; stroke-linecap: round; }
+.tag.node.is-fold { opacity: 0; pointer-events: none; scale: .8; }   /* a folded component fades and shrinks away; its connector fades with it */
+.edges path { transition: opacity .25s; } .edges path.e-fold { opacity: 0; }
+@media (max-width: 1100px) { .stagewrap > .phead { inset-inline: 16px 146px; } .upanel { width: auto; max-height: 300px; } }
+/* the side panel sits ABOVE the map (it was static, so the positioned map painted over it) */
+.upanel { position: relative; z-index: 3; }
+/* glass: every card that map elements can pass under is translucent and blurs what is below it (same as S2) */
+.stagewrap > .tbar, .stagewrap > .phead, .lgcard, .legend, .ctl, .npanel, .upanel { background: rgba(255, 255, 255, .58); -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5); border-color: rgba(255, 255, 255, .7); box-shadow: 0 4px 24px rgba(0, 0, 0, .07), inset 0 1px 0 rgba(255, 255, 255, .8); }
+.legend, .npanel, .upanel { background: rgba(255, 255, 255, .7); box-shadow: 0 8px 40px rgba(0, 0, 0, .12), inset 0 1px 0 rgba(255, 255, 255, .8); }
+.ctl button:hover { background: rgba(0, 0, 0, .05); }
+.info[aria-expanded="true"] { background: #E4E4E4; }
+#tt.is-compact { padding: 3px 10px; font-size: 14px; line-height: 24px; font-weight: 400; white-space: nowrap; border-radius: 7px; transition: none; }   /* the word "תיאור" looks like the tooltips of the tools beside it */
+#tt.is-pin { pointer-events: auto; user-select: text; -webkit-user-select: text; cursor: text; }   /* the pinned description can be selected and copied */
+</style>
+</head>
+<body>
+<header class="top">
+    <div class="start">
+      <form class="find is-collapsed" role="search" onsubmit="return false"><input type="search" name="q" placeholder="חיפוש תוצאה, מדד או שימוש" aria-label="חיפוש" autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></form>
+      <button class="ai" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/></svg><span>נשאל את ה-AI</span></button>
+    </div>
+    <div class="brand">
+      <nav class="nav" aria-label="ראשי"><a href="#" aria-current="page">אינדקס</a><a href="#">אודות</a></nav>
+      <a class="site" href="../figma-hero/index.html" aria-label="הקטלוג החברתי של הג'וינט"><img class="logo" src="../figma-hero/assets/8eb0a.svg" alt=""><span>הקטלוג החברתי</span></a>
+    </div>
+  </header>
+<main class="s2">
+  <div class="scope" role="group" aria-label="הקשר המקור">
+    <nav class="crumbs" id="crumbs" aria-label="מקור החקירה"></nav>
+  </div>
+  <div class="stagewrap" id="wrap">
+    <section class="panel phead" id="phead" aria-label="הצומת הנבחר"></section>
+    <div class="panel lgcard" id="lgcard"><button class="legend__tog" id="legend-tog" type="button" aria-expanded="false" aria-controls="legend"><span>מקרא</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    <aside class="panel legend" id="legendpop" aria-label="מקרא" hidden><div class="legend__body" id="legend"></div></aside>
+    <aside class="upanel" id="upanel" aria-label="שימושים"></aside>
+    <div class="rboard" id="rboard">
+      <div class="world" id="world"><svg class="edges" id="edges" aria-hidden="true"><defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L8.5 5 1 8.5" fill="none" stroke="#868686" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs></svg></div>
+      <div class="panel ctl" role="group" aria-label="בקרי מפה"><button type="button" id="b-full" aria-label="מסך מלא"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button type="button" aria-label="שכבות"><svg viewBox="0 0 24 24"><path d="M12 4l9 5-9 5-9-5 9-5z"/><path d="M3 14l9 5 9-5"/></svg></button><button type="button" id="b-in" aria-label="הגדלה"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" id="b-reset" aria-label="איפוס תצוגה"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></button><button type="button" id="b-out" aria-label="הקטנה"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
+    </div>
+    <div class="ntip" id="ntip" role="tooltip"></div>
+  </div>
+</main>
+  <footer class="foot">
+    <nav aria-label="תחתית"><a href="#">מידע מתודולוגי</a><a href="#">תנאי שימוש</a><a href="#">מדיניות פרטיות</a><a href="#">צור קשר</a></nav>
+    <span>© 2026 הג'וינט. כל הזכויות שמורות.</span>
+  </footer>
+<script src="../../prototype-client/assets/graph-data.js"></script>
+<script src="../assets/jdc-suggest.js"></script>
+<script src="../assets/jdc-tip.js"></script>
+<script src="../assets/jdc-chat.js"></script>
+<script src="../assets/jdc-comp-demo.js"></script>
+<script>
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg', G = window.JDC_GRAPH || null;
+  var DOM = {
+    wellbeing: { n: 'רווחה נפשית וחברתית', c: '#C5FFAC', d: '#5FBF3B' }, edu: { n: 'חינוך ופיתוח', c: '#CAB8F5', d: '#8D6CE0' }, econ: { n: 'ביטחון כלכלי', c: '#FFDBAF', d: '#F0A04B' },
+    health: { n: 'בריאות', c: '#CCEFF2', d: '#4FB4BF' }, belong: { n: 'שייכות ומעורבות', c: '#FFFDAA', d: '#D9C928' }
+  };   /* the five domain colours of the home-page cards */
+  var ORDER = ['econ', 'health', 'edu', 'wellbeing', 'belong'], BYNAME = {}; ORDER.forEach(function (k) { BYNAME[DOM[k].n] = k; });
+  var GLOW = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" overflow="visible"><g filter="url(#a)"><circle cx="11" cy="11" r="5" fill="@"/></g><g filter="url(#b)"><circle cx="11" cy="11" r="2" fill="@"/></g><defs><filter id="a" x="0" y="0" width="22" height="22" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3"/></filter><filter id="b" x="7" y="7" width="8" height="8" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1"/></filter></defs></svg>';   /* same geometry and blur as the home page's dot assets */
+  var GLOWC = '<svg xmlns="http://www.w3.org/2000/svg" width="26" height="24" viewBox="0 0 26 24" fill="none" overflow="visible"><defs><filter id="a" x="-10" y="-10" width="46" height="44" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.8"/></filter><filter id="b" x="-10" y="-10" width="46" height="44" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation=".6"/></filter></defs><g filter="url(#a)"><circle cx="8.5" cy="15" r="3" fill="@"/><circle cx="17.5" cy="15" r="3" fill="@"/><circle cx="13" cy="7" r="3" fill="@"/></g><g filter="url(#b)"><circle cx="8.5" cy="15" r="1.2" fill="@"/><circle cx="17.5" cy="15" r="1.2" fill="@"/><circle cx="13" cy="7" r="1.2" fill="@"/></g></svg>';   /* a composite: three small glowing dots (the same blurred dot, at 60%) */
+  var glowCacheC = {};
+  function glowSrcC(key) { return glowCacheC[key] || (glowCacheC[key] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(GLOWC.replace(/@/g, DOM[key].d))); }
+  var glowCache = {};
+  function glowSrc(key) { return glowCache[key] || (glowCache[key] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(GLOW.replace(/@/g, DOM[key].d))); }
+  function glowDot(key, comp) { var i = document.createElement('i'), im = document.createElement('img'); i.className = 'gd' + (comp ? ' comp' : ''); i.style.setProperty('--cd', DOM[key].d); im.src = comp ? glowSrcC(key) : glowSrc(key); im.alt = ''; im.draggable = false; i.appendChild(im); return i; }
+  function domOf(v) { return v[3] === 'ext' ? BYNAME[v[4]] : 'wellbeing'; }
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function sv(t, a, p) { var e = document.createElementNS(NS, t); Object.keys(a).forEach(function (k) { e.setAttribute(k, a[k]); }); if (p) p.appendChild(e); return e; }
+  function ico(d, cls) { var s = sv('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }); if (cls) s.setAttribute('class', cls); d.split('|').forEach(function (x) { sv('path', { d: x }, s); }); return s; }
+  var NODE_MAX_CHARS = 18;   /* the node-name rule */
+  function cut(t) { return t.length > NODE_MAX_CHARS ? t.slice(0, NODE_MAX_CHARS).replace(/\s+$/, '') + '…' : t; }
+  var TYPE = { outcome: 'תוצאה', indicator: 'מדד', composite: 'מדד מורכב' };
+  var $ = function (id) { return document.getElementById(id); };
+  var byId = {}; G.nodes.forEach(function (n) { byId[n.id] = n; });   if (window.JDCCompDemo) JDCCompDemo.relate(G, byId);   /* sketch: the component indicators get measured-outcome links */
+  var qs = new URLSearchParams(location.search), start = byId[qs.get('id')] || byId['w1-1'] || G.nodes.filter(function (n) { return n.domain === 'wellbeing' && n.kind === 'outcome'; })[0];
+  var srcDom = DOM[qs.get('dom')] ? qs.get('dom') : start.domain, srcTopic = qs.get('topic') || '', srcSub = qs.get('topic') ? (qs.get('sub') || '') : '', srcKind = qs.get('src') === 'list' ? 'list' : 'map';   /* where the exploration started: it stays, whatever the pivot is */
+  /* the way back (and each crumb) returns to the domain view exactly as it was left: its domain, topic and sub-topic; the population filters travel in the session */
+  var UPV = srcKind === 'list' ? '../s3-figma/index.html' : '../s2-figma/index.html', UPD = UPV + '?domain=' + srcDom, UPT = UPD + (srcTopic ? '&topic=' + encodeURIComponent(srcTopic) : ''), UP = UPT + (srcSub ? '&sub=' + encodeURIComponent(srcSub) : '');
+  var PLUS = 'M12 5v14M5 12h14', MINUS = 'M5 12h14', cOpen = true, cxBtn = null, cxT = 0;   /* a composite pivot: its components are shown (cOpen) or folded away */
+  var hist = [start.id], hi = 0, pivot = start, world = $('world'), edges = $('edges'), els = {}, E = [], P0 = {}, zoom = 1;
+  function kindOf(n) { return n.kind === 'composite' ? 'composite' : n.kind === 'indicator' ? 'indicator' : 'outcome'; }
+
+  document.documentElement.style.setProperty('--dd', DOM[srcDom].d);   /* the map's canvas carries a hint of the source domain's colour (the one in the crumbs), whatever the pivot is */
+  /* ---------- the bar: the domain views' own crumbs, level for level (no view name, no "קשרים"); the way Up is the close button, not a crumb ---------- */
+  var crumbs = $('crumbs');
+  function sepE() { var s = ico('M6 1L2 7l4 6', 'sep'); s.setAttribute('viewBox', '0 0 8 14'); return s; }   /* the chevron is drawn in an 8x14 box, as on the search results page (in the 24 box it came out a tiny dot) */
+  /* every level the domain views show, in the same order: ראשי > domain > topic ("הכל" while none is chosen) > sub-topic ("הכל" while none is chosen; only for a topic that has sub-topics) */
+  var home = el('a', 'crumb', 'ראשי'); home.href = '../figma-hero/index.html'; crumbs.appendChild(home);
+  crumbs.appendChild(sepE()); var cd = el('a'); cd.href = UPD; cd.appendChild(glowDot(srcDom)); cd.appendChild(el('span', '', DOM[srcDom].n)); crumbs.appendChild(cd);
+  crumbs.appendChild(sepE()); var ct = el('a', '', srcTopic || 'הכל'); ct.href = srcTopic ? UPT : UPD; crumbs.appendChild(ct);
+  var srcTopicEnt = srcTopic && G && G.topics && G.topics[srcDom] ? G.topics[srcDom].filter(function (t) { return t.name === srcTopic; })[0] : null;
+  if (srcTopicEnt && (srcTopicEnt.subs || []).length) { crumbs.appendChild(sepE()); var cs = el('a', '', srcSub || 'הכל'); cs.href = srcSub ? UP : UPT; crumbs.appendChild(cs); }
+
+  /* ---------- the Pivot Header ---------- */
+  var ph = $('phead'), bUp, bBack, bFwd, hText, hPill, hOpen;
+  function ib(d, label, href) { var a = el('a', 'nbtn2'); a.href = href || '#'; a.setAttribute('aria-label', label); a.title = label; a.appendChild(ico(d)); return a; }
+  bUp = ib('M6 6l12 12M18 6L6 18', 'סגירה וחזרה ל' + (srcKind === 'list' ? 'רשימת התחום' : 'מפת התחום'), UP);
+  bBack = ib('M9 6l6 6-6 6', 'חזרה לצומת הקודם'); bFwd = ib('M15 6l-6 6 6 6', 'קדימה');
+  hText = el('div', 'ptext'); hPill = el('span', 'dpill'); hOpen = el('a', 'pbtn');
+  ph.appendChild(bUp); ph.appendChild(bBack); ph.appendChild(bFwd); ph.appendChild(el('span', 'vsep')); ph.appendChild(hText); ph.appendChild(hOpen);
+  bBack.addEventListener('click', function (e) { e.preventDefault(); if (hi > 0) go(hi - 1); }); bFwd.addEventListener('click', function (e) { e.preventDefault(); if (hi < hist.length - 1) go(hi + 1); });
+  document.addEventListener('keydown', function (e) { if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); if (hi > 0) go(hi - 1); } if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); if (hi < hist.length - 1) go(hi + 1); } });
+  function paintHeader() {
+    var name = pivot.name.join(' '), k = kindOf(pivot);
+    hText.textContent = ''; var h1 = el('h1'), a = el('a', '', name); a.href = '../node-figma/index.html?id=' + encodeURIComponent(pivot.id); h1.title = name; h1.appendChild(a); hText.appendChild(hPill); hText.appendChild(el('span', 'typechip', TYPE[k])); hText.appendChild(h1);   /* from the start: the foreign-domain tag (when needed), the type (outcome / indicator / composite), the name */
+    if (pivot.desc) { var inf = el('button', 'info'); inf.type = 'button'; inf.setAttribute('aria-label', 'תיאור: ' + name); inf.dataset.desc = pivot.desc; inf.appendChild(ico('M12 3a9 9 0 100 18 9 9 0 000-18z|M12 11v5|M12 7.6v.2')); hText.appendChild(inf); }
+    hPill.hidden = pivot.domain === srcDom; hPill.textContent = ''; if (!hPill.hidden) { hPill.appendChild(glowDot(pivot.domain)); hPill.appendChild(el('span', '', DOM[pivot.domain].n)); hPill.title = 'התחום הקנוני של הצומת; החקירה התחילה ב' + DOM[srcDom].n; }
+    hOpen.textContent = ''; hOpen.href = '../node-figma/index.html?id=' + encodeURIComponent(pivot.id); hOpen.appendChild(el('span', '', k === 'outcome' ? 'לדף התוצאה' : 'לדף המדד'));
+    bBack.setAttribute('aria-disabled', String(hi === 0)); bFwd.setAttribute('aria-disabled', String(hi >= hist.length - 1));
+    document.title = name + ' · חקירת קשרים';
+  }
+
+  /* ---------- the relations of the pivot, and the map ---------- */
+  var USES = [
+    ['תכנית "צעד קדימה" למשפחות בסיכון', 'אשלים – עמותות הג׳וינט', 'תכנית'], ['דוח מדיניות: מיפוי מצוקה בקרב ילדים 2024', 'משרד הרווחה והביטחון החברתי', 'דוח מדיניות'], ['מחקר הערכה: השפעת תכניות קהילתיות', 'מכון ברוקדייל', 'מחקר'],
+    ['תכנית עירונית לחוסן קהילתי', 'עיריית ירושלים · אגף הרווחה', 'תכנית'], ['תכנית "החינוך לעתיד" במוסדות חינוך', 'המרכז להעצמת הילדים', 'תכנית'], ['דוח שנתי: מצב הרווחה בישראל', 'המוסד לביטוח לאומי', 'דוח מדיניות']
+  ];
+  var rels = [], neighbours = [], docs = [], usel = {}, off = {};
+  function hash(str) { var h = 7; for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 9973; return h; }
+  function relsOf(p) {
+    var r = []; G.edges.forEach(function (e) { if (e[2] === 'part') return; if (e[0] === p.id) r.push({ o: byId[e[1]], type: e[2], incoming: false }); else if (e[1] === p.id) r.push({ o: byId[e[0]], type: e[2], incoming: true }); });
+    if (p.kind === 'composite' && p.children) p.children.forEach(function (c) { var k = byId[c[0]]; if (k) r.push({ o: k, type: 'part', incoming: false }); });
+    var seen = {}; return r.filter(function (x) { if (!x.o || seen[x.o.id]) return false; seen[x.o.id] = 1; return true; });
+  }
+  function place(list, y, x0, x1) { var n = list.length; list.forEach(function (r, i) { P0[r.o.id] = [n === 1 ? (x0 + x1) / 2 : x0 + (x1 - x0) * i / (n - 1), y + (n > 5 && i % 2 ? 46 : 0)]; }); }
+  function layout() {
+    P0 = {}; P0[pivot.id] = [500, 300];
+    var outs = rels.filter(function (r) { return r.o.kind === 'outcome'; }), inds = rels.filter(function (r) { return r.o.kind !== 'outcome'; });
+    place(outs.filter(function (r) { return r.incoming; }), 95, 140, 860); place(outs.filter(function (r) { return !r.incoming; }), 505, 140, 860);
+    var parts = inds.filter(function (r) { return r.type === 'part'; }), side = inds.filter(function (r) { return r.type !== 'part'; });
+    var L = side.filter(function (r, i) { return i % 2 === 0; }), R = side.filter(function (r, i) { return i % 2 === 1; });
+    L.forEach(function (r, i) { P0[r.o.id] = [150, 300 + (i - (L.length - 1) / 2) * 90]; }); R.forEach(function (r, i) { P0[r.o.id] = [850, 300 + (i - (R.length - 1) / 2) * 90]; });
+    parts.forEach(function (r, i, a) { P0[r.o.id] = [500 + (i - (a.length - 1) / 2) * 200, 470]; });
+  }
+  function mkNode(o, isPivot) {
+    var k = o.kind === 'composite' ? 'composite' : o.kind === 'indicator' ? 'ind' : 'out', g = el('button', 'tag node is-new');
+    g.type = 'button'; g.dataset.id = o.id; g.appendChild(glowDot(o.domain, o.kind === 'composite')); g.appendChild(el('span')); g.addEventListener('click', function () { if (lastDrag) return; selectNode(o.id); }); wirePhysics(g, o.id); world.appendChild(g); return g;
+  }
+  function styleNode(g, o, isPivot) {
+    var isI = o.kind !== 'outcome', far = o.domain !== srcDom && !isPivot;
+    g.className = 'tag node ' + (isPivot ? 'is-out is-pivot' : isI ? 'is-ind' : far ? 'is-out is-far' : 'is-out');
+    g.querySelector('span').textContent = isPivot ? o.name.join(' ') : cut(o.name.join(' '));
+    var p = P0[o.id] || [500, 300]; g.style.left = p[0] / 10 + '%'; g.style.top = p[1] / 6 + '%';
+  }
+  function sync(animate) {
+    rels = relsOf(pivot); layout(); neighbours = rels.map(function (r) { return r.o.id; });
+    docs = USES.map(function () { return {}; }); neighbours.forEach(function (id, k) { docs[k % USES.length][id] = 1; var h = hash(id); if (h % 3 !== 0) docs[h % USES.length][id] = 1; if (h % 5 === 0) docs[(h >> 2) % USES.length][id] = 1; });
+    for (var u = 0; u < USES.length && neighbours.length; u++) if (!Object.keys(docs[u]).length) docs[u][neighbours[u % neighbours.length]] = 1;
+    usel = {}; off = {};
+    var all = [pivot].concat(rels.map(function (r) { return r.o; })), keep = {};
+    all.forEach(function (o) { keep[o.id] = 1; var g = els[o.id] || (els[o.id] = mkNode(o)); styleNode(g, o, o.id === pivot.id); });
+    Object.keys(els).forEach(function (id) { if (!keep[id]) { var g = els[id]; delete els[id]; g.style.opacity = 0; setTimeout(function () { g.remove(); }, 300); } });
+    E = rels.map(function (r) { var o = r.o, isOut = o.kind === 'outcome', pk = pivot.kind === 'outcome'; var from = r.incoming ? o.id : pivot.id, to = r.incoming ? pivot.id : o.id; var st = r.type === 'part' ? 'part' : (isOut && pk) ? (r.type === 'indirect' ? 'indirect' : 'direct') : (r.type === 'exists' ? 'exists' : r.type === 'gap' ? 'gap' : r.type === 'missing' ? 'missing' : 'direct'); if (!isOut || !pk) { from = pivot.id; to = o.id; if (!isOut && pivot.kind === 'outcome') { from = pivot.id; to = o.id; } } return [from, to, st, o.id]; });
+    resetPhysics(); ensureChip(); paintHeader(); paintUses(); hideTip();
+    $('rboard').querySelectorAll('.empty').forEach(function (x) { x.remove(); }); if (!rels.length) $('rboard').appendChild(el('p', 'empty', 'אין קשרים מתועדים בקטלוג.'));
+    world.classList.add('is-moving'); setTimeout(function () { draw(); placeChip(); world.classList.remove('is-moving'); }, animate ? 520 : 60);
+    try { history.replaceState(null, '', '?id=' + encodeURIComponent(pivot.id) + '&dom=' + srcDom + (srcTopic ? '&topic=' + encodeURIComponent(srcTopic) : '') + (srcSub ? '&sub=' + encodeURIComponent(srcSub) : '') + '&src=' + srcKind); } catch (e) { /* ignore */ }
+  }
+  function go(i) { closeCard(); hi = i; pivot = byId[hist[hi]]; sync(true); }
+  function repivot(id) { closeCard(); hist = hist.slice(0, hi + 1); hist.push(id); hi++; pivot = byId[id]; sync(true); }   /* the card's "מפת קשרים": the node becomes the pivot; Back returns */
+  function rel(n) { var r = n.getBoundingClientRect(), b = world.getBoundingClientRect(), k = zoom; return { l: (r.left - b.left) / k, r: (r.right - b.left) / k, t: (r.top - b.top) / k, b: (r.bottom - b.top) / k, w: r.width / k, h: r.height / k, cx: ((r.left + r.right) / 2 - b.left) / k }; }
+  function draw() {
+    while (edges.lastChild && edges.lastChild.tagName !== 'defs') edges.removeChild(edges.lastChild);
+    E.forEach(function (ed) {
+      if (!els[ed[0]] || !els[ed[1]]) return; var A = rel(els[ed[0]]), B = rel(els[ed[1]]), sx, sy, ex, ey, d;
+      if (Math.abs(A.cx - B.cx) > (A.w + B.w) / 2 * 0.7) { var right = B.cx > A.cx; sx = right ? A.r : A.l; ex = right ? B.l : B.r; sy = A.t + A.h / 2; ey = B.t + B.h / 2; var mx = (sx + ex) / 2; d = 'M' + sx + ' ' + sy + ' C' + mx + ' ' + sy + ' ' + mx + ' ' + ey + ' ' + ex + ' ' + ey; }
+      else { var down = B.t > A.t; sx = A.cx; ex = B.cx; sy = down ? A.b : A.t; ey = down ? B.t : B.b; var my = (sy + ey) / 2; d = 'M' + sx + ' ' + sy + ' C' + sx + ' ' + my + ' ' + ex + ' ' + my + ' ' + ex + ' ' + ey; }
+      var p = sv('path', { d: d, fill: 'none', stroke: '#868686', 'stroke-width': ed[2] === 'part' ? 1 : 1.2 }, edges); if (ed[2] === 'part' && !cOpen) p.setAttribute('class', 'e-fold');   /* a folded component's connector is born hidden: this map is redrawn every frame while a node is hovered, and a connector that is styled before its class lands would flash */
+      if (ed[2] === 'indirect' || ed[2] === 'gap') p.setAttribute('stroke-dasharray', '5 4'); if (ed[2] === 'missing') p.setAttribute('stroke-dasharray', '1.5 3.5'); if (ed[2] === 'part') p.setAttribute('opacity', '.7');
+      if (ed[2] === 'direct' || ed[2] === 'indirect') p.setAttribute('marker-end', 'url(#arw)'); p.dataset.o = ed[3]; p.dataset.s = ed[2];
+    });
+    applyOff();
+  }
+  function applyOff() {
+    var parts = {}; rels.forEach(function (r) { if (r.type === 'part') parts[r.o.id] = 1; });
+    Object.keys(els).forEach(function (id) { var f = !cOpen && !!parts[id]; els[id].style.display = off[id] ? 'none' : ''; els[id].classList.toggle('is-fold', f); els[id].tabIndex = f ? -1 : 0; });
+    [].forEach.call(edges.querySelectorAll('path[data-o]'), function (p) { p.style.display = off[p.dataset.o] ? 'none' : ''; p.classList.toggle('e-fold', !cOpen && p.dataset.s === 'part'); });
+  }
+  /* the composition control: "−" beside a composite pivot's colour dot folds its components, "+" reveals them; it follows the pivot and resets to "shown" on every re-pivot */
+  function ensureChip() {
+    if (!cxBtn) {
+      var b = el('button', 'cx'), s2 = sv('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }); sv('path', { d: MINUS }, s2); b.appendChild(s2); b.type = 'button';
+      b.addEventListener('click', function (e) { e.stopPropagation(); cOpen = !cOpen; if (!cOpen && nsel && rels.some(function (r) { return r.type === 'part' && r.o.id === nsel; })) closeCard(); paintChip(); applyOff(); });
+      world.appendChild(b); cxBtn = b;
+      function show() { clearTimeout(cxT); b.classList.add('is-hov'); } function hide() { clearTimeout(cxT); cxT = setTimeout(function () { b.classList.remove('is-hov'); }, 260); }
+      world.addEventListener('mouseover', function (e) { if (e.target.closest && e.target.closest('.is-pivot, .cx')) show(); }); world.addEventListener('mouseout', function (e) { if (e.target.closest && e.target.closest('.is-pivot, .cx')) hide(); });
+    }
+    cxBtn.hidden = !(pivot.kind === 'composite' && pivot.children && pivot.children.length); cOpen = true; paintChip(); placeChip();
+  }
+  function paintChip() { cxBtn.setAttribute('aria-expanded', String(cOpen)); cxBtn.setAttribute('aria-label', cOpen ? 'קיפול רכיבי המדד' : 'פריסת רכיבי המדד'); cxBtn.firstChild.firstChild.setAttribute('d', cOpen ? MINUS : PLUS); }
+  function placeChip() { var p = POS[pivot.id] || P0[pivot.id], g = els[pivot.id]; if (!cxBtn || cxBtn.hidden || !p || !g) return; cxBtn.style.left = 'calc(' + p[0] / 10 + '% + ' + (g.offsetWidth / 2 + 20) + 'px)'; cxBtn.style.top = p[1] / 6 + '%'; }
+
+  /* ---------- the springy feel, as on the domain map: relations are springs, every node has a home it drifts back to, a hovered node holds still while its neighbours lean toward it,
+     a node can be dragged by its label (never by its dot): the neighbours follow elastically, the dropped node stays and the neighbours return. Units: the layout's 1000 x 600. ---------- */
+  var MAG = { k: 0.03, home: 0.02, lean: 0.006, leanPx: 14, damp: 0.84, maxV: 40, hoverDelay: 140, dragPx: 5 };
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var alpha = 0, POS = {}, HOME = {}, VEL = {}, plinks = [], adj = {}, pinned = null, hoverId = null, hoverT = 0, physOn = false, lastDrag = false;
+  function resetPhysics() {   /* after every layout (first one and each re-pivot) */
+    alpha = 0; pinned = null; POS = {}; HOME = {}; VEL = {}; plinks = []; adj = {};
+    Object.keys(P0).forEach(function (id) { if (!els[id]) return; POS[id] = [P0[id][0], P0[id][1]]; HOME[id] = [P0[id][0], P0[id][1]]; VEL[id] = [0, 0]; adj[id] = []; });
+    E.forEach(function (ed) { var a = ed[0], b = ed[1]; if (!POS[a] || !POS[b]) return; plinks.push({ a: a, b: b, rest: Math.hypot(POS[a][0] - POS[b][0], POS[a][1] - POS[b][1]) }); adj[a].push(b); adj[b].push(a); });
+  }
+  function wirePhysics(g, id) {
+    g.addEventListener('pointerdown', function (e) { startDrag(e, id, g); });
+    g.addEventListener('mouseenter', function () { clearTimeout(hoverT); hoverT = setTimeout(function () { setHoverNode(id); }, MAG.hoverDelay); });
+    g.addEventListener('mouseleave', function () { clearTimeout(hoverT); setHoverNode(null); });
+  }
+  function movePos(id, x, y) { var p = POS[id]; p[0] = x; p[1] = y; if (id === pivot.id) placeChip(); els[id].style.left = x / 10 + '%'; els[id].style.top = y / 6 + '%'; }
+  function setHoverNode(id) { if (hoverId === id || RM) return; hoverId = id; if (id && !pinned) kick(); }
+  function kick() { if (physOn) return; physOn = true; world.classList.add('is-phys'); requestAnimationFrame(step); }
+  function step() {
+    var ids = Object.keys(POS), acc = {}, moved = [], energy = 0, cap = MAG.leanPx / zoom / ((world.offsetWidth || 1000) / 1000), heat = pinned ? 1 : alpha;
+    ids.forEach(function (id) { acc[id] = [0, 0]; });
+    plinks.forEach(function (l) {
+      var A = POS[l.a], B = POS[l.b], dx = B[0] - A[0], dy = B[1] - A[1], d = Math.hypot(dx, dy) || 1, f = MAG.k * heat * (d - l.rest) / d;
+      acc[l.a][0] += f * dx; acc[l.a][1] += f * dy; acc[l.b][0] -= f * dx; acc[l.b][1] -= f * dy;
+    });
+    ids.forEach(function (id) { acc[id][0] += (HOME[id][0] - POS[id][0]) * MAG.home; acc[id][1] += (HOME[id][1] - POS[id][1]) * MAG.home; });
+    if (hoverId && !pinned && POS[hoverId]) adj[hoverId].forEach(function (m) {
+      if (Math.hypot(POS[m][0] - HOME[m][0], POS[m][1] - HOME[m][1]) > cap) return;
+      acc[m][0] += (POS[hoverId][0] - POS[m][0]) * MAG.lean; acc[m][1] += (POS[hoverId][1] - POS[m][1]) * MAG.lean;
+    });
+    ids.forEach(function (id) {
+      if (id === pinned || id === hoverId) { VEL[id][0] = VEL[id][1] = 0; return; }
+      var v = VEL[id], P = POS[id]; v[0] = (v[0] + acc[id][0]) * MAG.damp; v[1] = (v[1] + acc[id][1]) * MAG.damp;
+      var sp = Math.hypot(v[0], v[1]); if (sp > MAG.maxV) { v[0] *= MAG.maxV / sp; v[1] *= MAG.maxV / sp; }
+      if (sp > 0.02) { movePos(id, P[0] + v[0], P[1] + v[1]); moved.push(id); energy += sp; }
+    });
+    if (pinned) moved.push(pinned);
+    if (moved.length) { draw(); if (nsel && moved.indexOf(nsel) > -1) placeCard(); }
+    if (!pinned) { alpha *= 0.965; if (alpha < 0.01) alpha = 0; }
+    if (energy > 0.15 || pinned || alpha > 0) requestAnimationFrame(step); else { physOn = false; world.classList.remove('is-phys'); }
+  }
+  function startDrag(e, id, g) {
+    if (e.button || RM || !POS[id]) return;
+    if (e.target.closest && e.target.closest('.gd')) return;   /* never from the colour dot */
+    var st = { x: e.clientX, y: e.clientY, px: POS[id][0], py: POS[id][1], on: false, pid: e.pointerId };
+    function mv(ev) {
+      if (!POS[id]) return; var dx = ev.clientX - st.x, dy = ev.clientY - st.y;
+      if (!st.on) { if (Math.hypot(dx, dy) < MAG.dragPx) return; st.on = true; pinned = id; g.classList.add('is-drag'); hideTip(); try { g.setPointerCapture(st.pid); } catch (_) {} kick(); }
+      movePos(id, st.px + dx / (zoom * (world.offsetWidth || 1000) / 1000), st.py + dy / (zoom * (world.offsetHeight || 600) / 600)); kick();
+    }
+    function up() {
+      window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+      if (st.on) { if (HOME[id]) HOME[id] = [POS[id][0], POS[id][1]]; alpha = 0.12; pinned = null; g.classList.remove('is-drag'); lastDrag = true; setTimeout(function () { lastDrag = false; }, 0); kick(); }
+    }
+    window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+  }
+
+  /* ---------- usage filters: one usage is marked at a time; a node stays if that usage documents it; a click on the marked card clears it (none marked = everything) ---------- */
+  var upanel = $('upanel');
+  function paintUses() {
+    upanel.textContent = '';
+    var head = el('div', 'upanel__head'), t = el('div', 'upanel__t'); t.appendChild(document.createTextNode('שימושים מתועדים')); t.appendChild(el('small', '', 'מפת קשרים · ' + USES.length + ' שימושים'));
+    head.appendChild(t); upanel.appendChild(head);
+    var list = el('div', 'upanel__list'); USES.forEach(function (x, i) { var c = el('div', 'uitem' + (usel[i] ? ' is-sel' : '')); c.setAttribute('role', 'button'); c.setAttribute('aria-pressed', String(!!usel[i])); c.tabIndex = 0; c.appendChild(el('span', 'uitem__t', x[0])); c.appendChild(el('span', 'uitem__o', x[1])); c.appendChild(el('span', 'uitem__tag', x[2]));
+      function flip() { var was = !!usel[i]; usel = {}; if (!was) usel[i] = 1; recompute(); } c.addEventListener('click', flip); c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } }); list.appendChild(c); });
+    upanel.appendChild(list);
+  }
+  function recompute() { closeCard(); off = {}; var sel = Object.keys(usel); if (sel.length) neighbours.forEach(function (id) { var on = sel.some(function (i) { return docs[i][id]; }); if (!on) off[id] = 1; }); paintUses(); applyOff(); }
+
+
+  /* ---------- node card: a click on a connected node opens its card, next to the node (as on the domain map). "מפת קשרים" makes the node the pivot (Back returns); the primary action opens its page ---------- */
+  var ncard = el('aside', 'panel npanel'), nsel = null; ncard.id = 'ncard'; ncard.setAttribute('role', 'dialog'); ncard.setAttribute('aria-label', 'פרטי צומת'); document.body.appendChild(ncard);
+  function hashOf(str) { var n = 0; for (var i = 0; i < str.length; i++) n = (n * 31 + str.charCodeAt(i)) % 9973; return n; }
+  function infoOf(o) {
+    var k = kindOf(o), ind = k !== 'outcome', name = o.name.join(' '), h0 = hashOf(name), uses = 3 + h0 % 14, st = o.st, cat = [DOM[o.domain].n, o.topic, o.sub].filter(Boolean);
+    var stats = ind ? (k === 'composite' && o.children ? [[o.children.length, 'תתי-מדדים']] : []).concat([[st ? st.direct + st.indirect : 1 + h0 % 4, 'תוצאות מקושרות'], [uses, 'שימושים מתועדים']])
+                    : [[st ? st.infl : 1, 'תוצאות משפיעות'], [st ? st.infd : 1, 'תוצאות מושפעות'], [st ? st.inds : 2, 'מדדים מקושרים'], [uses, 'שימושים מתועדים']];
+    return { id: o.id, name: name, type: TYPE[k], ind: ind, cat: cat, stats: stats,
+      desc: o.desc ? o.desc : (ind ? 'מדד המודד היבט של התוצאה, עם מקור נתונים ותדירות מוגדרים.' : 'תוצאה חברתית בקטלוג, עם מדדים מקושרים ושימושים מתועדים.'),
+      href: '../node-figma/index.html?id=' + encodeURIComponent(o.id) };
+  }
+  function markSel() { Object.keys(els).forEach(function (id) { els[id].classList.toggle('is-sel', id === nsel); }); }
+  /* the rule for every card: to the LEFT of its node, as far as the window allows; only when it does not fit there, to its right. The height is centred on the node and kept between the bars. */
+  function placeCard() {
+    if (!nsel || !els[nsel]) return;
+    var r = els[nsel].getBoundingClientRect(), pw = ncard.offsetWidth, ph = ncard.offsetHeight, gap = 18, M = 8, left = r.left - gap - pw;
+    if (left < M) { left = r.right + gap; if (left + pw > innerWidth - M) left = Math.max(M, Math.min(innerWidth - pw - M, r.left + r.width / 2 - pw / 2)); }   /* no room on either side: centred on the node */
+    var minY = document.querySelector('.phead').getBoundingClientRect().bottom + 10, foot = document.querySelector('.foot'), maxY = Math.max(minY, (foot ? foot.getBoundingClientRect().top : innerHeight) - ph - 10), y = r.top + r.height / 2 - ph / 2;
+    ncard.style.left = left + 'px'; ncard.style.top = Math.max(minY, Math.min(maxY, y)) + 'px';
+  }
+  function closeCard() { nsel = null; ncard.classList.remove('is-on'); markSel(); }
+  function selectNode(id) {
+    if (nsel === id) { closeCard(); return; }
+    nsel = id; hideTip(); markSel();
+    var d = infoOf(byId[id]); ncard.textContent = '';
+    var head = el('div', 'npanel__head'); head.appendChild(el('h2', '', d.name)); head.appendChild(el('span', 'chip2', d.type)); ncard.appendChild(head);
+    ncard.appendChild(el('p', 'desc', d.desc)); if (d.cat.length) ncard.appendChild(el('p', 'cat', d.cat.join(' · ')));
+    ncard.appendChild(el('hr'));
+    var dl = el('dl'); dl.style.setProperty('--cols', d.stats.length); d.stats.forEach(function (x) { var w = el('div'); w.appendChild(el('dt', '', x[1])); w.appendChild(el('dd', '', String(x[0]))); dl.appendChild(w); }); ncard.appendChild(dl);
+    ncard.appendChild(el('hr'));
+    var acts = el('div', 'nacts'), a1 = el('a', 'nbtn'), a2 = el('a', 'nbtn is-primary');
+    a1.href = '#'; a1.appendChild(ico('M6 7a2 2 0 100 .01|M18 5a2 2 0 100 .01|M17 18a2 2 0 100 .01|M7.8 8l8.4-2M17.4 7.2l-.4 9M7.5 8.6l8.2 8')); a1.appendChild(el('span', '', 'מפת קשרים'));
+    a1.addEventListener('click', function (e) { e.preventDefault(); repivot(d.id); });
+    a2.href = d.href; a2.appendChild(el('span', '', d.ind ? 'פתיחת המדד' : 'פתיחת התוצאה')); a2.appendChild(ico('M12 3a9 9 0 100 18 9 9 0 000-18z|M14 8l-4 4 4 4'));
+    if (id !== pivot.id) acts.appendChild(a1); acts.appendChild(a2); ncard.appendChild(acts);   /* the pivot's own card has no "מפת קשרים": this is its map */
+    ncard.classList.add('is-on'); placeCard();
+  }
+  document.addEventListener('click', function (e) { if (!nsel) return; if (ncard.contains(e.target) || (e.target.closest && e.target.closest('.node'))) return; closeCard(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nsel) closeCard(); });
+  window.addEventListener('resize', placeCard);
+
+  /* ---------- tooltip: the hint says what a click does here ---------- */
+  var tip = $('ntip');
+  function showTip(g) { if ($('ncard').classList.contains('is-on')) return; var o = byId[g.dataset.id], isP = g.classList.contains('is-pivot'); tip.textContent = ''; tip.appendChild(el('strong', '', o.name.join(' '))); tip.appendChild(el('span', '', TYPE[kindOf(o)] + ' · ' + (o.topic || DOM[o.domain].n) + (o.domain !== srcDom ? ' · ' + DOM[o.domain].n : ''))); tip.appendChild(el('span', 'hint', isP ? 'הצומת שסביבו מתבצעת החקירה' : 'לחיצה: פרטי הצומת')); tip.classList.add('is-on'); var r = g.getBoundingClientRect(), t = tip.getBoundingClientRect(), left = Math.min(Math.max(8, r.left + r.width / 2 - t.width / 2), innerWidth - t.width - 8); tip.style.left = left + 'px'; tip.style.top = Math.max(8, r.top - t.height - 12) + 'px'; tip.style.setProperty('--ax', (r.left + r.width / 2 - left) + 'px'); }
+  function hideTip() { tip.classList.remove('is-on'); }
+  document.addEventListener('mouseover', function (e) { var g = e.target.closest && e.target.closest('.node'); if (g) showTip(g); }); document.addEventListener('mouseout', function (e) { if (e.target.closest && e.target.closest('.node')) hideTip(); });
+  /* hovering a usage previews it on the map: the nodes it does not cover grey out, with their connectors (nothing is filtered until the usage is chosen) */
+  var hovUse = null;
+  function previewUse(i) {
+    Object.keys(els).forEach(function (id) { els[id].classList.toggle('is-grey', i >= 0 && id !== pivot.id && !docs[i][id]); });
+    [].forEach.call(edges.querySelectorAll('path[data-o]'), function (p) { p.classList.toggle('is-grey', i >= 0 && !docs[i][p.dataset.o]); });
+  }
+  document.addEventListener('mouseover', function (e) {
+    var c = e.target.closest && e.target.closest('.uitem'); if (c === hovUse) return; hovUse = c || null;
+    previewUse(c ? [].indexOf.call(document.querySelectorAll('.uitem'), c) : -1);
+  });
+  document.addEventListener('focusin', function (e) { var g = e.target.closest && e.target.closest('.node'); if (g) showTip(g); }); document.addEventListener('focusout', hideTip);
+  window.addEventListener('resize', draw);
+
+  function buildLegend() {
+    var lg = $('legend');
+    function dotK(key, c2) { return glowDot(key, c2 === 'comp'); } function tgS(c2, key) { var t = el('span', 'tg ' + c2); t.appendChild(dotK(key)); return t; }
+    function line(style, arrow) { var s = sv('svg', { viewBox: '0 0 34 10', class: 'ln', 'aria-hidden': 'true' }); var p = sv('path', { d: arrow ? 'M2 5H29' : 'M2 5H32', stroke: '#868686', 'stroke-width': style === 'part' ? 1 : 1.2, fill: 'none' }, s); if (style === 'dash') p.setAttribute('stroke-dasharray', '5 4'); if (style === 'dot') p.setAttribute('stroke-dasharray', '1.5 3.5'); if (style === 'part') p.setAttribute('opacity', '.7'); if (arrow) sv('path', { d: 'M27 1.5L32 5l-5 3.5', stroke: '#868686', 'stroke-width': 1.4, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, s); return s; }
+    function group(title, rows) { var g = el('div', 'lg'), ul = el('ul'); g.appendChild(el('h4', '', title)); rows.forEach(function (r) { var li = el('li'); li.appendChild(r[0]); li.appendChild(el('span', '', r[1])); ul.appendChild(li); }); g.appendChild(ul); lg.appendChild(g); }
+    group('צמתים', [[tgS('o', srcDom), 'תוצאה (עם מסגרת)'], [dotK(srcDom), 'מדד (ללא מסגרת)'], [dotK(srcDom, 'comp'), 'מדד מורכב'], [tgS('f', srcDom === 'econ' ? 'wellbeing' : 'econ'), 'תוצאה מחוץ לתחום הנוכחי']]);
+    group('תחומים', ORDER.map(function (k) { return [dotK(k), DOM[k].n]; }));
+    group('קשר בין תוצאות', [[line('solid', true), 'ישיר'], [line('dash', true), 'עקיף']]);
+    group('כיסוי תוצאה–מדד', [[line('solid'), 'קיים'], [line('dash'), 'קיים עם פער'], [line('dot'), 'חסר']]);
+    group('מדד מורכב', [[line('part'), 'הרכב (תתי-מדדים)']]);
+    var tog = $('legend-tog'), box = $('legendpop');
+    function setLg(o) { tog.setAttribute('aria-expanded', String(o)); box.hidden = !o; }
+    tog.addEventListener('click', function (e) { e.stopPropagation(); setLg(tog.getAttribute('aria-expanded') !== 'true'); });
+    document.addEventListener('click', function (e) { if (!box.hidden && !box.contains(e.target)) setLg(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) { setLg(false); tog.focus(); } });
+    setLg(false);
+  }
+  function wireControls() {
+    $('b-full').addEventListener('click', function () { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); });
+    /* the relations map's camera: the buttons, the wheel (zooming about the pointer) and a drag on the empty board (panning, with a short glide), as on the domain map */
+    var tx = 0, ty = 0, board = $('rboard'), pan = null, glide = 0, trail = [], settleT, RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function paintView(anim) { world.style.transition = anim ? '' : 'none'; world.style.transform = 'translate(' + tx + 'px, ' + ty + 'px) scale(' + zoom + ')'; }
+    function settle() { clearTimeout(settleT); settleT = setTimeout(function () { draw(); if (typeof placeCard === 'function') placeCard(); hideTip(); }, 280); }
+    function clampPan() { var W = board.clientWidth, H = board.clientHeight; tx = Math.max(-W, Math.min(W, tx)); ty = Math.max(-H, Math.min(H, ty)); }
+    function stopGlide() { cancelAnimationFrame(glide); glide = 0; }
+    function setZoom(k, cx, cy, anim) {   /* cx, cy: the zoom's fixed point, from the centre of the map's box (default: the centre) */
+      var z2 = Math.max(.5, Math.min(2.4, k)); if (z2 === zoom) return; var f = z2 / zoom; cx = cx || 0; cy = cy || 0;
+      tx = cx - f * (cx - tx); ty = cy - f * (cy - ty); zoom = z2; clampPan(); paintView(anim !== false); settle();
+    }
+    $('b-in').addEventListener('click', function () { stopGlide(); setZoom(zoom + .15); }); $('b-reset').addEventListener('click', function () { stopGlide(); tx = 0; ty = 0; zoom = 1; paintView(true); settle(); }); $('b-out').addEventListener('click', function () { stopGlide(); setZoom(zoom - .15); });
+    board.addEventListener('wheel', function (e) {
+      if (e.target.closest && e.target.closest('.ctl')) return; e.preventDefault(); stopGlide();
+      var br = board.getBoundingClientRect(); setZoom(zoom * Math.exp(-e.deltaY * 0.0016), e.clientX - (br.left + world.offsetLeft + world.offsetWidth / 2), e.clientY - (br.top + world.offsetTop + world.offsetHeight / 2), false);
+    }, { passive: false });
+    board.addEventListener('pointerdown', function (e) {
+      if (e.button || (e.target.closest && e.target.closest('.tag, .ctl, .panel, button, a'))) return;
+      stopGlide(); trail = []; pan = { x: e.clientX, y: e.clientY, tx: tx, ty: ty, moved: false }; try { board.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    board.addEventListener('pointermove', function (e) {
+      if (!pan) return; var dx = e.clientX - pan.x, dy = e.clientY - pan.y; if (!pan.moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+      pan.moved = true; board.classList.add('is-pan'); hideTip(); tx = pan.tx + dx; ty = pan.ty + dy; clampPan(); paintView(false);
+      trail.push({ t: performance.now(), x: e.clientX, y: e.clientY }); if (trail.length > 8) trail.shift();
+    });
+    function endPan() {
+      var was = pan; pan = null; board.classList.remove('is-pan'); if (!was || !was.moved) return;
+      var now = performance.now(), last = trail[trail.length - 1];
+      if (RM || trail.length < 2 || now - last.t > 70) { settle(); return; }   /* a drag that rests before release does not glide */
+      var first = trail.filter(function (p) { return last.t - p.t <= 90; })[0] || trail[0], dt = Math.max(1, last.t - first.t), vx = (last.x - first.x) / dt, vy = (last.y - first.y) / dt, sp = Math.hypot(vx, vy);
+      if (sp < .12) { settle(); return; } if (sp > 2.4) { vx *= 2.4 / sp; vy *= 2.4 / sp; }
+      var prevT = now;
+      (function frame(t) {
+        var d = Math.min(40, t - prevT); prevT = t; tx += vx * d; ty += vy * d; clampPan(); paintView(false);
+        var k = Math.exp(-d / 260); vx *= k; vy *= k;
+        if (Math.hypot(vx, vy) > .02) glide = requestAnimationFrame(frame); else { glide = 0; settle(); }
+      })(now);
+    }
+    board.addEventListener('pointerup', endPan); board.addEventListener('pointercancel', function () { pan = null; board.classList.remove('is-pan'); });
+  }
+
+  /* the header search, collapsed to an icon (this page has no search of its own) */
+  (function () { var form = document.querySelector('.find'), inp = form.querySelector('input'); form.classList.add('is-collapsed'); form.addEventListener('click', function () { if (form.classList.contains('is-collapsed')) { form.classList.remove('is-collapsed'); inp.focus(); } }); inp.addEventListener('blur', function () { if (!inp.value.trim()) form.classList.add('is-collapsed'); }); inp.addEventListener('keydown', function (e) { if (e.key === 'Escape') { inp.value = ''; inp.blur(); } }); })();
+
+  sync(false); buildLegend(); wireControls();
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(draw);
+})();
+</script>
+<div id="tt" role="tooltip"></div>
+<script>
+(function () {
+  var tt = document.getElementById('tt');
+  function showTip(b, compact) { tt.textContent = b.dataset.desc; tt.classList.toggle('is-compact', !!compact); tt.classList.add('is-on'); var r = b.getBoundingClientRect(), w = tt.offsetWidth, h = tt.offsetHeight; var left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)), top = r.top - h - 8; if (top < 8) top = r.bottom + 8; tt.style.left = left + 'px'; tt.style.top = top + 'px'; }
+  function hideTip() { tt.classList.remove('is-on', 'is-pin'); }
+  /* the info tool: hover shows the word "תיאור"; a click replaces it with the full description and keeps it until the next click, Esc, a click elsewhere or a scroll */
+  var pinnedInfo = null;
+  function unpin() { if (pinnedInfo) { pinnedInfo.setAttribute('aria-expanded', 'false'); pinnedInfo = null; tt.classList.remove('is-pin'); } }
+  function showTipText(b, text) { var d = b.dataset.desc; b.dataset.desc = text; showTip(b, true); b.dataset.desc = d; }
+  document.addEventListener('mouseover', function (e) { var b = e.target.closest && e.target.closest('.phead .info'); if (b && pinnedInfo !== b) { unpin(); showTipText(b, 'תיאור'); } });
+  document.addEventListener('mouseout', function (e) { var b = e.target.closest && e.target.closest('.phead .info'); if (b && pinnedInfo !== b) hideTip(); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.phead .info');
+    if (b) { if (pinnedInfo === b) { unpin(); showTipText(b, 'תיאור'); } else { unpin(); pinnedInfo = b; b.setAttribute('aria-expanded', 'true'); showTip(b); tt.classList.add('is-pin'); } return; }
+    if (e.target.closest && e.target.closest('#tt')) return;   /* a click inside the pinned description (selecting its text) keeps it open */
+    if (pinnedInfo) { unpin(); hideTip(); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && pinnedInfo) { var b = pinnedInfo; unpin(); hideTip(); b.focus(); } });
+  document.addEventListener('focusin', function (e) { var b = e.target.closest && e.target.closest('.phead .info'); if (b && pinnedInfo !== b) showTipText(b, 'תיאור'); });
+  document.addEventListener('focusout', function () { if (!pinnedInfo) hideTip(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head><meta name="robots" content="noindex, nofollow"><script src="../../gate.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>דף צומת · לפי עיצוב ה-Figma של הפרויקט</title>
+<link rel="stylesheet" href="../assets/jdc-motion.css">
+<style>
+/* S2 domain map, drawn in the language of the Figma home page (study only: the prototype itself is untouched).
+   Same fonts, header, dotted canvas, white tag nodes with glowing dots and hairline connectors as figma-hero. */
+@font-face { font-family: "Afek 1.5 AAA"; font-weight: 300; src: local("Afek 1.5 AAA Light"), local("Afek1.5AAA-Light"), url("../figma-hero/fonts/Afek-1.5-AAA-Light.woff2") format("woff2"), url("../figma-hero/fonts/Afek-1.5-AAA-Light.otf") format("opentype"), url("../figma-hero/fonts/Afek-1.5-AAA-Light.ttf") format("truetype"); }
+@font-face { font-family: "Afek 1.5 AAA"; font-weight: 400; src: local("Afek 1.5 AAA Regular"), local("Afek1.5AAA-Regular"), url("../figma-hero/fonts/Afek-1.5-AAA-Regular.woff2") format("woff2"), url("../figma-hero/fonts/Afek-1.5-AAA-Regular.otf") format("opentype"), url("../figma-hero/fonts/Afek-1.5-AAA-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Afek 1.5 AAA"; font-weight: 600; src: local("Afek 1.5 AAA DemiBold"), local("Afek1.5AAA-DemiBold"), url("../figma-hero/fonts/Afek-1.5-AAA-DemiBold.woff2") format("woff2"), url("../figma-hero/fonts/Afek-1.5-AAA-DemiBold.otf") format("opentype"), url("../figma-hero/fonts/Afek-1.5-AAA-DemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Afek 1.5 AAA"; font-weight: 700; src: local("Afek 1.5 AAA Bold"), local("Afek1.5AAA-Bold"), url("../figma-hero/fonts/Afek-1.5-AAA-Bold.woff2") format("woff2"), url("../figma-hero/fonts/Afek-1.5-AAA-Bold.otf") format("opentype"), url("../figma-hero/fonts/Afek-1.5-AAA-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Mikhmoret DL 1.1 AAA"; font-weight: 300; src: local("Mikhmoret DL 1.1 AAA Light"), local("MikhmoretDL1.1AAA-Light"), url("../figma-hero/fonts/Mikhmoret-DL-1.1-AAA-Light.woff2") format("woff2"), url("../figma-hero/fonts/Mikhmoret-DL-1.1-AAA-Light.otf") format("opentype"), url("../figma-hero/fonts/Mikhmoret-DL-1.1-AAA-Light.ttf") format("truetype"); }
+@font-face { font-family: "Mikhmoret DL 1.1 AAA"; font-weight: 400; src: local("Mikhmoret DL 1.1 AAA Regular"), local("MikhmoretDL1.1AAA-Regular"), url("../figma-hero/fonts/Mikhmoret-DL-1.1-AAA-Regular.woff2") format("woff2"), url("../figma-hero/fonts/Mikhmoret-DL-1.1-AAA-Regular.otf") format("opentype"), url("../figma-hero/fonts/Mikhmoret-DL-1.1-AAA-Regular.ttf") format("truetype"); }
+:root {
+  --ground: #F6F6F6; --tint: 3%; --stage: color-mix(in srgb, var(--ground), var(--dd, var(--ground)) var(--tint)); --ink: #000; --hair: #E2E2E2; --edge: #CBCBCB; --dot: #BCBCBC;
+  --afek: "Afek 1.5 AAA", "Heebo", "Arial Hebrew", system-ui, sans-serif;
+  --mikh: "Mikhmoret DL 1.1 AAA", "Heebo", "Arial Hebrew", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { background: #fff; }
+body { font-family: var(--afek); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+body { overflow: hidden; height: 100vh; height: 100dvh; display: flex; flex-direction: column; }   /* the screen is exactly the window high: header, content, footer */
+body::before { content: ""; position: fixed; top: 140px; left: 0; right: 0; bottom: 0; z-index: 0; pointer-events: none; border-radius: 50px 50px 0 0; background: var(--stage) radial-gradient(circle, var(--dot) 1px, transparent 1.25px) -3px -4px / 18px 18px; transition: background-color .5s ease; }   /* --stage: the canvas grey with a 3% hint of the domain colour (--dd), set from the node's domain */   /* the canvas: #F6F6F6, 50px top corners, starts under the 76px header */
+.top { position: fixed; z-index: 5; top: 0; left: 0; right: 0; height: 76px; padding: 0 37px 0 32px; background: #fff; direction: ltr; display: flex; align-items: center; justify-content: space-between; }
+.nav { display: flex; align-items: center; gap: 8px; direction: rtl; height: 39px; }   /* two separate capsules: the current one filled black, the other only a hairline outline */
+.nav a { display: grid; place-items: center; height: 39px; padding: 0 24px; font-size: 18px; letter-spacing: 1.26px; white-space: nowrap; font-family: var(--mikh); font-weight: 300; background: #fff; border: 1px solid rgba(0, 0, 0, .22); border-radius: 90px; transition: border-color .2s; }
+.nav a:not([aria-current]):hover { border-color: #000; }
+.nav a[aria-current] { background: #000; border-color: #000; color: #fff; font-weight: 400; }
+.logo { display: block; width: 31.3px; height: 39px; }
+.site { display: flex; align-items: center; gap: 12px; direction: rtl; }   /* the logo and the site name, one link home */
+.site span { font-family: var(--mikh); font-weight: 400; font-size: 22px; letter-spacing: 1.4px; white-space: nowrap; }
+@media (max-width: 640px) { .site span { display: none; } }   /* phones: the bar has no room for the name */
+@media (max-width: 640px) { .top { padding: 0 12px; } .brand { gap: 10px; } .nav { gap: 6px; } .nav a { padding: 0 14px; font-size: 16px; letter-spacing: .6px; } .start { gap: 8px; } }   /* phones: a compact header that fits 360px */
+@media (max-width: 520px) { .ai { width: 39px; padding: 0; justify-content: center; } .ai span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }   /* AI button: icon only (the text stays for screen readers) */
+/* the content scrolls inside the canvas: the white header and two corner masks (the canvas's 50px top corners) hide whatever rises past its top edge */
+.top::before, .top::after { display: none; content: ""; position: absolute; top: 76px; width: 50px; height: 50px; pointer-events: none; }
+.top::before { left: 0; background: radial-gradient(circle at 100% 100%, transparent 49.5px, #fff 50px); }
+.top::after { right: 0; background: radial-gradient(circle at 0 100%, transparent 49.5px, #fff 50px); }
+.brand { display: flex; align-items: center; gap: 22px; }   /* the nav sits next to the logo, at the end of the bar */
+.start { display: flex; align-items: center; gap: 14px; }
+.ai { display: inline-flex; align-items: center; gap: 9px; height: 39px; padding: 0 18px 0 14px; background: #000; color: #fff; border-radius: 90px; font-size: 16px; white-space: nowrap; direction: rtl; transition: opacity .2s; }   /* the prototype's primary header button: ask the AI */
+.ai:hover { opacity: .8; } .ai svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.find { display: flex; align-items: center; gap: 2px; direction: rtl; width: 320px; height: 39px; padding: 0 16px; background: #fff; border: 1px solid rgba(0, 0, 0, .22); border-radius: 90px; transition: border-color .2s; }
+.find:focus-within { border-color: #000; }
+.find { transition: width .22s, padding .22s; overflow: hidden; }
+.find.is-collapsed { width: 39px; padding: 0; justify-content: center; cursor: pointer; }   /* these screens have their own search in the title bar: the header one rests as an icon and opens on click */
+.find.is-collapsed input { display: none; }
+.find.is-collapsed:hover { border-color: #000; }
+.find input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 400 17px var(--afek); letter-spacing: .4px; color: #000; padding: 0 12px 0 10px; text-overflow: clip; }   /* side padding: a letter that overhangs its box (the last one, at the left end) is no longer cut by the field */
+.find input::placeholder { color: #6E6E6E; opacity: 1; }
+.find svg { width: 18px; height: 18px; flex: none; fill: none; stroke: #000; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.tag { position: absolute; display: flex; align-items: center; justify-content: flex-end; gap: 7px; padding: 6px 10px; background: #fff; border-radius: 7px; filter: drop-shadow(0 0 2px rgba(0, 0, 0, .07)); font-size: 15px; white-space: nowrap; cursor: pointer; transition: filter .2s, opacity .25s; }
+.gd { position: relative; width: 10px; height: 10px; flex: none; }   /* the home page's dot: two blurred ellipses (the Figma glow), here in the DOMAIN colour */
+.gd img { position: absolute; inset: -6px; width: 22px; height: 22px; max-width: none; pointer-events: none; -webkit-user-drag: none; user-select: none; }   /* the glow is a picture: the browser must never drag it as one */
+.gd.comp { margin-inline: 4px; }
+.gd.comp img { inset: auto; left: 50%; top: 50%; width: 26px; height: 24px; margin: -12px 0 0 -13px; }   /* composite indicator: three small glowing dots, the house dot's own gradient, in a triangle ("made of parts") */
+.tag.is-out { box-shadow: 0 0 0 1px #000; }   /* outcomes carry a contour... */
+.tag.is-ind { background: none; filter: none; padding: 6px 4px; }   /* ...indicators do not */
+.tag.is-far { box-shadow: 0 0 0 1px #CBCBCB; color: #6E6E6E; }   /* outside the current domain: light contour, grey text; the dot keeps its own domain colour */
+.tag.is-out:hover { filter: drop-shadow(0 0 6px rgba(0, 0, 0, .16)); } .tag.is-ind:hover { background: #fff; }
+.tag.is-sel { background: #fff; box-shadow: 0 0 0 2px #000; color: #000; }
+.tag.is-dim { opacity: .3; }
+.node { transform: translate(-50%, -50%); }
+
+/* the screen: breadcrumb row on top, the map under it, panels on the canvas */
+.s2 { position: relative; z-index: 1; padding: 140px 0 0; flex: 1; min-height: 620px; display: flex; flex-direction: column; }
+.scope { position: fixed; z-index: 6; top: 76px; left: 0; right: 0; height: 64px; padding: 0 56px; background: #fff; display: flex; align-items: center; gap: 10px; direction: rtl; }   /* navigation and filters live in their own white bar, off the map background */
+.scope::before, .scope::after { content: ""; position: absolute; top: 64px; width: 50px; height: 50px; pointer-events: none; }
+.scope::before { left: 0; background: radial-gradient(circle at 100% 100%, transparent 49.5px, #fff 50px); }
+.scope::after { right: 0; background: radial-gradient(circle at 0 100%, transparent 49.5px, #fff 50px); }
+.nav2 { display: inline-flex; align-items: center; height: 40px; background: #fff; border: 1.283px solid var(--hair); border-radius: 90px; box-shadow: 0 0 30.79px rgba(0, 0, 0, .04); }   /* category navigation: ONE joined path */
+.nav2 .crumb { padding: 0 14px 0 6px; font-size: 16px; color: #0068FF; }
+.nav2 .crumb:hover { opacity: .7; }
+.nav2 .sep { width: 8px; height: 14px; flex: none; fill: none; stroke: #868686; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.mw { position: relative; height: 100%; }
+.mbtn { display: inline-flex; align-items: center; gap: 8px; height: 100%; padding: 0 14px; font-size: 16px; font-weight: 600; border-radius: 90px; }
+.mbtn:hover, .mbtn[aria-expanded="true"] { background: #F6F6F6; }
+.mbtn svg { width: 14px; height: 14px; fill: none; stroke: #000; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.menu { position: absolute; top: calc(100% + 8px); inset-inline-start: 0; min-width: 230px; padding: 6px; background: #fff; border: 1.283px solid var(--hair); border-radius: 15.6px; box-shadow: 0 8px 40px rgba(0, 0, 0, .12); z-index: 20; }
+.menu[hidden] { display: none; }
+.mi { white-space: nowrap; display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border-radius: 9px; font-size: 16px; text-align: start; }
+.mi:hover, .mi:focus-visible { background: #F6F6F6; }
+.mi .ck { width: 16px; height: 16px; flex: none; fill: none; stroke: #000; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
+.mi.is-sel .ck { visibility: visible; } .mi.is-sel { font-weight: 600; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chips[hidden] { display: none; }
+.chp { height: 32px; padding: 0 14px; font-size: 15px; background: #fff; border: 1.283px solid var(--hair); border-radius: 90px; }
+.chp:hover { border-color: #000; } .chp.is-sel { background: #000; color: #fff; border-color: #000; }
+.vr { width: 1px; height: 26px; background: var(--hair); margin-inline: 8px; flex: none; }
+.filtwrap { display: inline-flex; align-items: center; gap: 6px; }
+.filt { display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 16px 0 14px; background: #fff; border: 1px solid #000; border-radius: 10px; font-size: 16px; transition: background .2s; }   /* a FILTER: black contour, its own icon; not part of the category path */
+.filt:hover { background: #F6F6F6; } .filt.is-active { background: #000; color: #fff; } .filt.is-active svg { stroke: #fff; }
+.filt svg { width: 18px; height: 18px; fill: none; stroke: #000; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.cnt { min-width: 22px; height: 22px; padding: 0 6px; display: inline-grid; place-items: center; border-radius: 11px; background: #fff; color: #000; font-size: 14px; font-weight: 600; }
+.cnt[hidden], .xbtn[hidden] { display: none; }
+.xbtn { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; }
+.xbtn:hover { background: #fff; } .xbtn svg { width: 14px; height: 14px; stroke: #000; stroke-width: 1.8; stroke-linecap: round; fill: none; }
+.bsearch { display: flex; align-items: center; gap: 8px; width: 280px; flex: 0 1 auto; min-width: 190px; height: 40px; padding: 0 14px; background: #fff; border: 1px solid rgba(0, 0, 0, .22); border-radius: 90px; transition: border-color .2s; }
+.bsearch:focus-within { border-color: #000; } .bsearch svg { width: 17px; height: 17px; flex: none; fill: none; stroke: #000; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.bsearch input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 400 16px var(--afek); padding: 0 8px; text-overflow: ellipsis; }
+.bsearch input::placeholder { color: #6E6E6E; opacity: 1; }
+.scope__lead { font-size: 17px; font-weight: 300; margin-inline-end: 6px; white-space: nowrap; }
+.scope__end { margin-inline-start: auto; display: flex; align-items: center; gap: 18px; min-width: 0; }
+.seg { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; height: 40px; background: #EDEDED; border: 1px solid transparent; border-radius: 90px; padding: 3px; direction: rtl; }   /* view switch: grey track + white thumb; black fill is reserved for site nav */
+.seg a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 74px; padding: 0 14px; color: #000; transition: background .2s; border-radius: 77px; font-size: 16px; font-family: var(--mikh); font-weight: 300; letter-spacing: .6px; }
+.seg a:not([aria-current]):hover { background: rgba(255, 255, 255, .6); }
+.seg a[aria-current] { background: #fff; color: #000; font-weight: 400; box-shadow: 0 1px 3px rgba(0, 0, 0, .18), 0 0 0 1px rgba(0, 0, 0, .05); }
+.seg a .si { width: 16px; height: 16px; flex: none; }
+.sw { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; font-size: 16px; cursor: pointer; }
+.sw i { position: relative; width: 38px; height: 22px; border-radius: 22px; background: #CBCBCB; transition: background .2s; }
+.sw i::after { content: ""; position: absolute; top: 3px; inset-inline-start: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.sw[aria-checked="true"] i { background: #000; } .sw[aria-checked="true"] i::after { transform: translateX(-16px); }
+
+.panel { position: relative; background: #fff; border: 1.283px solid var(--hair); border-radius: 15.6px; box-shadow: 0 0 30.79px rgba(0, 0, 0, .04); }
+.lgcard { position: absolute; top: 14px; inset-inline-end: 76px; z-index: 6; width: 118px; height: 52px; border-radius: 90px; }   /* a second, separate card, continuing the title bar on its left */
+.legend__tog { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 100%; border-radius: 90px; font-size: 16px; font-weight: 600; }
+.legend__tog:hover { background: #F6F6F6; }
+.legend__tog svg { width: 16px; height: 16px; fill: none; stroke: #000; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; transform: rotate(90deg); }   /* shut: points down (it opens downward) */
+.legend__tog[aria-expanded="true"] svg { transform: rotate(-90deg); }   /* open: points up (it closes upward) */
+.legend { position: absolute; top: 74px; inset-inline-end: 76px; z-index: 7; padding: 18px 24px 20px; border-radius: 22px; font-size: 15px; box-shadow: 0 8px 40px rgba(0, 0, 0, .12); }   /* opens under its card, three columns */
+.legend[hidden] { display: none; }
+.legend__body { display: grid; grid-template-columns: repeat(3, max-content); gap: 22px 34px; }
+.lg { display: grid; gap: 7px; align-content: start; }
+.lg h4 { font-size: 14px; font-weight: 600; color: #6E6E6E; }
+.lg ul { list-style: none; padding: 0; display: grid; grid-template-columns: max-content max-content; gap: 7px 9px; align-items: center; justify-content: start; }   /* two columns for the whole group: the symbols share one column (centred), so every label starts at the same place */
+.lg li { display: contents; } .lg li > :first-child { justify-self: center; } .lg li > :last-child { white-space: nowrap; }
+.legend .tg { display: inline-flex; padding: 5px 9px; border-radius: 7px; background: #fff; }
+.legend .tg.o { box-shadow: 0 0 0 1px #000; } .legend .tg.f { box-shadow: 0 0 0 1px #CBCBCB; }
+.legend svg.ln { width: 34px; height: 10px; flex: none; overflow: visible; }
+.ctl { position: absolute; left: 50%; transform: translateX(-50%); bottom: 14px; z-index: 3; display: flex; flex-direction: row; align-items: center; height: 44px; border-radius: 90px; overflow: hidden; }   /* view controls: horizontal, bottom centre of the map */
+.ctl button { height: 44px; min-width: 44px; display: grid; place-items: center; padding: 0 12px; font-size: 15px; }
+.ctl > button + button, .ctl > .zs { border-inline-start: 1px solid var(--hair); }
+.ctl button:hover { background: #F6F6F6; } .ctl button.is-sel { background: #000; color: #fff; }
+.ctl svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.ctl .zs { display: flex; align-items: center; height: 44px; padding-inline: 14px 4px; font-size: 15px; font-weight: 300; white-space: nowrap; letter-spacing: 0; border-inline-start: 1px solid var(--hair); }
+.ntip { position: fixed; z-index: 70; max-width: 300px; padding: 9px 14px; display: grid; gap: 2px; color: #fff; background: #000; border-radius: 10px; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; }   /* hover / keyboard focus: name, then "type · topic" */
+.ntip.is-on { opacity: 1; transform: none; }
+.ntip strong { font-size: 15px; font-weight: 600; line-height: 22px; } .ntip span { font-size: 14px; font-weight: 300; line-height: 20px; color: #D8D8D8; }
+.ntip::after { content: ""; position: absolute; top: 100%; left: var(--ax, 50%); width: 10px; height: 10px; background: #000; transform: translate(-50%, -5px) rotate(45deg); border-radius: 2px; }
+.npanel { position: fixed; z-index: 60; width: 360px; max-height: calc(100vh - 160px); overflow: auto; padding: 20px 22px 20px; display: none; }   /* click: a white card next to the node */
+.npanel.is-on { display: block; }
+.npanel__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.npanel h2 { font-weight: 600; font-size: 20px; line-height: 28px; }
+.npanel .chip2 { flex: none; margin-top: 3px; padding: 1px 12px; border: 1px solid rgba(0, 0, 0, .22); border-radius: 90px; font-size: 14px; line-height: 22px; white-space: nowrap; }
+.npanel p.desc { margin-top: 10px; font-weight: 300; font-size: 16px; line-height: 26px; }
+.npanel p.cat { margin-top: 8px; font-size: 14px; line-height: 22px; color: #6E6E6E; }
+.npanel hr { border: 0; border-top: 1px solid var(--hair); margin: 14px 0; }
+.npanel dl { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 10px 8px; }
+.npanel dt { font-size: 14px; font-weight: 300; line-height: 18px; color: #6E6E6E; } .npanel dd { margin-top: 2px; font-size: 22px; font-weight: 600; line-height: 28px; }
+.npanel .nacts { display: grid; gap: 10px; }   /* each action spans the card's full width */
+.nbtn { display: flex; align-items: center; justify-content: center; width: 100%; gap: 8px; height: 42px; padding: 0 18px; border: 1px solid #000; border-radius: 90px; font-size: 16px; background: #fff; transition: opacity .2s; }
+.nbtn:hover { opacity: .75; } .nbtn.is-primary { background: #000; color: #fff; }
+.nbtn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+[hidden] { display: none !important; }
+/* ---------- the node page (outcome / indicator / composite): bar, title bar, then details or relations ---------- */
+.s2 { padding-top: 140px; min-height: 0; }
+.world { position: absolute; inset: 0; transform-origin: 50% 50%; transition: transform .25s; }
+.world svg.edges { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.crumbs { display: flex; align-items: center; gap: 0; height: 40px; padding: 0; }   /* no frame on the node page: the framed capsule belongs to the domain views, and a second one here would be mistaken for it; the trailing chevron hands over to the node's own title */
+.crumbs a, .crumbs .cur { display: inline-flex; align-items: center; gap: 8px; height: 100%; padding: 0 12px; font-size: 16px; }
+.crumbs a { color: #0068FF; } .crumbs a:hover { opacity: .7; }
+.crumbs .sep { width: 8px; height: 14px; flex: none; fill: none; stroke: #868686; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.typechip { display: inline-flex; align-items: center; height: 26px; padding: 0 12px; margin-inline-start: 6px; border: 1px solid rgba(0, 0, 0, .22); border-radius: 90px; font-size: 14px; white-space: nowrap; }
+.scope .acts { margin-inline-start: auto; display: flex; align-items: center; gap: 10px; }
+.pbtn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; background: #fff; border: 1px solid #000; border-radius: 90px; font-size: 16px; transition: background .2s; }
+.pbtn:hover { background: #F6F6F6; } .pbtn svg { width: 18px; height: 18px; fill: none; stroke: #000; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; } .ibtn svg { width: 22px; height: 22px; fill: none; stroke: #000; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ibtn { width: 40px; height: 40px; display: grid; place-items: center; background: transparent; border: 0; border-radius: 50%; transition: background .2s; } .ibtn:hover { background: #F0F0F0; }   /* plain icons (no circle); the 40px target stays and a soft disc answers the pointer */
+.stagewrap { position: relative; flex: 1; min-height: 0; display: flex; padding: 78px 76px 20px; gap: 16px; }
+.stagewrap > .tbar { position: absolute; top: 14px; inset-inline-start: 76px; inset-inline-end: 206px; z-index: 5; height: 52px; display: flex; align-items: center; gap: 16px; padding: 0 8px; border-radius: 90px; }   /* the inner bar: the two tabs (פרטים | קשרים) at its start, full width (as on the map and list screens); room on its end for the legend card */
+.panel.tbar { transition: box-shadow .2s ease; }
+.panel.tbar.is-lifted { box-shadow: 0 2px 12px rgba(0, 0, 0, .08), 0 0 30.79px rgba(0, 0, 0, .04); }   /* the inner title bar floats over the scrolling details: it casts its soft shadow only while something has actually scrolled beneath it */
+.stagewrap.no-lg > .tbar { inset-inline-end: 76px; }
+.tbar h1 { flex: 0 1 auto; min-width: 0; font-family: var(--mikh); font-weight: 400; font-size: 26px; letter-spacing: 1.6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tbar .seg { flex: none; } .scope .typechip { margin: 0 4px 0 0; flex: none; }
+.scope h1.cur { font-family: var(--mikh); font-weight: 400; font-size: 26px; letter-spacing: 1.6px; line-height: 1.2; min-width: 0; flex: 0 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }   /* the item's name, beside the path capsule (not inside it) */
+.tbar > .pbtn { height: 38px; flex: none; margin-inline-start: auto; }   /* data access of an indicator */
+.tbar > .pbtn + .pbtn { margin-inline-start: 10px; }
+.stagewrap > .lgcard { top: 14px; }
+/* glass: every card that map elements (or the scrolling details) can pass under is translucent and blurs what is below it (same as S2 and drill) */
+.stagewrap > .tbar, .lgcard, .legend, .ctl, .npanel, .stagewrap .sheet { background: rgba(255, 255, 255, .58); -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5); border-color: rgba(255, 255, 255, .7); box-shadow: 0 4px 24px rgba(0, 0, 0, .07), inset 0 1px 0 rgba(255, 255, 255, .8); }
+.legend, .npanel, .stagewrap .sheet { background: rgba(255, 255, 255, .7); box-shadow: 0 8px 40px rgba(0, 0, 0, .12), inset 0 1px 0 rgba(255, 255, 255, .8); }
+.ctl button:hover { background: rgba(0, 0, 0, .05); }
+.dscroll { flex: 1; min-width: 0; min-height: 0; overflow: auto; padding: 77px 0 27px; margin-block: -77px -19px; }   /* the details scroll from the very top of the canvas: the inner bar floats over them, and at rest the first card still starts 78px down, as before; the same at the bottom: the cards scroll to 1px from the canvas edge, top and bottom (-77px / -19px) and the last one still ends 28px above it */
+.dscroll, .plist, .npanel { scrollbar-width: thin; scrollbar-color: transparent transparent; transition: scrollbar-color .2s; }   /* a slim scrollbar that shows its thumb only while the pointer is over the area */
+.dscroll:hover, .plist:hover, .npanel:hover { scrollbar-color: #C9C9C9 transparent; }
+@supports not (scrollbar-width: thin) {
+  .dscroll::-webkit-scrollbar, .plist::-webkit-scrollbar, .npanel::-webkit-scrollbar { width: 14px; height: 14px; }
+  .dscroll::-webkit-scrollbar-track, .plist::-webkit-scrollbar-track, .npanel::-webkit-scrollbar-track { background: transparent; }
+  .dscroll::-webkit-scrollbar-thumb, .plist::-webkit-scrollbar-thumb, .npanel::-webkit-scrollbar-thumb { background: #CFCFCF; border: 4px solid #fff; border-radius: 8px; min-height: 48px; }
+  .dscroll::-webkit-scrollbar-thumb:hover, .plist::-webkit-scrollbar-thumb:hover, .npanel::-webkit-scrollbar-thumb:hover { background: #9A9A9A; }
+}
+.dcol { display: grid; gap: 14px; }   /* the cards span the sheet's full width, as the search results sheet does */
+.dcard { background: #fff; border: 1.283px solid var(--hair); border-radius: 15.6px; box-shadow: 0 0 30.79px rgba(0, 0, 0, .04); padding: 22px 26px 24px; }
+.dcard h2 { font-family: var(--mikh); font-weight: 400; font-size: 24px; letter-spacing: 1.4px; margin-bottom: 14px; }
+.meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px 24px; margin-bottom: 18px; padding-bottom: 20px; border-bottom: 1px solid #F0F0F0; }   /* a hairline between the facts and the description (the same grey as the rows below) */
+.meta .full { grid-column: 1 / -1; }
+.meta dt, .kv dt { font-size: 14px; font-weight: 300; color: #6E6E6E; } .meta dd { margin-top: 2px; font-size: 17px; display: flex; align-items: center; gap: 6px; }
+.prose p { font-weight: 300; font-size: 17px; line-height: 30px; max-width: 70ch; } .prose p + p { margin-top: 12px; }
+.kv { display: grid; grid-template-columns: 200px 1fr; gap: 0 24px; align-items: baseline; padding: 12px 0; border-top: 1px solid #F0F0F0; } .kv:first-of-type { border-top: 0; }
+.kv dd { font-size: 17px; line-height: 28px; font-weight: 300; } .kv dd a { color: #0068FF; }
+.kv.has-act dd { display: flex; align-items: center; justify-content: space-between; gap: 16px; } .kv dd .pbtn { display: flex; width: fit-content; height: 36px; margin-block: -4px; flex: none; background: #000; color: #fff; font-weight: 400; } .kv dd .pbtn:hover { background: #000; opacity: .8; }   /* the one primary action of the card: filled black */   /* the action does not make its row taller: every row keeps the same height and the label sits on the value's baseline */ .dcard table { width: 100%; border-collapse: collapse; } .dcard th { text-align: start; font-size: 14px; font-weight: 600; color: #6E6E6E; padding: 8px 10px; border-bottom: 1px solid var(--hair); } .dcard td { padding: 12px 10px; font-size: 16px; border-bottom: 1px solid #F0F0F0; vertical-align: top; } .dcard td a { color: #0068FF; }
+.ctree { table-layout: fixed; } .ctree th:nth-child(1) { width: 40%; } .ctree th:nth-child(2) { width: 21%; } .ctree th:nth-child(3) { width: 18%; } .ctree th:nth-child(4) { width: 8%; } .ctree th:nth-child(5) { width: 13%; } .ctree tr[hidden] { display: none; } .ctree tbody tr:hover td { background: #F6F6F6; }   /* the composition: components as a tree, a level steps in by one indent */
+.ctree td { padding: 12px 10px; vertical-align: top; line-height: 24px; } .ctree .nmi { display: flex; align-items: flex-start; gap: 8px; } .ctree .nmi .gd { margin: 6px 4px 0; flex: none; } .ctree .nmi .gd.comp { margin-inline: 8px; }
+.ctree .exsp { width: 24px; height: 24px; flex: none; } .ctree .expander { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; flex: none; } .ctree .expander:hover { background: #F0F0F0; }
+.ctree .expander svg { width: 14px; height: 14px; fill: none; stroke: #000; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; } .ctree .expander[aria-expanded="true"] svg { transform: rotate(-90deg); }   /* open: points down; closed: points toward the content */
+.ctree .lvl2 .nm { padding-inline-start: 44px; } .ctree .lvl3 .nm { padding-inline-start: 78px; }
+.ctree .cdesc { font-weight: 300; font-size: 15px; color: #3C3C3C; } .ctree .ctopic { font-size: 15px; } .ctree .csm { font-size: 15px; white-space: nowrap; }
+.dcard .note2 { font-size: 15px; color: #6E6E6E; margin: -8px 0 12px; }
+/* relations */
+.sheet { position: relative; z-index: 3; flex: none; width: 400px; min-height: 0; display: flex; flex-direction: column; background: #fff; border: 1.283px solid var(--hair); border-radius: 15.6px; box-shadow: 0 0 30.79px rgba(0, 0, 0, .04); overflow: hidden; }
+.sheet .tabs { display: flex; gap: 4px; padding: 10px 13px 0; border-bottom: 1px solid var(--hair); }
+.sheet .tab { height: 42px; padding: 0 12px; font-size: 16px; color: #6E6E6E; border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap; } .sheet .tab:hover { color: #000; } .sheet .tab[aria-selected="true"] { color: #000; font-weight: 600; border-bottom-color: #000; }
+.plist { flex: 1; min-height: 0; overflow: auto; padding: 8px 10px 12px; display: grid; gap: 6px; align-content: start; } .plist[hidden] { display: none; }
+.rel, .use { display: grid; gap: 2px; padding: 12px 14px; border-radius: 12px; text-align: start; border: 1px solid transparent; cursor: pointer; } .rel:hover, .use:hover { background: #F6F6F6; } .rel.is-sel, .use.is-sel { border-color: #000; background: #fff; }
+.rel__t, .use__t { font-size: 16px; font-weight: 600; line-height: 24px; color: #0068FF; } .use__t { color: #000; } .rel__m, .use__o { font-size: 14px; color: #6E6E6E; } .rel__l { font-size: 15px; font-weight: 300; display: flex; align-items: center; gap: 6px; } .rel__l svg { width: 14px; height: 14px; fill: none; stroke: #000; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.use.is-sel { border-color: #000; background: #F6F6F6; }   /* the usage card's states are the drilldown's: hover = grey fill, marked = black contour + the same grey fill */
+.use__d { font-size: 15px; font-weight: 300; line-height: 24px; } .use__tag { justify-self: start; margin-top: 4px; padding: 0 10px; font-size: 14px; border: 1px solid #CBCBCB; border-radius: 7px; color: #3C3C3C; }
+.use { gap: 4px 10px; padding: 10px; } .use__t { font-size: 15px; line-height: 22px; } .use__tag { margin-top: 0; padding: 0 9px; }   /* the usage card's sizes are the drilldown's (.uitem): padding 10, gap 4, title 15/22 */
+.selrow { display: flex; align-items: center; gap: 10px; padding: 6px 15px 10px; font-size: 15px; } .selrow select { flex: none; height: 38px; padding: 0 14px 0 40px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat left 14px center / 16px; border: 1px solid rgba(0, 0, 0, .22); border-radius: 90px; font: inherit; -webkit-appearance: none; appearance: none; cursor: pointer; }   /* the pill hugs its text; the opening arrow sits 14px from the pill's end, like the other menus */
+.selrow select:hover, .selrow select:focus-visible { border-color: #000; }
+.empty { padding: 24px 14px; font-size: 16px; font-weight: 300; color: #6E6E6E; }
+.rboard { position: relative; flex: 1; min-width: 0; min-height: 0; }
+.rboard { touch-action: none; } .rboard.is-pan, .rboard.is-pan * { cursor: grabbing; }   /* the empty board is dragged to pan */
+.rboard .world { inset: 0 0 56px 0; }
+.rboard .ctl { bottom: 8px; }
+.tag { touch-action: none; user-select: none; -webkit-user-select: none; transition: filter .2s, opacity .25s, scale .5s cubic-bezier(.3, 1.8, .5, 1), box-shadow .2s; }   /* a slightly springy answer to the pointer */
+.tag:hover, .tag.is-hov { scale: 1.07; } .tag:active { scale: .93; transition-duration: .2s, .25s, .12s, .2s; } .tag.is-drag { scale: 1.1; cursor: grabbing; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .22)); z-index: 4; } .tag.is-ind.is-drag { background: #fff; }
+.tag.is-pivot:hover { scale: 1.03; }
+@media (prefers-reduced-motion: reduce) { .tag, .tag:hover, .tag:active { scale: 1; transition: filter .2s, opacity .25s; } }
+.tag.is-pivot { box-shadow: 0 0 0 2px #000; font-weight: 700; font-size: 17px; padding: 8px 16px; cursor: default; }
+.tag.is-off, .e-off { display: none; }
+.tag.is-grey { opacity: .3; filter: grayscale(1); } .edges path.is-grey { stroke: #E0E0E0; }   /* previewing a usage: what it does not cover is greyed out */
+@media (max-width: 1100px) { .stagewrap { padding: 78px 16px 20px; flex-direction: column; overflow: auto; } .stagewrap > .tbar { inset-inline: 16px 146px; } .sheet { width: auto; max-height: 360px; } .rboard { min-height: 420px; } .kv { grid-template-columns: 1fr; } }
+/* footer, as on the home page */
+.foot { position: relative; z-index: 2; flex: none; height: 76px; background: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 37px 0 32px; font-size: 15px; }
+.foot::before, .foot::after { content: ""; position: absolute; top: -50px; width: 50px; height: 50px; pointer-events: none; }
+.foot::before { left: 0; background: radial-gradient(circle at 100% 0, transparent 49.5px, #fff 50px); }
+.foot::after { right: 0; background: radial-gradient(circle at 0 0, transparent 49.5px, #fff 50px); }
+.foot nav { display: flex; gap: 28px; }
+.foot a:hover { opacity: .6; }
+
+@media (max-width: 1100px) { .foot { height: auto; flex-direction: column; gap: 10px; padding: 18px 24px; } }
+/* composite pivot: the "+ / −" control that reveals or folds its components (as on the domain map) */
+.cx { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border-radius: 50%; background: #fff; border: 1px solid rgba(0, 0, 0, .35); cursor: pointer; z-index: 2; transition: background .2s, border-color .2s, opacity .2s; opacity: 0; pointer-events: none; }
+.cx[hidden] { display: none; }
+.cx.is-hov, .cx[aria-expanded="true"], .cx:focus-visible { opacity: 1; pointer-events: auto; }   /* "+" only on hover / focus; "−" stays while the components are shown */
+.cx:hover { border-color: #000; background: #F6F6F6; } .cx svg { width: 12px; height: 12px; fill: none; stroke: #000; stroke-width: 2.2; stroke-linecap: round; }
+.tag.node.is-fold { opacity: 0; pointer-events: none; scale: .8; }   /* a folded component fades and shrinks away; its connector fades with it */
+.edges path { transition: opacity .25s; } .edges path.e-fold { opacity: 0; }
+@view-transition { navigation: auto; }   /* the view switch's two views ease into each other (see assets/jdc-motion.css) */
+</style>
+</head>
+<body>
+<header class="top">
+    <div class="start">
+      <form class="find is-collapsed" role="search" onsubmit="return false"><input type="search" name="q" placeholder="חיפוש תוצאה, מדד או שימוש" aria-label="חיפוש" autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></form>
+      <button class="ai" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/></svg><span>נשאל את ה-AI</span></button>
+    </div>
+    <div class="brand">
+      <nav class="nav" aria-label="ראשי"><a href="#" aria-current="page">אינדקס</a><a href="#">אודות</a></nav>
+      <a class="site" href="../figma-hero/index.html" aria-label="הקטלוג החברתי של הג'וינט"><img class="logo" src="../figma-hero/assets/8eb0a.svg" alt=""><span>הקטלוג החברתי</span></a>
+    </div>
+  </header>
+<main class="s2">
+  <div class="scope" role="group" aria-label="מיקום ופעולות">
+    <nav class="crumbs" id="crumbs" aria-label="מיקום"></nav>
+    <div class="acts">
+      <a class="pbtn" id="a-map" href="../s2-figma/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1112 0c0 4.6-6 10-6 10z"/><path d="M12 8.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z"/></svg><span>הצגה במפת התחום</span></a>
+      <button class="ibtn" type="button" aria-label="שיתוף"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 8l4-4 4 4M5 13v6h14v-6"/></svg></button>
+      <button class="ibtn" id="a-print" type="button" aria-label="הדפסה"><svg viewBox="0 0 24 24"><path d="M7 9V4h10v5M7 17H5v-6h14v6h-2M7 14h10v6H7z"/></svg></button>
+    </div>
+  </div>
+  <div class="stagewrap" id="wrap">
+    <section class="panel tbar" id="tbar" aria-label="כותרת הצומת"></section>
+    <div class="panel lgcard" id="lgcard" hidden><button class="legend__tog" id="legend-tog" type="button" aria-expanded="false" aria-controls="legend"><span>מקרא</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    <aside class="panel legend" id="legendpop" aria-label="מקרא" hidden><div class="legend__body" id="legend"></div></aside>
+    <div class="dscroll" id="details" hidden><div class="dcol" id="dcol"></div></div>
+    <aside class="sheet" id="sheet" aria-label="קשרים" hidden><div class="tabs" role="tablist" id="tabs"></div><div id="lists" style="flex:1;min-height:0;display:flex;flex-direction:column"></div></aside>
+    <div class="rboard" id="rboard" hidden>
+      <div class="world" id="world"><svg class="edges" id="edges" aria-hidden="true"><defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L8.5 5 1 8.5" fill="none" stroke="#868686" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="arwk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L8.5 5 1 8.5" fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs></svg></div>
+      <div class="panel ctl" role="group" aria-label="בקרי מפה"><button type="button" id="b-full" aria-label="מסך מלא"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button type="button" aria-label="שכבות"><svg viewBox="0 0 24 24"><path d="M12 4l9 5-9 5-9-5 9-5z"/><path d="M3 14l9 5 9-5"/></svg></button><button type="button" id="b-in" aria-label="הגדלה"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" id="b-reset" aria-label="איפוס תצוגה"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></button><button type="button" id="b-out" aria-label="הקטנה"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
+    </div>
+    <aside class="panel npanel" id="prev" role="dialog" aria-label="פרטי צומת"></aside>
+    <div class="ntip" id="ntip" role="tooltip"></div>
+  </div>
+</main>
+  <footer class="foot">
+    <nav aria-label="תחתית"><a href="#">מידע מתודולוגי</a><a href="#">תנאי שימוש</a><a href="#">מדיניות פרטיות</a><a href="#">צור קשר</a></nav>
+    <span>© 2026 הג'וינט. כל הזכויות שמורות.</span>
+  </footer>
+<script src="../../prototype-client/assets/graph-data.js"></script>
+<script src="../assets/jdc-suggest.js"></script>
+<script src="../assets/jdc-tip.js"></script>
+<script src="../assets/jdc-chat.js"></script>
+<script src="../assets/jdc-comp-demo.js"></script>
+<script>
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg', G = window.JDC_GRAPH || null;
+  var DOM = {
+    wellbeing: { n: 'רווחה נפשית וחברתית', c: '#C5FFAC', d: '#5FBF3B' }, edu: { n: 'חינוך ופיתוח', c: '#CAB8F5', d: '#8D6CE0' }, econ: { n: 'ביטחון כלכלי', c: '#FFDBAF', d: '#F0A04B' },
+    health: { n: 'בריאות', c: '#CCEFF2', d: '#4FB4BF' }, belong: { n: 'שייכות ומעורבות', c: '#FFFDAA', d: '#D9C928' }
+  };   /* the five domain colours of the home-page cards */
+  var ORDER = ['econ', 'health', 'edu', 'wellbeing', 'belong'], BYNAME = {}; ORDER.forEach(function (k) { BYNAME[DOM[k].n] = k; });
+  var GLOW = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" overflow="visible"><g filter="url(#a)"><circle cx="11" cy="11" r="5" fill="@"/></g><g filter="url(#b)"><circle cx="11" cy="11" r="2" fill="@"/></g><defs><filter id="a" x="0" y="0" width="22" height="22" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3"/></filter><filter id="b" x="7" y="7" width="8" height="8" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1"/></filter></defs></svg>';   /* same geometry and blur as the home page's dot assets */
+  var GLOWC = '<svg xmlns="http://www.w3.org/2000/svg" width="26" height="24" viewBox="0 0 26 24" fill="none" overflow="visible"><defs><filter id="a" x="-10" y="-10" width="46" height="44" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.8"/></filter><filter id="b" x="-10" y="-10" width="46" height="44" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation=".6"/></filter></defs><g filter="url(#a)"><circle cx="8.5" cy="15" r="3" fill="@"/><circle cx="17.5" cy="15" r="3" fill="@"/><circle cx="13" cy="7" r="3" fill="@"/></g><g filter="url(#b)"><circle cx="8.5" cy="15" r="1.2" fill="@"/><circle cx="17.5" cy="15" r="1.2" fill="@"/><circle cx="13" cy="7" r="1.2" fill="@"/></g></svg>';   /* a composite: three small glowing dots (the same blurred dot, at 60%) */
+  var glowCacheC = {};
+  function glowSrcC(key) { return glowCacheC[key] || (glowCacheC[key] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(GLOWC.replace(/@/g, DOM[key].d))); }
+  var glowCache = {};
+  function glowSrc(key) { return glowCache[key] || (glowCache[key] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(GLOW.replace(/@/g, DOM[key].d))); }
+  function glowDot(key, comp) { var i = document.createElement('i'), im = document.createElement('img'); i.className = 'gd' + (comp ? ' comp' : ''); i.style.setProperty('--cd', DOM[key].d); im.src = comp ? glowSrcC(key) : glowSrc(key); im.alt = ''; im.draggable = false; i.appendChild(im); return i; }
+  function domOf(v) { return v[3] === 'ext' ? BYNAME[v[4]] : 'wellbeing'; }
+  var NODE_MAX_CHARS = 18;   /* the node-name rule (see cut below) */
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function sv(t, a, p) { var e = document.createElementNS(NS, t); Object.keys(a).forEach(function (k) { e.setAttribute(k, a[k]); }); if (p) p.appendChild(e); return e; }
+  function ico(d, cls) { var s = sv('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }); if (cls) s.setAttribute('class', cls); d.split('|').forEach(function (x) { sv('path', { d: x }, s); }); return s; }
+
+
+  var NODE_MAX_CHARS = 18;   /* the node-name rule: longer names are cut, the whole name is in the tooltip and the card */
+  function cut(t) { return t.length > NODE_MAX_CHARS ? t.slice(0, NODE_MAX_CHARS).replace(/\s+$/, '') + '…' : t; }
+  var TYPE = { outcome: 'תוצאה', indicator: 'מדד', composite: 'מדד מורכב' };
+  var byId = {}; G.nodes.forEach(function (n) { byId[n.id] = n; }); if (window.JDCCompDemo) { JDCCompDemo.apply(byId); JDCCompDemo.relate(G, byId); }   /* sketch: two levels of composition; components get measured-outcome links */
+  var qs = new URLSearchParams(location.search), node = byId[qs.get('id')] || byId['w1-1'] || G.nodes.filter(function (n) { return n.domain === 'wellbeing' && n.kind === 'outcome'; })[0];
+  var view = qs.get('v') === 'r' ? 'r' : 'd', kind = (node.kind === 'composite' || node.demoKids) ? 'composite' : node.kind === 'indicator' ? 'indicator' : 'outcome', name = node.name.join(' '), dm = DOM[node.domain];
+  function kidsOf(n) { return window.JDCCompDemo ? JDCCompDemo.kidsOf(byId, n) : (n.children || []).map(function (c) { return byId[c[0]]; }).filter(Boolean); }
+  var kids = kidsOf(node);
+  var q = '?id=' + encodeURIComponent(node.id);
+  document.title = name + ' · ' + (view === 'r' ? 'קשרים' : 'פרטים');
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- the bar: breadcrumbs (links) and the page actions ---------- */
+  var crumbs = $('crumbs');
+  function sepE() { var s = ico('M6 1L2 7l4 6', 'sep'); s.setAttribute('viewBox', '0 0 8 14'); return s; }   /* the chevron is drawn in an 8x14 box, as on the search results page (in the 24 box it came out a tiny dot) */
+  var home = el('a', '', 'ראשי'); home.href = '../figma-hero/index.html'; crumbs.appendChild(home); crumbs.appendChild(sepE());
+  var cd = el('a'); cd.href = '../s2-figma/index.html?domain=' + node.domain; cd.appendChild(glowDot(node.domain)); cd.appendChild(el('span', '', dm.n)); crumbs.appendChild(cd);
+  if (node.topic) { crumbs.appendChild(sepE()); var ct = el('a', '', node.topic); ct.href = '../s2-figma/index.html?domain=' + node.domain; crumbs.appendChild(ct); }
+  crumbs.appendChild(sepE());   /* the title of the node continues the trail */
+  $('a-print').addEventListener('click', function () { window.print(); });
+
+  /* ---------- the title bar (the same place in both views) ---------- */
+  /* the type and the name go up beside the breadcrumb capsule (outside it, in the same row); the title bar keeps the view switch */
+  var h1 = el('h1', 'cur', name); h1.title = name; crumbs.insertAdjacentElement('afterend', h1); crumbs.insertAdjacentElement('afterend', el('span', 'typechip', TYPE[kind]));
+  var tbar = $('tbar');
+  var seg = el('div', 'seg'); seg.setAttribute('role', 'tablist'); seg.setAttribute('aria-label', 'תצוגת העמוד');
+  [['d', 'פרטים'], ['r', 'קשרים']].forEach(function (x) { var a = el('a', '', x[1]); a.href = '?id=' + encodeURIComponent(node.id) + '&v=' + x[0]; a.setAttribute('role', 'tab'); if (view === x[0]) { a.setAttribute('aria-current', 'page'); a.setAttribute('aria-selected', 'true'); } seg.appendChild(a); });
+  tbar.appendChild(seg);
+  tbar.appendChild($('a-map'));   /* "show on the domain map" joins the tabs bar (at its end); share and print stay in the top row */
+  $('a-map').href = '../s2-figma/index.html?domain=' + node.domain + '&node=' + encodeURIComponent(node.id) + '&fresh=1';   /* the domain map, on this node with its data card; a fresh start: the population filter is cleared */
+
+  /* ================== DETAILS ================== */
+  /* ---------- "הרכב המדד": the components as a tree (sections 25-29 of the decisions) ---------- */
+  function composition() {
+    var rows = [], open = {};
+    var foreign = {}, nested = 0, depthMax = 1;
+    (function walk(n, depth, parent) {
+      kidsOf(n).forEach(function (k) {
+        var ks = kidsOf(k); rows.push({ n: k, depth: depth, parent: parent, kids: ks.length });
+        if (k.domain !== node.domain) foreign[k.id] = 1;
+        if (ks.length) { nested++; open[k.id] = true; }
+        if (depth > depthMax) depthMax = depth;
+        walk(k, depth + 1, k.id);
+      });
+    })(node, 1, null);
+    var nf = Object.keys(foreign).length, direct = kids.length;
+    var w = el('div'), note = [];
+    note.push('המדד מורכב מ-' + direct + ' ' + (direct === 1 ? 'רכיב' : 'רכיבים'));
+    if (nested) note.push(nested === 1 ? 'אחד מהם הוא מדד מורכב בעצמו' : nested + ' מהם הם מדדים מורכבים בעצמם');
+    if (nf) note.push(nf === 1 ? 'רכיב אחד מתחום אחר' : nf + ' רכיבים מתחומים אחרים');
+    w.appendChild(el('p', 'note2', note.join(' · ')));
+    var t = el('table', 'ctree'), th = el('thead'), tr = el('tr');
+    ['שם', 'תיאור', 'תחום ונושא', 'תדירות', 'מקור'].forEach(function (x) { tr.appendChild(el('th', '', x)); }); th.appendChild(tr); t.appendChild(th);
+    var tb = el('tbody'); t.appendChild(tb);
+    rows.forEach(function (r) {
+      var k = r.n, tre = el('tr', 'lvl' + r.depth), td0 = el('td', 'nm'), inner = el('div', 'nmi');
+      tre.dataset.id = k.id; if (r.parent) tre.dataset.parent = r.parent;
+      if (r.kids) {
+        var ex = el('button', 'expander'); ex.type = 'button'; ex.setAttribute('aria-expanded', 'true'); ex.setAttribute('aria-label', 'הרחבה/צמצום ' + k.name.join(' ')); ex.appendChild(ico('M15 6l-6 6 6 6'));
+        ex.addEventListener('click', function () { open[k.id] = !open[k.id]; ex.setAttribute('aria-expanded', open[k.id] ? 'true' : 'false'); refresh(); });
+        inner.appendChild(ex);
+      } else inner.appendChild(el('span', 'exsp'));
+      inner.appendChild(glowDot(k.domain, !!r.kids));
+      var a = el('a', '', k.name.join(' ') + (r.kids ? ' (' + r.kids + ')' : '')); a.href = '?id=' + k.id; inner.appendChild(a);
+      td0.appendChild(inner); tre.appendChild(td0);
+      tre.appendChild(el('td', 'cdesc', k.desc || ''));
+      tre.appendChild(el('td', 'ctopic', DOM[k.domain].n + ' › ' + [k.topic, k.sub].filter(Boolean).join(' › ')));
+      tre.appendChild(el('td', 'csm', k.freq || '')); tre.appendChild(el('td', 'csm', k.src || ''));
+      tb.appendChild(tre);
+    });
+    function refresh() {
+      var trs = tb.children, vis = {};
+      for (var i = 0; i < trs.length; i++) { var d = trs[i].dataset, p = d.parent, show = !p || (vis[p] && open[p]); vis[d.id] = show; trs[i].hidden = !show; }
+    }
+    refresh(); w.appendChild(t); return w;
+  }
+  function card(title, nodeEl) { var c = el('section', 'dcard'); c.appendChild(el('h2', '', title)); c.appendChild(nodeEl); $('dcol').appendChild(c); return c; }
+  function dataBtn() { var b = el('button', 'pbtn'); b.type = 'button'; b.appendChild(el('span', '', 'גישה לנתוני המדידה')); return b; }   /* an indicator's data access: beside its data source, on the row's end (details view only) */
+  function kv(rows) { var f = document.createDocumentFragment(); rows.forEach(function (r) { var d = el('dl', 'kv'), dt = el('dt', '', r[0]), dd = el('dd'); if (r[2]) { var a = el('a', '', r[1]); a.href = '#'; dd.appendChild(a); } else dd.textContent = r[1]; if (r[3]) { dd.appendChild(r[3]); d.classList.add('has-act'); } d.appendChild(dt); d.appendChild(dd); f.appendChild(d); }); var w = el('div'); w.appendChild(f); return w; }
+  function meta(items) { var d = el('dl', 'meta'); items.forEach(function (m) { var w = el('div', m[2] ? 'full' : ''); w.appendChild(el('dt', '', m[0])); var dd = el('dd'); if (m[3]) dd.appendChild(glowDot(m[3])); dd.appendChild(document.createTextNode(m[1])); w.appendChild(dd); d.appendChild(w); }); return d; }
+  function prose(ps) { var d = el('div', 'prose'); ps.forEach(function (t) { d.appendChild(el('p', '', t)); }); return d; }
+  function renderDetails() {
+    $('details').hidden = false; $('wrap').classList.add('no-lg');
+    var box = el('div');
+    if (kind === 'outcome') {
+      box.appendChild(meta([['תחום ראשי', dm.n, false, node.domain], ['עודכן לאחרונה', 'יוני 2026'], ['גרסה', '2.1'], ['סטטוס', 'פעיל'], ['תחומים נוספים', 'רווחה כלכלית, ביטחון תעסוקתי, בריאות נפשית, שלמות המשפחה', true]]));
+      box.appendChild(prose([name + ' מתאר את יכולתו של משק הבית לשמור על רמת חיים יציבה, לעמוד בצרכים ובהתחייבויות שוטפות ולהתמודד עם שינויים או אירועים בלתי צפויים.', 'התוצאה משפיעה על קבלת החלטות ארוכות טווח, על הבריאות הנפשית, על השתתפות חברתית ועל האפשרות לממש הזדמנויות בתחומי חינוך, תעסוקה ובריאות.']));
+      card('על התוצאה', box);
+      card('מקורות ומתודולוגיה', kv([['ארגון מקור', 'יחידת דיגיטל ודאטה, ג׳וינט ישראל'], ['מסמך', 'מתודולוגיית מדידה חברתית – מסגרת תוצאות'], ['תאריך פרסום', 'ינואר 2025'], ['בסיס ההגדרה', 'שילוב של מסגרות מקצועיות, סקירת ספרות ותהליך תיקוף עם מומחים'], ['קישור למסמך המלא', 'פתיחת המסמך', true]]));
+      card('אוכלוסיות ופרשנות', kv([['אוכלוסיות רלוונטיות', node.pop || 'כלל האוכלוסייה'], ['פילוחים זמינים', 'גיל, מגדר, אזור מגורים, מצב תעסוקתי, מבנה משק בית'], ['הערת פרשנות', 'שיפור במדד יחיד אינו בהכרח מעיד על שיפור מלא בתוצאה, משום שהיא מורכבת ממספר היבטים משלימים.'], ['מגבלות עיקריות', 'יש לשלב מדדים אובייקטיביים וסובייקטיביים; השוואה בין אוכלוסיות מחייבת התאמת מקורות; קשר במערכת אינו הוכחה לסיבתיות.']]));
+    } else {
+      box.appendChild(meta([['תחום', dm.n, false, node.domain], ['תדירות', node.freq || ''], ['אוכלוסייה', node.pop || ''], ['מקור נתונים', node.src || ''], ['סטטוס', 'פעיל']]));
+      box.appendChild(prose([node.desc || '', 'הנתונים נאספים ממקורות מוגדרים ומנורמלים כדי לאפשר השוואה בין קבוצות ובין תקופות. פירוט ההגדרה והמקור מופיע במתודולוגיה.']));
+      card(kind === 'composite' ? 'על המדד המורכב' : 'על המדד', box);
+      card('מתודולוגיה – איך זה נמדד?', kv([['סקאלת מדידה', 'לפי ההגדרה של המדד, ממוצע או שיעור בקרב האוכלוסייה הרלוונטית.'], ['מקור נתונים', node.src || '', false, kind === 'indicator' ? dataBtn() : null], ['אוכלוסייה', node.pop || ''], ['תדירות מומלצת', node.freq || ''], ['חתכים אפשריים', 'אזור גיאוגרפי, גיל, מגדר, מגזר.']]));
+      if (kind === 'composite' && kids.length) card('הרכב המדד', composition());   /* the composition closes the page: after the description and the methodology */
+    }
+  }
+
+  /* ================== RELATIONS ================== */
+  var rels = [];   /* { o: node, type, incoming } */
+  G.edges.forEach(function (e) { if (e[2] === 'part') return; if (e[0] === node.id) rels.push({ o: byId[e[1]], type: e[2], incoming: false }); else if (e[1] === node.id) rels.push({ o: byId[e[0]], type: e[2], incoming: true }); });
+  var USES = [
+    ['תכנית "צעד קדימה" למשפחות בסיכון', 'אשלים – עמותות הג׳וינט', 'שימוש במדד לצורך מעקב שנתי אחר התקדמות משפחות בתכנית.', 'תכנית'],
+    ['דוח מדיניות: מיפוי מצוקה בקרב ילדים 2024', 'משרד הרווחה והביטחון החברתי', 'הצומת משמש כבסיס להגדרת אזורי עדיפות לאומית.', 'דוח מדיניות'],
+    ['מחקר הערכה: השפעת תכניות קהילתיות', 'מכון ברוקדייל', 'שימוש כמדד תוצאה מרכזי בהערכת תכנית.', 'מחקר'],
+    ['תכנית עירונית לחוסן קהילתי', 'עיריית ירושלים · אגף הרווחה', 'מעקב אחר שיעורים בשכונות היעד.', 'תכנית'],
+    ['תכנית "החינוך לעתיד" במוסדות חינוך', 'המרכז להעצמת הילדים', 'בדיקת השפעת התכניות על ילדים בשכונות חלשות.', 'תכנית'],
+    ['דוח שנתי: מצב הרווחה בישראל', 'המוסד לביטוח לאומי', 'הדוח משתמש בצומת לתיאור מגמות לאורך זמן.', 'דוח מדיניות']
+  ];
+  var neighbours = [], seen = {}; rels.forEach(function (r) { if (!seen[r.o.id]) { seen[r.o.id] = 1; neighbours.push(r.o.id); } });
+  function hash(str) { var h = 7; for (var i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) % 9973; return h; }
+  var docs = USES.map(function () { return {}; });   /* sample data, as in the prototype: each relation is documented by one to three usages */
+  neighbours.forEach(function (id, k) { docs[k % USES.length][id] = 1; var h = hash(id); if (h % 3 !== 0) docs[h % USES.length][id] = 1; if (h % 5 === 0) docs[(h >> 2) % USES.length][id] = 1; });
+  for (var u = 0; u < USES.length && neighbours.length; u++) if (!Object.keys(docs[u]).length) docs[u][neighbours[u % neighbours.length]] = 1;
+  var useSel = -1, off = {}, selId = null, influenceFilter = 'all';
+
+  function relInfo(r) {
+    var o = r.o, k = o.kind === 'composite' ? 'composite' : o.kind === 'indicator' ? 'indicator' : 'outcome', weak = r.type === 'indirect' ? ' (קשר עקיף)' : '';
+    var text, infl;
+    if (kind === 'outcome') {
+      if (k === 'outcome') { text = r.incoming ? 'משפיעה על התוצאה הנוכחית' + weak : 'מושפעת מהתוצאה הנוכחית' + weak; infl = r.incoming ? 'out' : 'in'; }
+      else { text = r.type === 'exists' ? 'מדד את התוצאה (קשר ישיר)' : r.type === 'gap' ? 'מדד את התוצאה עם פער (קשר עקיף)' : 'מדד חסר לתוצאה זו'; infl = 'direct'; }
+    } else { text = r.type === 'exists' ? 'נמדדת על ידי המדד הנוכחי' : r.type === 'gap' ? 'נמדדת עם פער על ידי המדד הנוכחי' : 'המדד חסר לתוצאה זו'; infl = 'm'; }
+    return { k: k, text: text, infl: infl };
+  }
+  var outs = rels.filter(function (r) { return r.o.kind === 'outcome'; }).sort(function (a, b) { return a.o.name.join(' ').localeCompare(b.o.name.join(' '), 'he'); });
+  var inds = rels.filter(function (r) { return r.o.kind !== 'outcome'; }).sort(function (a, b) { return a.o.name.join(' ').localeCompare(b.o.name.join(' '), 'he'); });
+
+  /* ---- the map: the page's node is the pivot; clicking another node inspects it, it never re-pivots ---- */
+  var world = $('world'), edges = $('edges'), prev = $('prev'), els = {}, E = [], zoom = 1, P0 = {};
+  var PLUS = 'M12 5v14M5 12h14', MINUS = 'M5 12h14', cOpen = true, cxBtn = null, cxT = 0;   /* a composite pivot: its components are shown (cOpen) or folded away */
+  function place(list, y, xs0, xs1) { var n = list.length; list.forEach(function (r, i) { var x = n === 1 ? (xs0 + xs1) / 2 : xs0 + (xs1 - xs0) * i / (n - 1); P0[r.o.id] = [x, y + (n > 5 && i % 2 ? 46 : 0)]; }); }
+  function layout() {
+    var inc = outs.filter(function (r) { return r.incoming; }), outg = outs.filter(function (r) { return !r.incoming; });
+    P0[node.id] = [500, 300];
+    place(inc, 95, 140, 860); place(outg, 505, 140, 860);
+    var left = inds.filter(function (r, i) { return i % 2 === 0; }), right = inds.filter(function (r, i) { return i % 2 === 1; });
+    place(left, 300, 150, 150 + Math.max(0, left.length - 1) * 0); left.forEach(function (r, i) { P0[r.o.id] = [150 + (left.length > 1 ? 0 : 0), 300 + (i - (left.length - 1) / 2) * 90]; });
+    right.forEach(function (r, i) { P0[r.o.id] = [850, 300 + (i - (right.length - 1) / 2) * 90]; });
+    if (kind === 'composite' && kids.length) { kids.forEach(function (k, i, a) { P0[k.id] = [500 + (i - (a.length - 1) / 2) * 200, 470]; rels.push({ o: k, type: 'part', incoming: false, part: true }); }); }
+  }
+  function build() {
+    layout(); world.querySelectorAll('.node').forEach(function (n) { n.remove(); });
+    var all = [{ o: node, pivot: true }].concat(rels.filter(function (r, i, a) { return a.findIndex(function (x) { return x.o.id === r.o.id; }) === i; }));
+    all.forEach(function (r) {
+      var o = r.o, k = o.kind === 'composite' ? 'composite' : o.kind === 'indicator' ? 'ind' : 'out', far = o.domain !== node.domain && !r.pivot, isI = k !== 'out';
+      var g = el('button', 'tag node ' + (r.pivot ? 'is-out is-pivot' : isI ? 'is-ind' : far ? 'is-out is-far' : 'is-out')), d = glowDot(o.domain, o.kind === 'composite');
+      g.type = 'button'; g.dataset.id = o.id; g.appendChild(d); g.appendChild(el('span', '', r.pivot ? o.name.join(' ') : cut(o.name.join(' '))));
+      var p = P0[o.id] || [500, 300]; g.style.left = p[0] / 10 + '%'; g.style.top = p[1] / 6 + '%';
+      g.addEventListener('click', function () { if (lastDrag || r.pivot) return; pick(o.id); });
+      world.appendChild(g); els[o.id] = g;
+    });
+    E = rels.map(function (r) { var o = r.o; var isOutcome = o.kind === 'outcome'; var from = r.incoming ? o.id : node.id, to = r.incoming ? node.id : o.id; if (kind !== 'outcome' && !isOutcome) { from = node.id; to = o.id; } var st = r.part ? 'part' : (isOutcome && kind === 'outcome') ? (r.type === 'indirect' ? 'indirect' : 'direct') : (r.type === 'exists' ? 'exists' : r.type === 'gap' ? 'gap' : r.type === 'missing' ? 'missing' : 'direct'); if (kind === 'indicator' && isOutcome) { from = node.id; to = o.id; } if (r.part) { from = node.id; to = o.id; } return [from, to, st, o.id]; });
+  }
+  function rel(n) { var r = n.getBoundingClientRect(), b = world.getBoundingClientRect(), k = zoom; return { l: (r.left - b.left) / k, r: (r.right - b.left) / k, t: (r.top - b.top) / k, b: (r.bottom - b.top) / k, w: r.width / k, h: r.height / k, cx: ((r.left + r.right) / 2 - b.left) / k }; }
+  function draw() {
+    while (edges.lastChild && edges.lastChild.tagName !== 'defs') edges.removeChild(edges.lastChild);
+    E.forEach(function (ed) {
+      var A = rel(els[ed[0]]), B = rel(els[ed[1]]), sx, sy, ex, ey, d;
+      if (Math.abs(A.cx - B.cx) > (A.w + B.w) / 2 * 0.7) { var right = B.cx > A.cx; sx = right ? A.r : A.l; ex = right ? B.l : B.r; sy = A.t + A.h / 2; ey = B.t + B.h / 2; var mx = (sx + ex) / 2; d = 'M' + sx + ' ' + sy + ' C' + mx + ' ' + sy + ' ' + mx + ' ' + ey + ' ' + ex + ' ' + ey; }
+      else { var down = B.t > A.t; sx = A.cx; ex = B.cx; sy = down ? A.b : A.t; ey = down ? B.t : B.b; var my = (sy + ey) / 2; d = 'M' + sx + ' ' + sy + ' C' + sx + ' ' + my + ' ' + ex + ' ' + my + ' ' + ex + ' ' + ey; }
+      var p = sv('path', { d: d, fill: 'none', stroke: '#868686', 'stroke-width': ed[2] === 'part' ? 1 : 1.2 }, edges); if (ed[2] === 'part' && !cOpen) p.setAttribute('class', 'e-fold');   /* a folded component's connector is born hidden: this map is redrawn every frame while a node is hovered, and a connector that is styled before its class lands would flash */
+      if (ed[2] === 'indirect' || ed[2] === 'gap') p.setAttribute('stroke-dasharray', '5 4'); if (ed[2] === 'missing') p.setAttribute('stroke-dasharray', '1.5 3.5'); if (ed[2] === 'part') p.setAttribute('opacity', '.7');
+      if (ed[2] === 'direct' || ed[2] === 'indirect') p.setAttribute('marker-end', 'url(#arw)');
+      p.dataset.o = ed[3]; p.dataset.s = ed[2];
+    });
+    paint();
+  }
+  function paint() {
+    Object.keys(els).forEach(function (id) { var g = els[id]; g.classList.toggle('is-off', !!off[id]); g.classList.toggle('is-sel', id === selId); g.classList.toggle('is-dim', !!selId && id !== selId && id !== node.id); });
+    [].forEach.call(edges.querySelectorAll('path[data-o]'), function (p) { p.style.display = off[p.dataset.o] ? 'none' : ''; var on = !selId || p.dataset.o === selId; p.setAttribute('stroke', on ? (selId ? '#000' : '#868686') : '#D2D2D2'); if (p.dataset.s === 'direct' || p.dataset.s === 'indirect') p.setAttribute('marker-end', on && selId ? 'url(#arwk)' : 'url(#arw)'); });
+    [].forEach.call(document.querySelectorAll('.rel'), function (c) { c.classList.toggle('is-sel', c.dataset.id === selId); c.hidden = !!off[c.dataset.id] || (c.dataset.infl && influenceFilter !== 'all' && c.dataset.infl !== influenceFilter); });
+    [].forEach.call(document.querySelectorAll('.use'), function (c, i) { c.classList.toggle('is-sel', i === useSel); });
+    kids.forEach(function (k) { var g = els[k.id]; if (g) { g.classList.toggle('is-fold', !cOpen); g.tabIndex = cOpen ? 0 : -1; } });
+    [].forEach.call(edges.querySelectorAll('path[data-s="part"]'), function (p) { p.classList.toggle('e-fold', !cOpen); });
+  }
+  /* the composition control: "−" beside the pivot's colour dot folds the components, "+" reveals them; the card and the other relations are untouched */
+  function buildChip() {
+    if (kind !== 'composite' || !kids.length) return;
+    var b = el('button', 'cx'), s2 = sv('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }); sv('path', { d: MINUS }, s2); b.appendChild(s2); b.type = 'button';
+    b.addEventListener('click', function (e) { e.stopPropagation(); cOpen = !cOpen; if (!cOpen && selId && kids.some(function (k) { return k.id === selId; })) closeCard(); paintChip(); paint(); });
+    world.appendChild(b); cxBtn = b; paintChip(); placeChip();
+    var g = els[node.id], t = 0; function show() { clearTimeout(cxT); b.classList.add('is-hov'); } function hide() { clearTimeout(cxT); cxT = setTimeout(function () { b.classList.remove('is-hov'); }, 260); }
+    [g, b].forEach(function (x) { x.addEventListener('mouseenter', show); x.addEventListener('mouseleave', hide); }); g.addEventListener('focus', show); g.addEventListener('blur', hide);
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(placeChip);
+  }
+  function paintChip() { cxBtn.setAttribute('aria-expanded', String(cOpen)); cxBtn.setAttribute('aria-label', cOpen ? 'קיפול רכיבי המדד' : 'פריסת רכיבי המדד'); cxBtn.firstChild.firstChild.setAttribute('d', cOpen ? MINUS : PLUS); }
+  function placeChip() { var p = POS[node.id] || P0[node.id], g = els[node.id]; if (!cxBtn || !p || !g) return; cxBtn.style.left = 'calc(' + p[0] / 10 + '% + ' + (g.offsetWidth / 2 + 20) + 'px)'; cxBtn.style.top = p[1] / 6 + '%'; }
+
+  /* ---- the springy feel, as on the domain map: relations are springs, every node has a home it drifts back to,
+     a hovered node holds still while its neighbours lean toward it, a node can be dragged by its label (never by its dot):
+     the neighbours follow elastically, the dropped node stays and the neighbours return. Units: the layout's 1000 x 600. ---- */
+  var MAG = { k: 0.03, home: 0.02, lean: 0.006, leanPx: 14, damp: 0.84, maxV: 40, hoverDelay: 140, dragPx: 5 };
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var alpha = 0, POS = {}, HOME = {}, VEL = {}, plinks = [], adj = {}, pinned = null, hoverId = null, hoverT = 0, physOn = false, lastDrag = false;
+  function initPhysics() {
+    Object.keys(els).forEach(function (id) { var p = P0[id] || [500, 300]; POS[id] = [p[0], p[1]]; HOME[id] = [p[0], p[1]]; VEL[id] = [0, 0]; adj[id] = []; });
+    E.forEach(function (ed) {
+      var a = ed[0], b = ed[1]; if (!POS[a] || !POS[b]) return;
+      plinks.push({ a: a, b: b, rest: Math.hypot(POS[a][0] - POS[b][0], POS[a][1] - POS[b][1]) }); adj[a].push(b); adj[b].push(a);
+    });
+    Object.keys(els).forEach(function (id) {
+      var g = els[id];
+      g.addEventListener('pointerdown', function (e) { startDrag(e, id, g); });
+      g.addEventListener('mouseenter', function () { clearTimeout(hoverT); hoverT = setTimeout(function () { setHoverNode(id); }, MAG.hoverDelay); });
+      g.addEventListener('mouseleave', function () { clearTimeout(hoverT); setHoverNode(null); });
+    });
+  }
+  function movePos(id, x, y) { var p = POS[id]; p[0] = x; p[1] = y; if (id === node.id) placeChip(); els[id].style.left = x / 10 + '%'; els[id].style.top = y / 6 + '%'; }
+  function setHoverNode(id) { if (hoverId === id || RM) return; hoverId = id; if (id && !pinned) kick(); }
+  function kick() { if (physOn) return; physOn = true; requestAnimationFrame(step); }
+  function step() {
+    var ids = Object.keys(POS), acc = {}, moved = [], energy = 0, cap = MAG.leanPx / zoom / ((world.offsetWidth || 1000) / 1000), heat = pinned ? 1 : alpha;
+    ids.forEach(function (id) { acc[id] = [0, 0]; });
+    plinks.forEach(function (l) {
+      var A = POS[l.a], B = POS[l.b], dx = B[0] - A[0], dy = B[1] - A[1], d = Math.hypot(dx, dy) || 1, f = MAG.k * heat * (d - l.rest) / d;
+      acc[l.a][0] += f * dx; acc[l.a][1] += f * dy; acc[l.b][0] -= f * dx; acc[l.b][1] -= f * dy;
+    });
+    ids.forEach(function (id) { acc[id][0] += (HOME[id][0] - POS[id][0]) * MAG.home; acc[id][1] += (HOME[id][1] - POS[id][1]) * MAG.home; });
+    if (hoverId && !pinned && POS[hoverId]) adj[hoverId].forEach(function (m) {   /* neighbours lean toward the hovered node, a few pixels at most */
+      if (Math.hypot(POS[m][0] - HOME[m][0], POS[m][1] - HOME[m][1]) > cap) return;
+      acc[m][0] += (POS[hoverId][0] - POS[m][0]) * MAG.lean; acc[m][1] += (POS[hoverId][1] - POS[m][1]) * MAG.lean;
+    });
+    ids.forEach(function (id) {
+      if (id === pinned || id === hoverId) { VEL[id][0] = VEL[id][1] = 0; return; }
+      var v = VEL[id], P = POS[id]; v[0] = (v[0] + acc[id][0]) * MAG.damp; v[1] = (v[1] + acc[id][1]) * MAG.damp;
+      var sp = Math.hypot(v[0], v[1]); if (sp > MAG.maxV) { v[0] *= MAG.maxV / sp; v[1] *= MAG.maxV / sp; }
+      if (sp > 0.02) { movePos(id, P[0] + v[0], P[1] + v[1]); moved.push(id); energy += sp; }
+    });
+    if (pinned) moved.push(pinned);
+    if (moved.length) { draw(); if (selId && moved.indexOf(selId) > -1) placeCard(); }
+    if (!pinned) { alpha *= 0.965; if (alpha < 0.01) alpha = 0; }
+    if (energy > 0.15 || pinned || alpha > 0) requestAnimationFrame(step); else physOn = false;
+  }
+  function startDrag(e, id, g) {
+    if (e.button || RM) return;
+    if (e.target.closest && e.target.closest('.gd')) return;   /* never from the colour dot */
+    var st = { x: e.clientX, y: e.clientY, px: POS[id][0], py: POS[id][1], on: false, pid: e.pointerId };
+    function mv(ev) {
+      var dx = ev.clientX - st.x, dy = ev.clientY - st.y;
+      if (!st.on) { if (Math.hypot(dx, dy) < MAG.dragPx) return; st.on = true; pinned = id; g.classList.add('is-drag'); hideTip(); try { g.setPointerCapture(st.pid); } catch (_) {} kick(); }
+      movePos(id, st.px + dx / (zoom * (world.offsetWidth || 1000) / 1000), st.py + dy / (zoom * (world.offsetHeight || 600) / 600)); kick();
+    }
+    function up() {
+      window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+      if (st.on) { HOME[id] = [POS[id][0], POS[id][1]]; alpha = 0.12; pinned = null; g.classList.remove('is-drag'); lastDrag = true; setTimeout(function () { lastDrag = false; }, 0); kick(); }
+    }
+    window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);   /* on the window: a quick drag leaves the node before the first move arrives */
+  }
+
+  /* ---- tooltip and card, as on the domain map; the card opens the node's page (inspect, not re-pivot) ---- */
+  function hashOf(str) { var n = 0; for (var i = 0; i < str.length; i++) n = (n * 31 + str.charCodeAt(i)) % 9973; return n; }
+  function infoOf(id) {
+    var o = byId[id], nm = o.name.join(' '), ind = o.kind !== 'outcome', uses = 3 + hashOf(nm) % 14, st = o.st;
+    var stats = ind ? (o.kind === 'composite' && kidsOf(o).length ? [[kidsOf(o).length, 'תתי-מדדים']] : []).concat([[st.direct + st.indirect, 'תוצאות מקושרות'], [uses, 'שימושים מתועדים']]) : [[st.infl, 'תוצאות משפיעות'], [st.infd, 'תוצאות מושפעות'], [st.inds, 'מדדים מקושרים'], [uses, 'שימושים מתועדים']];
+    return { name: nm, type: o.kind === 'composite' ? 'מדד מורכב' : ind ? 'מדד' : 'תוצאה', topic: o.topic || DOM[o.domain].n, cat: [G.domains[o.domain], o.topic, o.sub].filter(Boolean), desc: o.desc || '', stats: stats, ind: ind, href: '?id=' + o.id, mapHref: '../s2-figma/index.html?domain=' + o.domain + '&node=' + encodeURIComponent(o.id) + '&fresh=1' };
+  }
+  var tip = $('ntip');
+  function showTip(g) { if (prev.classList.contains('is-on')) return; var d = infoOf(g.dataset.id); tip.textContent = ''; tip.appendChild(el('strong', '', d.name)); tip.appendChild(el('span', '', d.type + ' · ' + d.topic)); tip.classList.add('is-on'); var r = g.getBoundingClientRect(), t = tip.getBoundingClientRect(), left = Math.min(Math.max(8, r.left + r.width / 2 - t.width / 2), innerWidth - t.width - 8); tip.style.left = left + 'px'; tip.style.top = Math.max(8, r.top - t.height - 12) + 'px'; tip.style.setProperty('--ax', (r.left + r.width / 2 - left) + 'px'); }
+  function hideTip() { tip.classList.remove('is-on'); }
+  document.addEventListener('mouseover', function (e) { var g = e.target.closest && e.target.closest('.node'); if (g) showTip(g); }); document.addEventListener('mouseout', function (e) { if (e.target.closest && e.target.closest('.node')) hideTip(); });
+  /* hovering a list item (the relations' lists) makes its counterpart on the map answer, exactly as hovering the node itself does: the node's lift, its tooltip, and the lean of its neighbours */
+  var hovRel = null;
+  function relHover(card, on) {
+    var id = card && card.dataset.id, g = id && els[id]; if (!g || !g.offsetParent) return;
+    g.classList.toggle('is-hov', on);
+    if (on) { showTip(g); setHoverNode(id); } else { hideTip(); setHoverNode(null); }
+  }
+  document.addEventListener('mouseover', function (e) {
+    var c = e.target.closest && e.target.closest('.rel'); if (c === hovRel) return;
+    if (hovRel) relHover(hovRel, false); hovRel = c || null; if (c) relHover(c, true);
+  });
+  /* hovering a usage previews it on the map: the nodes it does not cover grey out, with their connectors (nothing is filtered until the usage is chosen) */
+  var hovUse = null;
+  function previewUse(i) {
+    Object.keys(els).forEach(function (id) { els[id].classList.toggle('is-grey', i >= 0 && id !== node.id && !docs[i][id]); });
+    [].forEach.call(edges.querySelectorAll('path[data-o]'), function (p) { p.classList.toggle('is-grey', i >= 0 && !docs[i][p.dataset.o]); });
+  }
+  document.addEventListener('mouseover', function (e) {
+    var c = e.target.closest && e.target.closest('.use'); if (c === hovUse) return; hovUse = c || null;
+    previewUse(c ? [].indexOf.call(document.querySelectorAll('.use'), c) : -1);
+  });
+  document.addEventListener('focusin', function (e) { var g = e.target.closest && e.target.closest('.node'); if (g) showTip(g); }); document.addEventListener('focusout', hideTip);
+  /* the rule for every card: to the LEFT of its node, as far as the window allows; only when it does not fit there, to its right. The height is centred on the node and kept between the bars. */
+  function placeCard() {
+    if (!selId) return;
+    var r = els[selId].getBoundingClientRect(), pw = prev.offsetWidth, ph = prev.offsetHeight, gap = 18, M = 8, left = r.left - gap - pw;
+    if (left < M) { left = r.right + gap; if (left + pw > innerWidth - M) left = Math.max(M, Math.min(innerWidth - pw - M, r.left + r.width / 2 - pw / 2)); }   /* no room on either side: centred on the node */
+    var minY = $('tbar').getBoundingClientRect().bottom + 10, foot = document.querySelector('.foot'), maxY = Math.max(minY, (foot ? foot.getBoundingClientRect().top : innerHeight) - ph - 10), y = r.top + r.height / 2 - ph / 2;
+    prev.style.left = left + 'px'; prev.style.top = Math.max(minY, Math.min(maxY, y)) + 'px';
+  }
+  function closeCard() { selId = null; prev.classList.remove('is-on'); paint(); }
+  function pick(id) {
+    if (selId === id) { closeCard(); return; }
+    selId = id; hideTip(); paint(); var d = infoOf(id); prev.textContent = '';
+    var head = el('div', 'npanel__head'); head.appendChild(el('h2', '', d.name)); head.appendChild(el('span', 'chip2', d.type)); prev.appendChild(head);
+    prev.appendChild(el('p', 'desc', d.desc)); if (d.cat.length) prev.appendChild(el('p', 'cat', d.cat.join(' · '))); prev.appendChild(el('hr'));
+    var dl = el('dl'); dl.style.setProperty('--cols', d.stats.length); d.stats.forEach(function (x) { var w = el('div'); w.appendChild(el('dt', '', x[1])); w.appendChild(el('dd', '', String(x[0]))); dl.appendChild(w); }); prev.appendChild(dl); prev.appendChild(el('hr'));
+    var acts = el('div', 'nacts'), a1 = el('a', 'nbtn'), a2 = el('a', 'nbtn is-primary');
+    a1.href = d.mapHref; a1.appendChild(ico('M12 21s-6-5.4-6-10a6 6 0 1112 0c0 4.6-6 10-6 10z|M12 8.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5z')); a1.appendChild(el('span', '', 'הצגה במפת התחום'));
+    a2.href = d.href; a2.appendChild(el('span', '', d.ind ? 'פתיחת המדד' : 'פתיחת התוצאה')); a2.appendChild(ico('M12 3a9 9 0 100 18 9 9 0 000-18z|M14 8l-4 4 4 4'));
+    acts.appendChild(a1); acts.appendChild(a2); prev.appendChild(acts); prev.classList.add('is-on'); placeCard();
+    var card2 = document.querySelector('.rel[data-id="' + id + '"]'); if (card2) { var key = card2.parentNode.dataset.panel; if (key) showTab(key); card2.scrollIntoView({ block: 'nearest' }); }
+  }
+  document.addEventListener('click', function (e) { if (!selId) return; if (prev.contains(e.target) || (e.target.closest && (e.target.closest('.node') || e.target.closest('.rel')))) return; closeCard(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && selId) closeCard(); });
+  window.addEventListener('resize', function () { placeCard(); draw(); });
+
+  /* ---- the side sheet: uses | outcomes, plus indicators on an outcome only (an indicator or a composite links to no other indicator; a composite's components are on the map and in its composition card) ---- */
+  var tabsEl = $('tabs'), listsEl = $('lists'), panels = {}, tabBtns = {};
+  function mkTab(key, label) { var b = el('button', 'tab', label); b.type = 'button'; b.setAttribute('role', 'tab'); b.addEventListener('click', function () { showTab(key); }); tabsEl.appendChild(b); tabBtns[key] = b; var p = el('div', 'plist'); p.dataset.panel = key; p.hidden = true; listsEl.appendChild(p); panels[key] = p; return p; }
+  function showTab(key) { Object.keys(panels).forEach(function (k) { panels[k].hidden = k !== key; tabBtns[k].setAttribute('aria-selected', String(k === key)); }); }
+  function count(n, one, many) { return n === 1 ? one : n + ' ' + many; }
+  function renderRelations() {
+    $('sheet').hidden = false; $('rboard').hidden = false; $('lgcard').hidden = false;
+    var pu = mkTab('uses', USES.length + ' שימושים'); USES.forEach(function (x, i) { var c = el('article', 'use'); c.setAttribute('role', 'button'); c.tabIndex = 0; c.appendChild(el('h3', 'use__t', x[0])); c.appendChild(el('p', 'use__o', x[1])); c.appendChild(el('p', 'use__d', x[2])); c.appendChild(el('span', 'use__tag', x[3]));
+      function choose() { useSel = useSel === i ? -1 : i; off = {}; if (useSel >= 0) neighbours.forEach(function (id) { if (!docs[useSel][id]) off[id] = 1; }); if (selId && off[selId]) closeCard(); paint(); }
+      c.addEventListener('click', choose); c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(); } }); pu.appendChild(c); });
+    var po = mkTab('outcomes', count(outs.length, 'תוצאה אחת', 'תוצאות'));
+    if (kind === 'outcome' && outs.length) { var row = el('label', 'selrow'), sp = el('span', '', 'השפעה:'), sel = el('select'); [['all', 'הכל'], ['out', 'משפיעה על התוצאה'], ['in', 'מושפעת מהתוצאה']].forEach(function (o) { var op = el('option', '', o[1]); op.value = o[0]; sel.appendChild(op); }); sel.setAttribute('aria-label', 'סינון לפי השפעה'); sel.addEventListener('change', function () { influenceFilter = sel.value; paint(); }); row.appendChild(sp); row.appendChild(sel); po.appendChild(row); }
+    function relCard(r) { var i = relInfo(r), a = el('a', 'rel'); a.href = '?id=' + r.o.id; a.dataset.id = r.o.id; a.dataset.infl = i.infl; a.appendChild(el('span', 'rel__t', r.o.name.join(' '))); a.appendChild(el('span', 'rel__m', TYPE[i.k] + ' · ' + G.domains[r.o.domain])); var l = el('span', 'rel__l'); l.appendChild(ico(i.infl === 'in' ? 'M12 5v14M6 13l6 6 6-6' : i.infl === 'out' ? 'M12 19V5M6 11l6-6 6 6' : 'M5 12h14M13 6l6 6-6 6')); l.appendChild(document.createTextNode(i.text)); a.appendChild(l);
+      a.addEventListener('click', function (e) { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return; e.preventDefault(); pick(r.o.id); }); return a; }
+    outs.forEach(function (r) { po.appendChild(relCard(r)); }); if (!outs.length) po.appendChild(el('p', 'empty', 'אין קשרים מתועדים בקטלוג.'));
+    if (kind === 'outcome') { var pi = mkTab('indicators', count(inds.length, 'מדד אחד', 'מדדים')); inds.forEach(function (r) { pi.appendChild(relCard(r)); }); if (!inds.length) pi.appendChild(el('p', 'empty', 'אין קשרים מתועדים בקטלוג.')); }
+    showTab('uses'); build(); initPhysics(); buildChip(); (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(draw); draw();
+    buildLegend(); wireControls();
+  }
+
+  /* ---- legend card + popover, and the map controls: as on the domain map ---- */
+  function buildLegend() {
+    var lg = $('legend');
+    function dotK(key, c2) { return glowDot(key, c2 === 'comp'); } function tgS(c2, key) { var t = el('span', 'tg ' + c2); t.appendChild(dotK(key)); return t; }
+    function line(style, arrow) { var s = sv('svg', { viewBox: '0 0 34 10', class: 'ln', 'aria-hidden': 'true' }); var p = sv('path', { d: arrow ? 'M2 5H29' : 'M2 5H32', stroke: '#868686', 'stroke-width': style === 'part' ? 1 : 1.2, fill: 'none' }, s); if (style === 'dash') p.setAttribute('stroke-dasharray', '5 4'); if (style === 'dot') p.setAttribute('stroke-dasharray', '1.5 3.5'); if (style === 'part') p.setAttribute('opacity', '.7'); if (arrow) sv('path', { d: 'M27 1.5L32 5l-5 3.5', stroke: '#868686', 'stroke-width': 1.4, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, s); return s; }
+    function group(title, rows) { var g = el('div', 'lg'), ul = el('ul'); g.appendChild(el('h4', '', title)); rows.forEach(function (r) { var li = el('li'); li.appendChild(r[0]); li.appendChild(el('span', '', r[1])); ul.appendChild(li); }); g.appendChild(ul); lg.appendChild(g); }
+    group('צמתים', [[tgS('o', node.domain), 'תוצאה (עם מסגרת)'], [dotK(node.domain), 'מדד (ללא מסגרת)'], [dotK(node.domain, 'comp'), 'מדד מורכב'], [tgS('f', node.domain === 'econ' ? 'wellbeing' : 'econ'), 'תוצאה מחוץ לתחום הנוכחי']]);
+    group('תחומים', ORDER.map(function (k) { return [dotK(k), DOM[k].n]; }));
+    group('קשר בין תוצאות', [[line('solid', true), 'ישיר'], [line('dash', true), 'עקיף']]);
+    group('כיסוי תוצאה–מדד', [[line('solid'), 'קיים'], [line('dash'), 'קיים עם פער'], [line('dot'), 'חסר']]);
+    group('מדד מורכב', [[line('part'), 'הרכב (תתי-מדדים)']]);
+    var tog = $('legend-tog'), box = $('legendpop');
+    function setLg(o) { tog.setAttribute('aria-expanded', String(o)); box.hidden = !o; }
+    tog.addEventListener('click', function (e) { e.stopPropagation(); setLg(tog.getAttribute('aria-expanded') !== 'true'); });
+    document.addEventListener('click', function (e) { if (!box.hidden && !box.contains(e.target)) setLg(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) { setLg(false); tog.focus(); } });
+    setLg(false);
+  }
+  function wireControls() {
+    $('b-full').addEventListener('click', function () { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); });
+    /* the relations map's camera: the buttons, the wheel (zooming about the pointer) and a drag on the empty board (panning, with a short glide), as on the domain map */
+    var tx = 0, ty = 0, board = $('rboard'), pan = null, glide = 0, trail = [], settleT, RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function paintView(anim) { world.style.transition = anim ? '' : 'none'; world.style.transform = 'translate(' + tx + 'px, ' + ty + 'px) scale(' + zoom + ')'; }
+    function settle() { clearTimeout(settleT); settleT = setTimeout(function () { draw(); if (typeof placeCard === 'function') placeCard(); hideTip(); }, 280); }
+    function clampPan() { var W = board.clientWidth, H = board.clientHeight; tx = Math.max(-W, Math.min(W, tx)); ty = Math.max(-H, Math.min(H, ty)); }
+    function stopGlide() { cancelAnimationFrame(glide); glide = 0; }
+    function setZoom(k, cx, cy, anim) {   /* cx, cy: the zoom's fixed point, from the centre of the map's box (default: the centre) */
+      var z2 = Math.max(.5, Math.min(2.4, k)); if (z2 === zoom) return; var f = z2 / zoom; cx = cx || 0; cy = cy || 0;
+      tx = cx - f * (cx - tx); ty = cy - f * (cy - ty); zoom = z2; clampPan(); paintView(anim !== false); settle();
+    }
+    $('b-in').addEventListener('click', function () { stopGlide(); setZoom(zoom + .15); }); $('b-reset').addEventListener('click', function () { stopGlide(); tx = 0; ty = 0; zoom = 1; paintView(true); settle(); }); $('b-out').addEventListener('click', function () { stopGlide(); setZoom(zoom - .15); });
+    board.addEventListener('wheel', function (e) {
+      if (e.target.closest && e.target.closest('.ctl')) return; e.preventDefault(); stopGlide();
+      var br = board.getBoundingClientRect(); setZoom(zoom * Math.exp(-e.deltaY * 0.0016), e.clientX - (br.left + world.offsetLeft + world.offsetWidth / 2), e.clientY - (br.top + world.offsetTop + world.offsetHeight / 2), false);
+    }, { passive: false });
+    board.addEventListener('pointerdown', function (e) {
+      if (e.button || (e.target.closest && e.target.closest('.tag, .ctl, .panel, button, a'))) return;
+      stopGlide(); trail = []; pan = { x: e.clientX, y: e.clientY, tx: tx, ty: ty, moved: false }; try { board.setPointerCapture(e.pointerId); } catch (_) {}
+    });
+    board.addEventListener('pointermove', function (e) {
+      if (!pan) return; var dx = e.clientX - pan.x, dy = e.clientY - pan.y; if (!pan.moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+      pan.moved = true; board.classList.add('is-pan'); hideTip(); tx = pan.tx + dx; ty = pan.ty + dy; clampPan(); paintView(false);
+      trail.push({ t: performance.now(), x: e.clientX, y: e.clientY }); if (trail.length > 8) trail.shift();
+    });
+    function endPan() {
+      var was = pan; pan = null; board.classList.remove('is-pan'); if (!was || !was.moved) return;
+      var now = performance.now(), last = trail[trail.length - 1];
+      if (RM || trail.length < 2 || now - last.t > 70) { settle(); return; }   /* a drag that rests before release does not glide */
+      var first = trail.filter(function (p) { return last.t - p.t <= 90; })[0] || trail[0], dt = Math.max(1, last.t - first.t), vx = (last.x - first.x) / dt, vy = (last.y - first.y) / dt, sp = Math.hypot(vx, vy);
+      if (sp < .12) { settle(); return; } if (sp > 2.4) { vx *= 2.4 / sp; vy *= 2.4 / sp; }
+      var prevT = now;
+      (function frame(t) {
+        var d = Math.min(40, t - prevT); prevT = t; tx += vx * d; ty += vy * d; clampPan(); paintView(false);
+        var k = Math.exp(-d / 260); vx *= k; vy *= k;
+        if (Math.hypot(vx, vy) > .02) glide = requestAnimationFrame(frame); else { glide = 0; settle(); }
+      })(now);
+    }
+    board.addEventListener('pointerup', endPan); board.addEventListener('pointercancel', function () { pan = null; board.classList.remove('is-pan'); });
+  }
+
+  /* the header search, collapsed to an icon (this page has no search of its own) */
+  (function () { var form = document.querySelector('.find'), inp = form.querySelector('input'); form.classList.add('is-collapsed'); form.addEventListener('click', function () { if (form.classList.contains('is-collapsed')) { form.classList.remove('is-collapsed'); inp.focus(); } }); inp.addEventListener('blur', function () { if (!inp.value.trim()) form.classList.add('is-collapsed'); }); inp.addEventListener('keydown', function (e) { if (e.key === 'Escape') { inp.value = ''; inp.blur(); } }); })();
+
+  if (view === 'r') renderRelations(); else renderDetails();
+  document.documentElement.style.setProperty('--dd', DOM[node.domain].d);   /* the canvas carries a hint of the node's domain colour, in both views (details and relations) */
+  if (view === 'r' && qs.get('u') !== null) { var uc = document.querySelectorAll('.use')[+qs.get('u')]; if (uc) uc.click(); }   /* arriving from a usage in the search: that usage is preselected */
+  /* the details scroller's scrollbar sits in the page's side gutter, outside the cards: the cards then start exactly where the bar above them starts (and end where it ends) */
+  (function () {
+    var d = $('details'); if (!d) return;
+    function fit() { d.style.marginInlineEnd = '0px'; var w = d.offsetWidth - d.clientWidth; d.style.marginInlineEnd = w ? -w + 'px' : '0px'; }
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(d); window.addEventListener('resize', fit); fit();
+  })();
+  /* the title bar's shadow: only once the details have scrolled under it */
+  (function () {
+    var d = $('details'), bar = $('tbar'); if (!d || !bar) return;
+    function lift() { bar.classList.toggle('is-lifted', d.scrollTop > 2); }
+    d.addEventListener('scroll', lift, { passive: true }); lift();
+  })();
+})();
+</script>
+</body>
+</html>

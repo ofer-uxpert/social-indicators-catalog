@@ -1,0 +1,808 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head><meta name="robots" content="noindex, nofollow"><script src="../../gate.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מפת תחום · לפי עיצוב ה-Figma של הפרויקט</title>
+<link rel="stylesheet" href="../assets/jdc-motion.css">
+<style>
+/* S2 domain map, drawn in the language of the Figma home page (study only: the prototype itself is untouched).
+   Same fonts, header, dotted canvas, white tag nodes with glowing dots and hairline connectors as figma-hero. */
+@font-face { font-family: "Afek 1.5 AAA"; font-weight: 300; src: local("Afek 1.5 AAA Light"), local("Afek1.5AAA-Light"), url("../figma-hero/fonts/Afek-1.5-AAA-Light.woff2") format("woff2"), url("../figma-hero/fonts/Afek-1.5-AAA-Light.otf") format("opentype"), url("../figma-hero/fonts/Afek-1.5-AAA-Light.ttf") format("truetype"); }
+@font-face { font-family: "Afek 1.5 AAA"; font-weight: 400; src: local("Afek 1.5 AAA Regular"), local("Afek1.5AAA-Regular"), url("../figma-hero/fonts/Afek-1.5-AAA-Regular.woff2") format("woff2"), url("../figma-hero/fonts/Afek-1.5-AAA-Regular.otf") format("opentype"), url("../figma-hero/fonts/Afek-1.5-AAA-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Afek 1.5 AAA"; font-weight: 600; src: local("Afek 1.5 AAA DemiBold"), local("Afek1.5AAA-DemiBold"), url("../figma-hero/fonts/Afek-1.5-AAA-DemiBold.woff2") format("woff2"), url("../figma-hero/fonts/Afek-1.5-AAA-DemiBold.otf") format("opentype"), url("../figma-hero/fonts/Afek-1.5-AAA-DemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Afek 1.5 AAA"; font-weight: 700; src: local("Afek 1.5 AAA Bold"), local("Afek1.5AAA-Bold"), url("../figma-hero/fonts/Afek-1.5-AAA-Bold.woff2") format("woff2"), url("../figma-hero/fonts/Afek-1.5-AAA-Bold.otf") format("opentype"), url("../figma-hero/fonts/Afek-1.5-AAA-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Mikhmoret DL 1.1 AAA"; font-weight: 300; src: local("Mikhmoret DL 1.1 AAA Light"), local("MikhmoretDL1.1AAA-Light"), url("../figma-hero/fonts/Mikhmoret-DL-1.1-AAA-Light.woff2") format("woff2"), url("../figma-hero/fonts/Mikhmoret-DL-1.1-AAA-Light.otf") format("opentype"), url("../figma-hero/fonts/Mikhmoret-DL-1.1-AAA-Light.ttf") format("truetype"); }
+@font-face { font-family: "Mikhmoret DL 1.1 AAA"; font-weight: 400; src: local("Mikhmoret DL 1.1 AAA Regular"), local("MikhmoretDL1.1AAA-Regular"), url("../figma-hero/fonts/Mikhmoret-DL-1.1-AAA-Regular.woff2") format("woff2"), url("../figma-hero/fonts/Mikhmoret-DL-1.1-AAA-Regular.otf") format("opentype"), url("../figma-hero/fonts/Mikhmoret-DL-1.1-AAA-Regular.ttf") format("truetype"); }
+:root {
+  --ground: #F6F6F6; --tint: 3%; --stage: color-mix(in srgb, var(--ground), var(--dd, var(--ground)) var(--tint)); --ink: #000; --hair: #E2E2E2; --edge: #CBCBCB; --dot: #BCBCBC;
+  --afek: "Afek 1.5 AAA", "Heebo", "Arial Hebrew", system-ui, sans-serif;
+  --mikh: "Mikhmoret DL 1.1 AAA", "Heebo", "Arial Hebrew", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { background: #fff; }
+body { font-family: var(--afek); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+body { overflow-x: hidden; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }   /* the screen is exactly the window high: header, content, footer */
+body::before { content: ""; position: fixed; top: 140px; left: 0; right: 0; bottom: 0; z-index: 0; pointer-events: none; border-radius: 50px 50px 0 0; background: var(--stage) radial-gradient(circle, var(--dot) 1px, transparent 1.25px) -3px -4px / 18px 18px; transition: background-color .5s ease; }   /* --stage: the canvas grey with a hint (--tint: 3%) of the scope's domain colour (--dd) */   /* the canvas: #F6F6F6, 50px top corners, starts under the 76px header */
+.top { position: fixed; z-index: 5; top: 0; left: 0; right: 0; height: 76px; padding: 0 37px 0 32px; background: #fff; direction: ltr; display: flex; align-items: center; justify-content: space-between; }
+.nav { display: flex; align-items: center; gap: 8px; direction: rtl; height: 39px; }   /* two separate capsules: the current one filled black, the other only a hairline outline */
+.nav a { display: grid; place-items: center; height: 39px; padding: 0 24px; font-size: 18px; letter-spacing: 1.26px; white-space: nowrap; font-family: var(--mikh); font-weight: 300; background: #fff; border: 1px solid rgba(0, 0, 0, .22); border-radius: 90px; transition: border-color .2s; }
+.nav a:not([aria-current]):hover { border-color: #000; }
+.nav a[aria-current] { background: #000; border-color: #000; color: #fff; font-weight: 400; }
+.logo { display: block; width: 31.3px; height: 39px; }
+.site { display: flex; align-items: center; gap: 12px; direction: rtl; }   /* the logo and the site name, one link home */
+.site span { font-family: var(--mikh); font-weight: 400; font-size: 22px; letter-spacing: 1.4px; white-space: nowrap; }
+@media (max-width: 640px) { .site span { display: none; } }   /* phones: the bar has no room for the name */
+@media (max-width: 640px) { .top { padding: 0 12px; } .brand { gap: 10px; } .nav { gap: 6px; } .nav a { padding: 0 14px; font-size: 16px; letter-spacing: .6px; } .start { gap: 8px; } }   /* phones: a compact header that fits 360px */
+@media (max-width: 520px) { .ai { width: 39px; padding: 0; justify-content: center; } .ai span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }   /* AI button: icon only (the text stays for screen readers) */
+/* the content scrolls inside the canvas: the white header and two corner masks (the canvas's 50px top corners) hide whatever rises past its top edge */
+.top::before, .top::after { display: none; content: ""; position: absolute; top: 76px; width: 50px; height: 50px; pointer-events: none; }
+.top::before { left: 0; background: radial-gradient(circle at 100% 100%, transparent 49.5px, #fff 50px); }
+.top::after { right: 0; background: radial-gradient(circle at 0 100%, transparent 49.5px, #fff 50px); }
+.brand { display: flex; align-items: center; gap: 22px; }   /* the nav sits next to the logo, at the end of the bar */
+.start { display: flex; align-items: center; gap: 14px; }
+.ai { display: inline-flex; align-items: center; gap: 9px; height: 39px; padding: 0 18px 0 14px; background: #000; color: #fff; border-radius: 90px; font-size: 16px; white-space: nowrap; direction: rtl; transition: opacity .2s; }   /* the prototype's primary header button: ask the AI */
+.ai:hover { opacity: .8; } .ai svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.find { display: flex; align-items: center; gap: 2px; direction: rtl; width: 320px; height: 39px; padding: 0 16px; background: #fff; border: 1px solid rgba(0, 0, 0, .22); border-radius: 90px; transition: border-color .2s; }
+.find:focus-within { border-color: #000; }
+.find { transition: width .22s, padding .22s; overflow: hidden; }
+.find.is-collapsed { width: 39px; padding: 0; justify-content: center; cursor: pointer; }   /* these screens have their own search in the title bar: the header one rests as an icon and opens on click */
+.find.is-collapsed input { display: none; }
+.find.is-collapsed:hover { border-color: #000; }
+.find input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 400 17px var(--afek); letter-spacing: .4px; color: #000; padding: 0 12px 0 10px; text-overflow: clip; }   /* side padding: a letter that overhangs its box (the last one, at the left end) is no longer cut by the field */
+.find input::placeholder { color: #6E6E6E; opacity: 1; }
+.find svg { width: 18px; height: 18px; flex: none; fill: none; stroke: #000; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.tag { position: absolute; display: flex; align-items: center; justify-content: flex-end; gap: 7px; padding: 6px 10px; background: #fff; border-radius: 7px; filter: drop-shadow(0 0 2px rgba(0, 0, 0, .07)); font-size: 15px; white-space: nowrap; cursor: pointer; transition: filter .2s, opacity .25s; }
+.gd { position: relative; width: 10px; height: 10px; flex: none; }   /* the home page's dot: two blurred ellipses (the Figma glow), here in the DOMAIN colour */
+.gd img { position: absolute; inset: -6px; width: 22px; height: 22px; max-width: none; pointer-events: none; -webkit-user-drag: none; user-select: none; }   /* the glow is a picture: the browser must never drag it as one */
+.gd.comp { margin-inline: 4px; }
+.gd.comp img { inset: auto; left: 50%; top: 50%; width: 26px; height: 24px; margin: -12px 0 0 -13px; }   /* composite indicator: three small glowing dots, the house dot's own gradient, in a triangle ("made of parts") */
+.tag.is-out { box-shadow: 0 0 0 1px #000; }   /* outcomes carry a contour... */
+.tag.is-ind { background: none; filter: none; padding: 6px 4px; }   /* ...indicators do not */
+.tag.is-far { box-shadow: 0 0 0 1px #CBCBCB; color: #6E6E6E; }   /* outside the current domain: light contour, grey text; the dot keeps its own domain colour */
+.tag.is-out:hover { filter: drop-shadow(0 0 6px rgba(0, 0, 0, .16)); } .tag.is-ind:hover { background: #fff; }
+.tag.is-sel { background: #fff; box-shadow: 0 0 0 2px #000; color: #000; }
+.tag.is-dim { opacity: .3; }
+.node { transform: translate(-50%, -50%); }
+
+/* the screen: breadcrumb row on top, the map under it, panels on the canvas */
+.s2 { position: relative; z-index: 1; padding: 140px 0 0; flex: 1; min-height: 620px; display: flex; flex-direction: column; }
+.scope { position: fixed; z-index: 6; top: 76px; left: 0; right: 0; height: 64px; padding: 0 56px; background: #fff; display: flex; align-items: center; gap: 10px; direction: rtl; }   /* navigation and filters live in their own white bar, off the map background */
+.scope::before, .scope::after { content: ""; position: absolute; top: 64px; width: 50px; height: 50px; pointer-events: none; }
+.scope::before { left: 0; background: radial-gradient(circle at 100% 100%, transparent 49.5px, #fff 50px); }
+.scope::after { right: 0; background: radial-gradient(circle at 0 100%, transparent 49.5px, #fff 50px); }
+.nav2 { display: inline-flex; align-items: center; height: 40px; background: #fff; border: 1.283px solid var(--hair); border-radius: 90px; box-shadow: 0 0 30.79px rgba(0, 0, 0, .04); }   /* category navigation: ONE joined path */
+.nav2 .crumb { padding: 0 14px 0 6px; font-size: 16px; color: #0068FF; }
+.nav2 .crumb:hover { opacity: .7; }
+.nav2 .sep { width: 8px; height: 14px; flex: none; fill: none; stroke: #868686; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.mw { position: relative; height: 100%; }
+.mbtn { display: inline-flex; align-items: center; gap: 8px; height: 100%; padding: 0 14px; font-size: 16px; font-weight: 600; border-radius: 90px; }
+.mbtn:hover, .mbtn[aria-expanded="true"] { background: #F6F6F6; }
+.mbtn svg { width: 14px; height: 14px; fill: none; stroke: #000; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.menu { position: absolute; top: calc(100% + 8px); inset-inline-start: 0; min-width: 230px; padding: 6px; background: #fff; border: 1.283px solid var(--hair); border-radius: 15.6px; box-shadow: 0 8px 40px rgba(0, 0, 0, .12); z-index: 20; }
+.menu[hidden] { display: none; }
+.mi { white-space: nowrap; display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px; border-radius: 9px; font-size: 16px; text-align: start; }
+.mi:hover, .mi:focus-visible { background: #F6F6F6; }
+.mi .ck { width: 16px; height: 16px; flex: none; fill: none; stroke: #000; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; }
+.mi.is-sel .ck { visibility: visible; } .mi.is-sel { font-weight: 600; }
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chips[hidden] { display: none; }
+.chp { height: 32px; padding: 0 14px; font-size: 15px; background: #fff; border: 1.283px solid var(--hair); border-radius: 90px; }
+.chp:hover { border-color: #000; } .chp.is-sel { background: #000; color: #fff; border-color: #000; }
+.vr { width: 1px; height: 26px; background: var(--hair); margin-inline: 8px; flex: none; }
+.filtwrap { display: inline-flex; align-items: center; gap: 6px; }
+.filt { display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 16px 0 14px; background: #fff; border: 1px solid #000; border-radius: 10px; font-size: 16px; transition: background .2s; }   /* a FILTER: black contour, its own icon; not part of the category path */
+.filt:hover { background: #F6F6F6; } .filt.is-active { background: #000; color: #fff; } .filt.is-active svg { stroke: #fff; }
+.filt svg { width: 18px; height: 18px; fill: none; stroke: #000; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.cnt { min-width: 22px; height: 22px; padding: 0 6px; display: inline-grid; place-items: center; border-radius: 11px; background: #fff; color: #000; font-size: 14px; font-weight: 600; }
+.cnt[hidden], .xbtn[hidden] { display: none; }
+.xbtn { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; }
+.xbtn:hover { background: #fff; } .xbtn svg { width: 14px; height: 14px; stroke: #000; stroke-width: 1.8; stroke-linecap: round; fill: none; }
+.bsearch { display: flex; align-items: center; gap: 8px; width: 280px; flex: 0 1 auto; min-width: 190px; height: 40px; padding: 0 14px; background: #fff; border: 1px solid rgba(0, 0, 0, .22); border-radius: 90px; transition: border-color .2s; }
+.bsearch:focus-within { border-color: #000; } .bsearch svg { width: 17px; height: 17px; flex: none; fill: none; stroke: #000; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.bsearch input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: 400 16px var(--afek); padding: 0 8px; text-overflow: ellipsis; }
+.bsearch input::placeholder { color: #6E6E6E; opacity: 1; }
+.scope__lead { font-size: 17px; font-weight: 300; margin-inline-end: 6px; white-space: nowrap; }
+.scope__end { margin-inline-start: auto; display: flex; align-items: center; gap: 18px; min-width: 0; }
+.seg { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; height: 40px; background: #EDEDED; border: 1px solid transparent; border-radius: 90px; padding: 3px; direction: rtl; }   /* view switch: grey track + white thumb; black fill is reserved for site nav */
+.seg a { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 96px; padding: 0 14px; color: #000; transition: background .2s; border-radius: 77px; font-size: 16px; font-family: var(--mikh); font-weight: 300; letter-spacing: .6px; }
+.seg a:not([aria-current]):hover { background: rgba(255, 255, 255, .6); }
+.seg a[aria-current] { background: #fff; color: #000; font-weight: 400; box-shadow: 0 1px 3px rgba(0, 0, 0, .18), 0 0 0 1px rgba(0, 0, 0, .05); }
+.seg a .si { width: 16px; height: 16px; flex: none; }
+.sw { flex: none; white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; font-size: 16px; cursor: pointer; }
+.sw i { position: relative; width: 38px; height: 22px; border-radius: 22px; background: #CBCBCB; transition: background .2s; }
+.sw i::after { content: ""; position: absolute; top: 3px; inset-inline-start: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.sw[aria-checked="true"] i { background: #000; } .sw[aria-checked="true"] i::after { transform: translateX(-16px); }
+
+.stagewrap { position: relative; flex: 1; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); justify-items: end; padding: 78px 76px 20px; }
+.stagewrap > .tbar { position: absolute; top: 14px; inset-inline-start: 76px; inset-inline-end: 206px; z-index: 5; height: 52px; display: flex; align-items: center; gap: 18px; padding: 0 8px 0 22px; border-radius: 90px; }   /* the map's own title bar, inside the canvas: view, indicators switch, search */
+.tbar .bsearch { flex: 1; width: auto; min-width: 0; border: 0; background: transparent; height: 40px; }
+.tbar .seg { flex: none; }
+.board { position: relative; width: min(100%, 1288px); height: 100%; min-height: 0; overflow: visible; }
+.vp { position: absolute; inset: 0; overflow: hidden; cursor: grab; touch-action: none; }   /* the map's window is the whole canvas, whatever the window's width; the bars float over it */
+.vp.is-pan { cursor: grabbing; }
+.world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform; --ls: 1; --lsl: 1; }
+.world svg.edges { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+.world svg.edges path { vector-effect: non-scaling-stroke; }
+.cl { position: absolute; transform: translate(-50%, -50%) scale(var(--lsl)); font-family: var(--mikh); font-weight: 300; font-size: 26px; letter-spacing: 2px; color: #8E8E8E; white-space: nowrap; cursor: pointer; transition: opacity .3s, color .2s; }
+.cl:hover { color: #000; }
+.cl.dom { font-size: 52px; letter-spacing: 4px; color: #7A7A7A; display: none; }
+.world[data-lod="far"] .cl.dom { display: block; } .world[data-lod="far"] .cl.tpc { display: none; }
+.world.no-ind .is-ind, .world.no-ind .e-ind { display: none; }
+.cx { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border-radius: 50%; background: #fff; border: 1px solid rgba(0, 0, 0, .35); cursor: pointer; z-index: 2; transition: background .2s, border-color .2s, opacity .2s; opacity: 0; pointer-events: none; }
+.cx.is-hov, .cx.is-sel, .cx[aria-expanded="true"], .cx:focus-visible { opacity: var(--dm, 1); pointer-events: auto; }   /* "+" only on hover / focus (or while the card is open, for touch); "−" stays while the components are shown */
+.cx:hover { border-color: #000; background: #F6F6F6; } .cx svg { width: 12px; height: 12px; fill: none; stroke: #000; stroke-width: 2.2; stroke-linecap: round; }   /* the composition control: + reveals the components, − folds them */
+.world[data-lod="far"] .cx, .world[data-lod="mid"] .cx, .world.no-ind .cx { display: none; }
+.tag { touch-action: none; user-select: none; -webkit-user-select: none; transition: filter .2s, opacity .25s, scale .5s cubic-bezier(.3, 1.8, .5, 1), box-shadow .2s; }   /* a slightly springy answer to the pointer */
+.world[data-lod="far"] .tag, .world[data-lod="mid"] .tag.is-ind { cursor: pointer; } .tag:hover { scale: 1.07; } .tag:active { scale: .93; transition-duration: .2s, .25s, .12s, .2s; } .tag.is-drag { scale: 1.1; cursor: grabbing; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, .22)); z-index: 4; } .tag.is-ind.is-drag { background: #fff; }
+.vp.is-nodedrag, .vp.is-nodedrag * { cursor: grabbing; }
+@keyframes pop { from { scale: .3; opacity: 0; } 60% { scale: 1.12; } to { scale: 1; opacity: 1; } }
+.tag.is-part.is-open { animation: pop .55s cubic-bezier(.3, 1.4, .5, 1); } .cx.is-hov, .cx[aria-expanded="true"] { animation: pop .4s cubic-bezier(.3, 1.6, .5, 1); }
+@media (prefers-reduced-motion: reduce) { .tag, .tag:hover, .tag:active { scale: 1; transition: filter .2s, opacity .25s; } .tag.is-part.is-open, .cx.is-hov, .cx[aria-expanded="true"] { animation: none; } }
+.tag.is-part { display: none; } .tag.is-part.is-open { display: flex; } .e-part { display: none; } .e-part.is-open { display: block; }
+/* folding the composition eases out (the unfolding already has its pop); the indicators switch fades the indicators out and in */
+@keyframes cfold { to { opacity: 0; scale: .88; } } @keyframes efade { from { opacity: 0; } } @keyframes eout { to { opacity: 0; } }
+.tag.is-part.is-open.is-closing { animation: cfold .2s ease-in both; pointer-events: none; }
+.e-part.is-open { animation: efade .3s ease-out backwards; } .e-part.is-open.is-closing { animation: eout .2s ease-in both; }
+.e-ind { transition: opacity .22s ease; } .world.is-ind-out .is-ind, .world.is-ind-out .e-ind, .world.is-ind-out .cx { opacity: 0; pointer-events: none; }
+.world.is-ind-in .is-ind, .world.is-ind-in .e-ind { animation: efade .28s ease-out backwards; }
+@media (prefers-reduced-motion: reduce) { .tag.is-part.is-open.is-closing, .e-part.is-open, .e-part.is-open.is-closing, .world.is-ind-in .is-ind, .world.is-ind-in .e-ind { animation: none; } .e-ind { transition: none; } }
+.tag.is-fade { opacity: .4; }
+/* level of detail: far = dots and domain names; mid = outcomes as tags (kept at a readable size), indicators as dots, topic names; near = full tags at the map's own scale */
+.world[data-lod="far"] .tag span { display: none; }
+.world[data-lod="far"] .tag, .world[data-lod="mid"] .tag.is-ind { background: none; box-shadow: none; filter: none; padding: 0; }
+.world[data-lod="mid"] .tag.is-ind span { display: none; }
+.world[data-lod="far"] .tag .gd, .world[data-lod="mid"] .tag.is-ind .gd { transform: scale(var(--ls)); }
+.world[data-lod="far"] .tag.is-out .gd { transform: scale(calc(var(--ls) * 1.25)); }
+.world[data-lod="far"] .tag.is-sel { box-shadow: none; }
+.world[data-lod="mid"] .tag.is-out { transform: translate(-50%, -50%) scale(var(--lm)); }
+.panel { position: relative; background: #fff; border: 1.283px solid var(--hair); border-radius: 15.6px; box-shadow: 0 0 30.79px rgba(0, 0, 0, .04); }
+.lgcard { position: absolute; top: 14px; inset-inline-end: 76px; z-index: 6; width: 118px; height: 52px; border-radius: 90px; }   /* a second, separate card, continuing the title bar on its left */
+.legend__tog { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 100%; border-radius: 90px; font-size: 16px; font-weight: 600; }
+.legend__tog:hover { background: #F6F6F6; }
+.legend__tog svg { width: 16px; height: 16px; fill: none; stroke: #000; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; transform: rotate(90deg); }   /* shut: points down (it opens downward) */
+.legend__tog[aria-expanded="true"] svg { transform: rotate(-90deg); }   /* open: points up (it closes upward) */
+.legend { position: absolute; top: 74px; inset-inline-end: 76px; z-index: 7; padding: 18px 24px 20px; border-radius: 22px; font-size: 15px; box-shadow: 0 8px 40px rgba(0, 0, 0, .12); }   /* opens under its card, three columns */
+.legend[hidden] { display: none; }
+/* glass trial: the title bar, its legend card and the opened legend are translucent and blur what passes under them */
+.stagewrap > .tbar, .lgcard, .legend, .ctl, .npanel { background: rgba(255, 255, 255, .58); -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5); border-color: rgba(255, 255, 255, .7); box-shadow: 0 4px 24px rgba(0, 0, 0, .07), inset 0 1px 0 rgba(255, 255, 255, .8); }
+.legend, .npanel { background: rgba(255, 255, 255, .7); box-shadow: 0 8px 40px rgba(0, 0, 0, .12), inset 0 1px 0 rgba(255, 255, 255, .8); }   /* the two cards that carry reading text are a little more opaque */
+.ctl button:hover { background: rgba(0, 0, 0, .05); }
+.legend__body { display: grid; grid-template-columns: repeat(3, max-content); gap: 22px 34px; }
+.lg { display: grid; gap: 7px; align-content: start; }
+.lg h4 { font-size: 14px; font-weight: 600; color: #6E6E6E; }
+.lg ul { list-style: none; padding: 0; display: grid; grid-template-columns: max-content max-content; gap: 7px 9px; align-items: center; justify-content: start; }   /* two columns for the whole group: the symbols share one column (centred), so every label starts at the same place */
+.lg li { display: contents; } .lg li > :first-child { justify-self: center; } .lg li > :last-child { white-space: nowrap; }
+.legend .tg { display: inline-flex; padding: 5px 9px; border-radius: 7px; background: #fff; }
+.legend .tg.o { box-shadow: 0 0 0 1px #000; } .legend .tg.f { box-shadow: 0 0 0 1px #CBCBCB; }
+.legend svg.ln { width: 34px; height: 10px; flex: none; overflow: visible; }
+.ctl { position: absolute; left: 50%; transform: translateX(-50%); bottom: 14px; z-index: 3; display: flex; flex-direction: row; align-items: center; height: 44px; border-radius: 90px; overflow: hidden; }   /* view controls: horizontal, bottom centre of the map */
+.ctl button { height: 44px; min-width: 44px; display: grid; place-items: center; padding: 0 12px; font-size: 15px; }
+.ctl > button + button, .ctl > .zs { border-inline-start: 1px solid var(--hair); }
+.ctl button:hover { background: #F6F6F6; } .ctl button.is-sel { background: #000; color: #fff; }
+.ctl svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.ctl .zs { display: flex; align-items: center; height: 44px; padding-inline: 14px 4px; font-size: 15px; font-weight: 300; white-space: nowrap; letter-spacing: 0; border-inline-start: 1px solid var(--hair); }
+.ntip { position: fixed; z-index: 70; max-width: 300px; padding: 9px 14px; display: grid; gap: 2px; color: #fff; background: #000; border-radius: 10px; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s; }   /* hover / keyboard focus: name, then "type · topic" */
+.ntip.is-on { opacity: 1; transform: none; }
+.ntip strong { font-size: 15px; font-weight: 600; line-height: 22px; } .ntip span { font-size: 14px; font-weight: 300; line-height: 20px; color: #D8D8D8; }
+.ntip::after { content: ""; position: absolute; top: 100%; left: var(--ax, 50%); width: 10px; height: 10px; background: #000; transform: translate(-50%, -5px) rotate(45deg); border-radius: 2px; }
+.npanel { position: fixed; z-index: 60; width: 360px; max-height: calc(100vh - 160px); overflow: auto; padding: 20px 22px 20px; display: none; }   /* click: a white card next to the node */
+.npanel.is-on { display: block; }
+.npanel__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.npanel h2 { font-weight: 600; font-size: 20px; line-height: 28px; }
+.npanel .chip2 { flex: none; margin-top: 3px; padding: 1px 12px; border: 1px solid rgba(0, 0, 0, .22); border-radius: 90px; font-size: 14px; line-height: 22px; white-space: nowrap; }
+.npanel p.desc { margin-top: 10px; font-weight: 300; font-size: 16px; line-height: 26px; }
+.npanel p.cat { margin-top: 8px; font-size: 14px; line-height: 22px; color: #6E6E6E; }
+.npanel hr { border: 0; border-top: 1px solid var(--hair); margin: 14px 0; }
+.npanel dl { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 10px 8px; }
+.npanel dt { font-size: 14px; font-weight: 300; line-height: 18px; color: #6E6E6E; } .npanel dd { margin-top: 2px; font-size: 22px; font-weight: 600; line-height: 28px; }
+.npanel .nacts { display: grid; gap: 10px; }   /* each action spans the card's full width */
+.nbtn { display: flex; align-items: center; justify-content: center; width: 100%; gap: 8px; height: 42px; padding: 0 18px; border: 1px solid #000; border-radius: 90px; font-size: 16px; background: #fff; transition: opacity .2s; }
+.nbtn:hover { opacity: .75; } .nbtn.is-primary { background: #000; color: #fff; }
+.nbtn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+/* population dialog (the original's 8 dimensions, one multi-select each) */
+.scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, .38); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); z-index: 40; }   /* the same dimmed, softly blurred layer as the AI window */ .scrim[hidden], .dlg[hidden] { display: none; }
+.dlg { position: fixed; z-index: 41; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(760px, calc(100% - 32px)); max-height: calc(100vh - 48px); overflow: visible; padding: 26px 28px 22px; background: #fff; border-radius: 22px; box-shadow: 0 16px 60px rgba(0, 0, 0, .25); }
+.dlg__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.dlg__head .xbtn { width: 40px; height: 40px; } .dlg__head .xbtn svg { width: 20px; height: 20px; }   /* a full-size close target */
+.dlg__head h2 { font-family: var(--mikh); font-weight: 400; font-size: 28px; letter-spacing: 1.5px; }
+.dlg__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 22px; }
+.fld { display: grid; gap: 6px; position: relative; } .fld > span { font-size: 14px; font-weight: 600; color: #6E6E6E; }
+.cbx { display: flex; align-items: center; gap: 8px; min-height: 42px; padding: 6px 12px; background: #fff; border: 1.283px solid var(--hair); border-radius: 12px; text-align: start; font-size: 15px; flex-wrap: wrap; }
+.cbx:hover, .cbx[aria-expanded="true"] { border-color: #000; } .cbx .ph { color: #7A7A7A; font-weight: 300; } .cbx .vs { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+.cbx .vs b { font-weight: 400; padding: 2px 9px; border-radius: 7px; background: #F0F0F0; font-size: 14px; }
+.cbx svg { width: 14px; height: 14px; margin-inline-start: auto; fill: none; stroke: #000; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cmenu { position: absolute; top: 100%; inset-inline: 0; margin-top: 4px; max-height: min(320px, 50vh); overflow: auto; padding: 6px; background: #fff; border: 1.283px solid var(--hair); border-radius: 12px; box-shadow: 0 8px 30px rgba(0, 0, 0, .14); z-index: 5; }
+.cmenu[hidden] { display: none; } .cmenu label { display: flex; align-items: center; gap: 10px; padding: 8px 8px; border-radius: 8px; font-size: 15px; cursor: pointer; } .cmenu label:hover { background: #F6F6F6; }
+.cmenu input { width: 16px; height: 16px; accent-color: #000; }
+.dlg__foot { display: flex; align-items: center; gap: 18px; margin-top: 22px; }
+.ok { height: 46px; padding: 0 26px; background: #000; color: #fff; border-radius: 90px; font-size: 16px; }
+.lnk { color: #0068FF; font-size: 16px; }
+
+/* footer, as on the home page */
+.foot { position: relative; z-index: 2; flex: none; height: 76px; background: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 37px 0 32px; font-size: 15px; }
+.foot::before, .foot::after { content: ""; position: absolute; top: -50px; width: 50px; height: 50px; pointer-events: none; }
+.foot::before { left: 0; background: radial-gradient(circle at 100% 0, transparent 49.5px, #fff 50px); }
+.foot::after { right: 0; background: radial-gradient(circle at 0 0, transparent 49.5px, #fff 50px); }
+.foot nav { display: flex; gap: 28px; }
+.foot a:hover { opacity: .6; }
+@media (max-width: 1100px) { .stagewrap { --padx: 16px; } .scope { padding: 0 24px; overflow-x: auto; } .stagewrap > .tbar { inset-inline-start: 16px; inset-inline-end: 146px; } .lgcard, .legend { inset-inline-end: 16px; }
+  .stagewrap { padding: 78px 16px 20px; } .foot { height: auto; flex-direction: column; gap: 10px; padding: 18px 24px; } .dlg__grid { grid-template-columns: 1fr; } }
+@media (max-width: 640px) {   /* phones: the title bar takes two rows (view + switch / search), the legend card sits under it */
+  .stagewrap > .tbar { inset-inline: 16px; height: auto; flex-wrap: wrap; gap: 6px 8px; padding: 6px 10px 6px 14px; border-radius: 28px; justify-content: space-between; }
+  .tbar .seg a { min-width: 84px; } .tbar .bsearch { order: 3; flex: 1 0 100%; background: #fff; border: 1px solid rgba(0, 0, 0, .14); }
+  .tbar .sw { gap: 8px; } .scope { scrollbar-width: none; } .scope::-webkit-scrollbar { display: none; } .scope * { white-space: nowrap; }
+  .lgcard { top: 122px; height: 44px; } .legend { top: 174px; inset-inline: 16px; padding: 16px 18px; max-height: calc(100% - 250px); overflow: auto; } .legend__body { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; }
+}
+@view-transition { navigation: auto; }   /* the view switch's two views ease into each other (see assets/jdc-motion.css) */
+</style>
+</head>
+<body>
+<header class="top">
+    <div class="start">
+      <form class="find is-collapsed" role="search" onsubmit="return false"><input type="search" name="q" placeholder="חיפוש תוצאה, מדד או שימוש" aria-label="חיפוש" autocomplete="off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></form>
+      <button class="ai" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.6L19.5 10.5l-5.6 1.9L12 18l-1.9-5.6L4.5 10.5l5.6-1.9L12 3z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/></svg><span>נשאל את ה-AI</span></button>
+    </div>
+    <div class="brand">
+      <nav class="nav" aria-label="ראשי"><a href="#" aria-current="page">אינדקס</a><a href="#">אודות</a></nav>
+      <a class="site" href="../figma-hero/index.html" aria-label="הקטלוג החברתי של הג'וינט"><img class="logo" src="../figma-hero/assets/8eb0a.svg" alt=""><span>הקטלוג החברתי</span></a>
+    </div>
+  </header>
+<main class="s2">
+  <div class="scope" role="group" aria-label="מיקוד הקטלוג">
+    <nav class="nav2" id="crumbs" aria-label="מיקום"></nav>
+    <div class="chips" id="chips" hidden></div>
+    <span class="vr" aria-hidden="true"></span>
+    <div class="filtwrap" id="pop"></div>
+  </div>
+  <div class="stagewrap" id="wrap">
+    <section class="panel tbar" aria-label="כלי מפה">
+      <div class="seg" role="group" aria-label="תצוגה"><a href="#" aria-current="page"><svg class="si" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="3.5" cy="4" r="1.8"/><circle cx="12.5" cy="3.5" r="1.8"/><circle cx="8" cy="12.5" r="1.8"/><path d="M5 5l2 5.5M11 5l-2 5.5"/></svg>מפה</a><a href="../s3-figma/index.html"><svg class="si" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2.5 4h8M2.5 8h8M2.5 12h8M13.5 4h.01M13.5 8h.01M13.5 12h.01"/></svg>רשימה</a></div>
+      <label class="bsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="bq" placeholder="חיפוש תוצאה/מדד/שימוש" aria-label="חיפוש במפה" autocomplete="off"></label>
+      <button class="sw" id="sw-ind" type="button" role="switch" aria-checked="true"><span>הצגת מדדים</span><i></i></button>
+    </section>
+    <div class="vp" id="vp"><div class="world" id="world"><svg class="edges" id="edges" aria-hidden="true"><defs><marker id="arw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L8.5 5 1 8.5" fill="none" stroke="#868686" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="arwk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5L8.5 5 1 8.5" fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs></svg></div></div>
+    <div class="panel lgcard"><button class="legend__tog" id="legend-tog" type="button" aria-expanded="false" aria-controls="legend"><span>מקרא</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    <aside class="panel legend" id="legendpop" aria-label="מקרא" hidden><div class="legend__body" id="legend"></div></aside>
+      <div class="panel ctl" role="group" aria-label="בקרי מפה">
+        <button type="button" id="b-full" aria-label="מסך מלא"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        <button type="button" aria-label="שכבות"><svg viewBox="0 0 24 24"><path d="M12 4l9 5-9 5-9-5 9-5z"/><path d="M3 14l9 5 9-5"/></svg></button>
+        <button type="button" id="b-in" aria-label="הגדלה"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button type="button" id="f-dom" aria-label="התמקדות בתחום"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg></button>
+        <button type="button" id="b-out" aria-label="הקטנה"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <button type="button" id="f-all" class="is-sel" aria-label="הצגת כל התחומים"><svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="3.6"/><circle cx="17" cy="7" r="3.6"/><circle cx="7" cy="17" r="3.6"/><circle cx="17" cy="17" r="3.6"/><circle cx="7" cy="7" r=".9" fill="currentColor" stroke="none"/><circle cx="17" cy="7" r=".9" fill="currentColor" stroke="none"/><circle cx="7" cy="17" r=".9" fill="currentColor" stroke="none"/><circle cx="17" cy="17" r=".9" fill="currentColor" stroke="none"/></svg></button>
+      </div>
+    <aside class="panel npanel" id="prev" role="dialog" aria-label="פרטי צומת"></aside>
+    <div class="ntip" id="ntip" role="tooltip"></div>
+  </div>
+</main>
+  <footer class="foot">
+    <nav aria-label="תחתית"><a href="#">מידע מתודולוגי</a><a href="#">תנאי שימוש</a><a href="#">מדיניות פרטיות</a><a href="#">צור קשר</a></nav>
+    <span>© 2026 הג'וינט. כל הזכויות שמורות.</span>
+  </footer>
+<div class="scrim" id="scrim" hidden></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-label="בחירת אוכלוסיות" hidden></div>
+<script src="../../prototype-client/assets/graph-data.js"></script>
+<script src="../assets/jdc-suggest.js"></script>
+<script src="../assets/jdc-tip.js"></script>
+<script src="../assets/jdc-chat.js"></script>
+<script>
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg', G = window.JDC_GRAPH || null;
+  var DOM = {
+    wellbeing: { n: 'רווחה נפשית וחברתית', c: '#C5FFAC', d: '#5FBF3B' }, edu: { n: 'חינוך ופיתוח', c: '#CAB8F5', d: '#8D6CE0' }, econ: { n: 'ביטחון כלכלי', c: '#FFDBAF', d: '#F0A04B' },
+    health: { n: 'בריאות', c: '#CCEFF2', d: '#4FB4BF' }, belong: { n: 'שייכות ומעורבות', c: '#FFFDAA', d: '#D9C928' }
+  };   /* the five domain colours of the home-page cards */
+  var ORDER = ['econ', 'health', 'edu', 'wellbeing', 'belong'], BYNAME = {}; ORDER.forEach(function (k) { BYNAME[DOM[k].n] = k; });
+  var KIND = { out: 'תוצאה', ext: 'תוצאה · תחום אחר', ind: 'מדד', comp: 'מדד מורכב' };
+  var GLOW = '<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 22 22" fill="none" overflow="visible"><g filter="url(#a)"><circle cx="11" cy="11" r="5" fill="@"/></g><g filter="url(#b)"><circle cx="11" cy="11" r="2" fill="@"/></g><defs><filter id="a" x="0" y="0" width="22" height="22" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3"/></filter><filter id="b" x="7" y="7" width="8" height="8" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1"/></filter></defs></svg>';   /* same geometry and blur as the home page's dot assets */
+  var GLOWC = '<svg xmlns="http://www.w3.org/2000/svg" width="26" height="24" viewBox="0 0 26 24" fill="none" overflow="visible"><defs><filter id="a" x="-10" y="-10" width="46" height="44" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.8"/></filter><filter id="b" x="-10" y="-10" width="46" height="44" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation=".6"/></filter></defs><g filter="url(#a)"><circle cx="8.5" cy="15" r="3" fill="@"/><circle cx="17.5" cy="15" r="3" fill="@"/><circle cx="13" cy="7" r="3" fill="@"/></g><g filter="url(#b)"><circle cx="8.5" cy="15" r="1.2" fill="@"/><circle cx="17.5" cy="15" r="1.2" fill="@"/><circle cx="13" cy="7" r="1.2" fill="@"/></g></svg>';   /* a composite: three small glowing dots (the same blurred dot, at 60%) */
+  var glowCacheC = {};
+  function glowSrcC(key) { return glowCacheC[key] || (glowCacheC[key] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(GLOWC.replace(/@/g, DOM[key].d))); }
+  var glowCache = {};
+  function glowSrc(key) { return glowCache[key] || (glowCache[key] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(GLOW.replace(/@/g, DOM[key].d))); }
+  function glowDot(key, comp) { var i = document.createElement('i'), im = document.createElement('img'); i.className = 'gd' + (comp ? ' comp' : ''); i.style.setProperty('--cd', DOM[key].d); im.src = comp ? glowSrcC(key) : glowSrc(key); im.alt = ''; im.draggable = false; i.appendChild(im); return i; }
+  function domOf(v) { return v[3] === 'ext' ? BYNAME[v[4]] : 'wellbeing'; }
+  var NODE_MAX_CHARS = 18;   /* the node-name rule (see cut below) */
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function sv(t, a, p) { var e = document.createElementNS(NS, t); Object.keys(a).forEach(function (k) { e.setAttribute(k, a[k]); }); if (p) p.appendChild(e); return e; }
+  function ico(d, cls) { var s = sv('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true' }); if (cls) s.setAttribute('class', cls); d.split('|').forEach(function (x) { sv('path', { d: x }, s); }); return s; }
+
+  /* ---------- the map: the WHOLE catalog on one world. The camera moves (focus, zoom, pan); nothing is taken off the map ---------- */
+  var world = document.getElementById('world'), vp = document.getElementById('vp'), edges = document.getElementById('edges'), prev = document.getElementById('prev'), els = {}, nodeOf = {}, sel = null, showInd = true, query = '';
+  var scope = { domain: (function () { var k = new URLSearchParams(location.search).get('domain'); return DOM[k] ? k : 'wellbeing'; })(), topic: null, sub: null }, focusMode = 'domain', view = { s: 1, tx: 0, ty: 0 }, manual = false, edgeEls = [], labelEls = [], opened = {}, expanded = {}, chips = {}, parentOf = {};
+  var SX = 2.6;   /* the catalog's layout is nearly square, the map's window is about 2.6 wide for 1: the layout is stretched sideways so the width is used and the labels get room */
+  var NODES = G.nodes.filter(function (n) { return !n.child; });
+  G.nodes.forEach(function (n) { nodeOf[n.id] = n; });
+  function isInd(id) { return nodeOf[id].kind !== 'outcome'; }
+  function nameOf(n) { return n.name.join(' '); }
+  /* the rule: a node name longer than NODE_MAX_CHARS is cut with an ellipsis; the whole name is in the tooltip (hover or focus) and in the card */
+  function cut(t) { return t.length > NODE_MAX_CHARS ? t.slice(0, NODE_MAX_CHARS).replace(/\s+$/, '') + '…' : t; }
+  var SHORT_CHARS = 12;   /* the domain view: a shorter name keeps the tags from covering each other; the close view keeps the 18-character rule */
+  function shortName(t) { return t.length > SHORT_CHARS ? t.slice(0, SHORT_CHARS).replace(/\s+$/, '') + '…' : t; }
+  /* positions: the catalog's layout, stretched sideways, then eased so that no two outcome tags cover each other in the domain view
+     (an outcome tag is about 460 x 140 map units there; a collision is solved along its smaller overlap; indicators follow their outcome) */
+  var LAY = {}; NODES.forEach(function (n) { LAY[n.id] = [n.x * SX, n.y]; });
+  (function relax() {
+    var outs = NODES.filter(function (n) { return n.kind === 'outcome'; }), RW = 520, RH = 160;
+    for (var it = 0; it < 400; it++) {
+      var moved = false;
+      for (var i = 0; i < outs.length; i++) for (var j = i + 1; j < outs.length; j++) {
+        var a = LAY[outs[i].id], b = LAY[outs[j].id], dx = b[0] - a[0], dy = b[1] - a[1], ox = RW - Math.abs(dx), oy = RH - Math.abs(dy);
+        if (ox > 0 && oy > 0) {
+          moved = true;
+          if (ox / RW < oy / RH) { var sx = (dx >= 0 ? 1 : -1) * ox * 0.28; a[0] -= sx; b[0] += sx; } else { var sy = (dy >= 0 ? 1 : -1) * oy * 0.28; a[1] -= sy; b[1] += sy; }
+        }
+      }
+      if (!moved) break;
+    }
+    /* the indicators and composites move with their outcome */
+    var home = {}; G.edges.forEach(function (e) { var x = nodeOf[e[0]], y = nodeOf[e[1]]; if (!x || !y) return; if (x.kind === 'outcome' && y.kind !== 'outcome' && !home[y.id]) home[y.id] = x.id; });
+    NODES.forEach(function (n) { if (n.kind === 'outcome' || !home[n.id]) return; var o = nodeOf[home[n.id]], d = [LAY[o.id][0] - o.x * SX, LAY[o.id][1] - o.y]; LAY[n.id] = [LAY[n.id][0] + d[0], LAY[n.id][1] + d[1]]; });
+  })();
+  var PART_AT = {}; NODES.forEach(function (n) { if (n.children) n.children.forEach(function (c) { PART_AT[c[0]] = [LAY[n.id][0] + c[1], LAY[n.id][1] + c[2]]; parentOf[c[0]] = n.id; }); });
+  function posOf(n) { return n.child ? PART_AT[n.id] : LAY[n.id]; }
+  G.nodes.forEach(function (n) {
+    var p = posOf(n); if (!p) return;
+    var isI = n.kind !== 'outcome', g = el('button', 'tag node ' + (isI ? 'is-ind' : 'is-out') + (n.child ? ' is-part' : '')), d = glowDot(n.domain, n.kind === 'composite');
+    g.type = 'button'; g.dataset.id = n.id; g.appendChild(d); g.appendChild(el('span', '', cut(nameOf(n)))); g.dataset.full = cut(nameOf(n)); g.dataset.short = shortName(nameOf(n)); g.style.left = p[0] + 'px'; g.style.top = p[1] + 'px';
+    g.addEventListener('click', function () { if (lastDrag) return; select(n.id); }); world.appendChild(g); els[n.id] = g;
+  });
+  function inScope(n, withSub) { return n.domain === scope.domain && (!scope.topic || n.topic === scope.topic) && (!withSub || !scope.sub || n.sub === scope.sub); }
+  function paintStyles() {
+    G.nodes.forEach(function (n) { var g = els[n.id]; if (!g) return; var far = n.domain !== scope.domain; g.classList.toggle('is-far', far && n.kind === 'outcome'); });
+  }
+  /* edges: curves between node boxes, in world coordinates; they are drawn once (they scale with the world) */
+  var esz = {}, edgesOf = {};
+  function edgeD(a, b) {   /* a curve between the two node boxes, from their current places */
+    var sx, sy, ex, ey, d;
+    var pa = posOf(a), pb = posOf(b), A = { cx: pa[0], t: pa[1] - esz[a.id][1] / 2, b: pa[1] + esz[a.id][1] / 2, l: pa[0] - esz[a.id][0] / 2, r: pa[0] + esz[a.id][0] / 2, w: esz[a.id][0], h: esz[a.id][1] }, B = { cx: pb[0], t: pb[1] - esz[b.id][1] / 2, b: pb[1] + esz[b.id][1] / 2, l: pb[0] - esz[b.id][0] / 2, r: pb[0] + esz[b.id][0] / 2, w: esz[b.id][0], h: esz[b.id][1] };
+      if (Math.abs(A.cx - B.cx) > (A.w + B.w) / 2 * 0.7) { var right = B.cx > A.cx; sx = right ? A.r : A.l; ex = right ? B.l : B.r; sy = (A.t + A.b) / 2; ey = (B.t + B.b) / 2; var mx = (sx + ex) / 2; d = 'M' + sx + ' ' + sy + ' C' + mx + ' ' + sy + ' ' + mx + ' ' + ey + ' ' + ex + ' ' + ey; }
+      else { var down = B.t > A.t; sx = A.cx; ex = B.cx; sy = down ? A.b : A.t; ey = down ? B.t : B.b; var my = (sy + ey) / 2; d = 'M' + sx + ' ' + sy + ' C' + sx + ' ' + my + ' ' + ex + ' ' + my + ' ' + ex + ' ' + ey; }
+    return d;
+  }
+  function buildEdges() {
+    var size = esz; Object.keys(els).forEach(function (id) { var g = els[id], wasPart = g.classList.contains('is-part') && !g.classList.contains('is-open'); if (wasPart) g.classList.add('is-open'); size[id] = [g.offsetWidth || 120, g.offsetHeight || 30]; if (wasPart) g.classList.remove('is-open'); });
+    G.edges.forEach(function (ed) {
+      var a = nodeOf[ed[0]], b = nodeOf[ed[1]]; if (!a || !b || !els[a.id] || !els[b.id]) return;
+      var d = edgeD(a, b);
+      var t = ed[2], p = sv('path', { d: d, fill: 'none', stroke: '#868686', 'stroke-width': t === 'part' ? 1 : 1.2 }, edges);
+      if (t === 'indirect' || t === 'gap') p.setAttribute('stroke-dasharray', '5 4'); if (t === 'missing') p.setAttribute('stroke-dasharray', '1.5 3.5'); if (t === 'part') p.setAttribute('opacity', '.7');
+      if (t === 'direct' || t === 'indirect') p.setAttribute('marker-end', 'url(#arw)');
+      p.dataset.a = a.id; p.dataset.b = b.id; p.dataset.s = t; if (a.kind !== 'outcome' || b.kind !== 'outcome') p.classList.add('e-ind'); if (t === 'part') p.classList.add('e-part');
+      p.__a = a.id; p.__b = b.id; (edgesOf[a.id] = edgesOf[a.id] || []).push(p); (edgesOf[b.id] = edgesOf[b.id] || []).push(p); edgeEls.push(p);
+    });
+  }
+  /* names of the domains and the topics, on the map: they open the focus on that place */
+  function buildLabels() {
+    var dom = {}, top = {};
+    NODES.forEach(function (n) { if (n.kind !== 'outcome') return; var k = n.domain, t = n.domain + '|' + n.topic; (dom[k] = dom[k] || []).push(n); (top[t] = top[t] || []).push(n); });
+    function centre(list) { var x = 0, y = 0; list.forEach(function (n) { var p = posOf(n); x += p[0]; y += p[1]; }); return [x / list.length, y / list.length]; }
+    Object.keys(dom).forEach(function (k) { var c = centre(dom[k]), d = el('div', 'cl dom', DOM[k].n); d.style.left = c[0] + 'px'; d.style.top = c[1] + 'px'; d.addEventListener('click', function () { goScope({ domain: k, topic: null, sub: null }); }); world.appendChild(d); labelEls.push(d); });
+    Object.keys(top).forEach(function (t) { var parts = t.split('|'), c = centre(top[t]), d = el('div', 'cl tpc', parts[1]); var top0 = Math.min.apply(null, top[t].map(function (n) { return posOf(n)[1]; })); d.style.left = c[0] + 'px'; d.style.top = (top0 - 75) + 'px'; d.dataset.dom = parts[0]; d.dataset.topic = parts[1]; d.addEventListener('click', function () { goScope({ domain: parts[0], topic: parts[1], sub: null }); }); world.appendChild(d); labelEls.push(d); });
+  }
+  /* a component (or its connector) is shown with is-open; folding keeps it for 200ms with is-closing, so it eases out instead of vanishing */
+  function setOpen(e, on) {
+    clearTimeout(e.__ct);
+    if (on) { e.classList.remove('is-closing'); e.classList.add('is-open'); return; }
+    if (!e.classList.contains('is-open') || e.classList.contains('is-closing')) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { e.classList.remove('is-open'); return; }
+    e.classList.add('is-closing'); e.__ct = setTimeout(function () { e.classList.remove('is-open', 'is-closing'); }, 200);
+  }
+  function paint() {
+    var near = {}; if (sel) { near[sel] = 1; G.edges.forEach(function (e) { if (e[2] === 'part') return; if (e[0] === sel) near[e[1]] = 1; if (e[1] === sel) near[e[0]] = 1; }); }
+    var q = query;
+    var opn = expanded;   /* the composition layer is revealed by its own control, never by selecting the node (selecting only opens the card) */
+    NODES.forEach(function (n) { if (n.children) n.children.forEach(function (c) { var g = els[c[0]]; if (g) setOpen(g, !!opn[n.id]); }); });
+    G.nodes.forEach(function (n) {
+      var g = els[n.id]; if (!g) return; g.classList.toggle('is-sel', n.id === sel);
+      var fade = focusMode === 'domain' && n.domain === scope.domain && ((scope.topic && n.topic !== scope.topic) || (scope.sub && n.sub !== scope.sub));
+      g.classList.toggle('is-fade', !!fade && !sel);
+      g.classList.toggle('is-dim', (!!sel && !near[n.id] && n.id !== sel && !(n.child && opn[parentOf[n.id]])) || (!sel && !!q && nameOf(n).indexOf(q) < 0));
+    });
+    labelEls.forEach(function (l) { var f = focusMode === 'domain' && l.dataset.topic && scope.topic && (l.dataset.topic !== scope.topic || l.dataset.dom !== scope.domain); l.style.opacity = f ? .3 : 1; });
+    edgeEls.forEach(function (p) {
+      var a = p.dataset.a, b = p.dataset.b, on = sel ? (a === sel || b === sel || (p.dataset.s === 'part' && opn[a])) : true, farBoth = nodeOf[a].domain !== scope.domain && nodeOf[b].domain !== scope.domain;
+      setOpen(p, !!(p.dataset.s === 'part' && opn[a]));
+      p.setAttribute('stroke', on ? (sel ? '#000' : (farBoth ? '#CFCFCF' : '#868686')) : '#E0E0E0');
+      if (p.dataset.s === 'direct' || p.dataset.s === 'indirect') p.setAttribute('marker-end', on && sel ? 'url(#arwk)' : 'url(#arw)');
+    });
+    Object.keys(chips).forEach(function (id) { var c = chips[id]; c.setAttribute('aria-expanded', String(!!opn[id])); c.setAttribute('aria-label', opn[id] ? 'קיפול רכיבי המדד' : 'פריסת רכיבי המדד'); c.firstChild.firstChild.setAttribute('d', opn[id] ? MINUS : PLUS); c.style.setProperty('--dm', els[id].classList.contains('is-dim') ? .3 : 1); c.classList.toggle('is-sel', id === sel); });
+  }
+  /* ---------- the camera: focus, zoom, pan ---------- */
+  function swapLabels(lod) { Object.keys(els).forEach(function (id) { var g = els[id]; if (!g.classList.contains('is-out')) return; var t = lod === 'mid' ? g.dataset.short : g.dataset.full, sp = g.firstChild.nextSibling; if (sp && sp.textContent !== t) sp.textContent = t; }); }
+  var LOD = function (s) { return s < .11 ? 'far' : s < .75 ? 'mid' : 'near'; };
+  var glide = { raf: 0, trail: [] };   /* the pan's momentum: after a quick drag the map keeps gliding and slows down, as a physical sheet would */
+  function stopGlide() { cancelAnimationFrame(glide.raf); glide.raf = 0; }
+  function setView(s, tx, ty, animate) {
+    if (animate) stopGlide();   /* a camera move of its own (focus, zoom buttons) takes over from a glide */
+    view = { s: s, tx: tx, ty: ty };
+    world.style.transition = animate ? 'transform .75s cubic-bezier(.16, 1, .3, 1)' : 'none';
+    world.style.transform = 'translate(' + tx + 'px, ' + ty + 'px) scale(' + s + ')';
+    var lod = LOD(s); if (world.dataset.lod !== lod) { world.dataset.lod = lod; swapLabels(lod); } world.style.setProperty('--ls', String(Math.min(2.6, 1 / s))); world.style.setProperty('--lsl', String(Math.max(1, 1 / s))); world.style.setProperty('--lm', String(Math.min(4.8, .78 / s)));
+    hideTip(); clearTimeout(setView.t); setView.t = setTimeout(function () { placeCard(); }, animate ? 780 : 30);
+  }
+  /* the free part of the window: below the title bar, above the controls, with a margin at the sides */
+  function fitBox(x0, y0, x1, y1, maxS, animate) {
+    var W = vp.clientWidth, H = vp.clientHeight, ph = W <= 640, mx = ph ? 20 : 40, top = ph ? 184 : 96, bot = 84, aw = W - 2 * mx, ah = H - top - bot;
+    var s = Math.max(.06, Math.min(maxS || 1.2, aw / Math.max(1, x1 - x0), ah / Math.max(1, y1 - y0)));
+    setView(s, W / 2 - s * (x0 + x1) / 2, top + ah / 2 - s * (y0 + y1) / 2, animate);
+  }
+  /* the frame ignores the few nodes that sit far from the rest (they stay on the map; they are just out of the frame) */
+  function core(list) {
+    if (list.length < 8) return list;
+    var mx = list.map(function (n) { return posOf(n)[0]; }).sort(function (a, b) { return a - b; })[list.length >> 1], my = list.map(function (n) { return posOf(n)[1]; }).sort(function (a, b) { return a - b; })[list.length >> 1];
+    var byD = list.map(function (n) { var q = posOf(n); return [Math.hypot(q[0] - mx, q[1] - my), n]; }).sort(function (a, b) { return a[0] - b[0]; });
+    return byD.slice(0, Math.ceil(list.length * 0.88)).map(function (x) { return x[1]; });
+  }
+  function bboxOf(list) {
+    var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    list.forEach(function (n) { var p = posOf(n), g = els[n.id], w = (g ? g.offsetWidth : 140) / 2 + 20, h = (g ? g.offsetHeight : 30) / 2 + 20; x0 = Math.min(x0, p[0] - w); x1 = Math.max(x1, p[0] + w); y0 = Math.min(y0, p[1] - h); y1 = Math.max(y1, p[1] + h); });
+    return [x0, y0, x1, y1];
+  }
+  function focusScope(animate) { var list = NODES.filter(function (n) { return inScope(n, true) && (showInd || n.kind === 'outcome'); }); if (!list.length) return; var b = bboxOf(core(list)); fitBox(b[0], b[1], b[2], b[3], 1.2, animate); manual = false; }
+  function focusAll(animate) { var b = bboxOf(NODES); fitBox(b[0], b[1], b[2], b[3], 1.2, animate); manual = false; }
+  /* the view switch carries the domain, topic and sub-topic: the other view opens on the domain chosen here (the link is refreshed just before it is used) */
+  (function () { var a = document.querySelector('.seg a[href*="s3-figma"]'); if (!a) return; var base = a.getAttribute('href').split('?')[0]; function carry() { a.setAttribute('href', base + '?domain=' + scope.domain + (scope.topic ? '&topic=' + encodeURIComponent(scope.topic) : '') + (scope.sub ? '&sub=' + encodeURIComponent(scope.sub) : '')); } ['mouseenter', 'focus', 'pointerdown', 'touchstart', 'click'].forEach(function (ev) { a.addEventListener(ev, carry); }); carry(); })();
+  var fDom = document.getElementById('f-dom'), fAll = document.getElementById('f-all');
+  function markFocus() { fDom.classList.toggle('is-sel', !manual && focusMode === 'domain'); fAll.classList.toggle('is-sel', !manual && focusMode === 'all'); }   /* a camera shortcut: pressed only while the view still sits on that framing; any manual pan/zoom releases it */
+  function paintTint() { document.documentElement.style.setProperty('--dd', DOM[scope.domain].d); }   /* the canvas follows the scope's domain, like the breadcrumbs, whatever the camera shows */
+  function applyFocus(animate) { paintTint(); paintStyles(); paint(); if (focusMode === 'all') focusAll(animate); else focusScope(animate); markFocus(); }
+  /* a choice in the navigation (or a name on the map) moves the camera to that part; it removes nothing */
+  function goScope(sc) { scope = sc; focusMode = 'domain'; closeCard(); syncCrumbs(); applyFocus(true); }
+
+  /* what a node says about itself: from the prototype's catalog data (the same fields map.js reads) */
+  var P = '../../prototype-client/';
+  function hashOf(str) { var n = 0; for (var i = 0; i < str.length; i++) n = (n * 31 + str.charCodeAt(i)) % 9973; return n; }
+  function infoOf(k) {
+    var gn = nodeOf[k], ind = gn.kind !== 'outcome', name = nameOf(gn), h0 = hashOf(name), uses = 3 + h0 % 14, st = gn.st;
+    var cat = [G.domains[gn.domain], gn.topic, gn.sub].filter(Boolean);
+    var stats = ind ? (gn.kind === 'composite' && gn.children ? [[gn.children.length, 'תתי-מדדים']] : []).concat([[st.direct + st.indirect, 'תוצאות מקושרות'], [uses, 'שימושים מתועדים']])
+                    : [[st.infl, 'תוצאות משפיעות'], [st.infd, 'תוצאות מושפעות'], [st.inds, 'מדדים מקושרים'], [uses, 'שימושים מתועדים']];
+    var idq = '?id=' + encodeURIComponent(gn.id);
+    return { name: name, type: gn.kind === 'composite' ? 'מדד מורכב' : ind ? 'מדד' : 'תוצאה', topic: gn.domain !== scope.domain ? DOM[gn.domain].n : gn.topic, cat: cat, ind: ind, desc: gn.desc || '', stats: stats,
+      href: '../node-figma/index.html' + idq, relHref: '../drill-figma/index.html' + idq + '&dom=' + scope.domain + (scope.topic ? '&topic=' + encodeURIComponent(scope.topic) : '') + (scope.sub ? '&sub=' + encodeURIComponent(scope.sub) : '') + '&src=map' };   /* the exploration's source is the workspace it started from (the chosen domain), not the node's own domain */
+  }
+  /* hover or keyboard focus: the small dark tooltip */
+  var tip = document.getElementById('ntip');
+  function showTip(g) {
+    if (prev.classList.contains('is-on')) return;
+    var d = infoOf(g.dataset.id); tip.textContent = ''; tip.appendChild(el('strong', '', d.name)); tip.appendChild(el('span', '', d.type + (d.topic ? ' · ' + d.topic : '')));
+    tip.classList.add('is-on');
+    var r = g.getBoundingClientRect(), t = tip.getBoundingClientRect(), left = Math.min(Math.max(8, r.left + r.width / 2 - t.width / 2), innerWidth - t.width - 8);
+    tip.style.left = left + 'px'; tip.style.top = Math.max(8, r.top - t.height - 12) + 'px'; tip.style.setProperty('--ax', (r.left + r.width / 2 - left) + 'px');
+  }
+  function hideTip() { tip.classList.remove('is-on'); }
+  document.addEventListener('mouseover', function (e) { var g = e.target.closest && e.target.closest('.node'); if (g) showTip(g); });
+  document.addEventListener('mouseout', function (e) { if (e.target.closest && e.target.closest('.node')) hideTip(); });
+  document.addEventListener('focusin', function (e) { var g = e.target.closest && e.target.closest('.node'); if (g) showTip(g); });
+  document.addEventListener('focusout', hideTip);
+  /* click: the white card next to the node (on the side away from its connections when there is room), closed by Esc, a click outside or the same node again */
+  /* the rule for every card: to the LEFT of its node, as far as the window allows; only when it does not fit there, to its right. The height is centred on the node and kept between the bars. */
+  function placeCard() {
+    if (!sel) return;
+    var r = els[sel].getBoundingClientRect(), pw = prev.offsetWidth, ph = prev.offsetHeight, gap = 18, M = 8, left = r.left - gap - pw;
+    if (left < M) { left = r.right + gap; if (left + pw > innerWidth - M) left = Math.max(M, Math.min(innerWidth - pw - M, r.left + r.width / 2 - pw / 2)); }   /* no room on either side: centred on the node */
+    var minY = document.querySelector('.tbar').getBoundingClientRect().bottom + 10, foot = document.querySelector('.foot'), maxY = Math.max(minY, (foot ? foot.getBoundingClientRect().top : innerHeight) - ph - 10), y = r.top + r.height / 2 - ph / 2;
+    prev.style.left = left + 'px'; prev.style.top = Math.max(minY, Math.min(maxY, y)) + 'px';
+  }
+  function closeCard() { sel = null; prev.classList.remove('is-on'); paint(); }
+  function select(k) {
+    if (sel === k) { closeCard(); return; }
+    sel = k; hideTip(); paint();
+    var d = infoOf(k); prev.textContent = '';
+    var head = el('div', 'npanel__head'); head.appendChild(el('h2', '', d.name)); head.appendChild(el('span', 'chip2', d.type)); prev.appendChild(head);
+    prev.appendChild(el('p', 'desc', d.desc)); if (d.cat.length) prev.appendChild(el('p', 'cat', d.cat.join(' · ')));
+    prev.appendChild(el('hr'));
+    var dl = el('dl'); dl.style.setProperty('--cols', d.stats.length); d.stats.forEach(function (x) { var w = el('div'); w.appendChild(el('dt', '', x[1])); w.appendChild(el('dd', '', String(x[0]))); dl.appendChild(w); }); prev.appendChild(dl);
+    prev.appendChild(el('hr'));
+    var acts = el('div', 'nacts'), a1 = el('a', 'nbtn'), a2 = el('a', 'nbtn is-primary');
+    a1.href = d.relHref; a1.appendChild(ico('M6 7a2 2 0 100 .01|M18 5a2 2 0 100 .01|M17 18a2 2 0 100 .01|M7.8 8l8.4-2M17.4 7.2l-.4 9M7.5 8.6l8.2 8')); a1.appendChild(el('span', '', 'מפת קשרים'));
+    a2.href = d.href; a2.appendChild(el('span', '', d.ind ? 'פתיחת המדד' : 'פתיחת התוצאה')); a2.appendChild(ico('M12 3a9 9 0 100 18 9 9 0 000-18z|M14 8l-4 4 4 4'));
+    acts.appendChild(a1); acts.appendChild(a2); prev.appendChild(acts);
+    prev.classList.add('is-on'); placeCard();
+  }
+  document.addEventListener('click', function (e) { if (!sel) return; if (prev.contains(e.target) || (e.target.closest && e.target.closest('.node, .cx'))) return; closeCard(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sel) closeCard(); });
+  window.addEventListener('resize', placeCard);
+
+  /* ---------- breadcrumbs: ראשי > domain menu > topic menu > sub-topic chips (as in the prototype) ---------- */
+  var openMenu = null;
+  function closeMenu() { if (openMenu) { openMenu.menu.hidden = true; openMenu.btn.setAttribute('aria-expanded', 'false'); openMenu = null; } }
+  document.addEventListener('click', function (e) { if (openMenu && !openMenu.menu.contains(e.target)) closeMenu(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+  function menuBtn(items, selected, onChange, dotOf) {
+    var wrap = el('div', 'mw'), btn = el('button', 'mbtn'), label = el('span'), menu = el('div', 'menu'), dotEl = null, cur = selected, rows = [];
+    btn.type = 'button'; btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false'); menu.hidden = true; menu.setAttribute('role', 'listbox');
+    function dot(i) { return dotOf ? glowDot(dotOf(i)) : null; }
+    function paintBtn() { btn.textContent = ''; dotEl = dot(cur); if (dotEl) btn.appendChild(dotEl); label = el('span', '', items[cur]); btn.appendChild(label); btn.appendChild(ico('M6 9l6 6 6-6')); rows.forEach(function (r, i) { r.classList.toggle('is-sel', i === cur); r.setAttribute('aria-selected', i === cur ? 'true' : 'false'); }); }
+    items.forEach(function (t, i) {
+      var r = el('button', 'mi'); r.type = 'button'; r.setAttribute('role', 'option'); r.appendChild(ico('M5 12l5 5 9-10', 'ck')); var d = dot(i); if (d) r.appendChild(d); r.appendChild(el('span', '', t));
+      r.addEventListener('click', function () { cur = i; paintBtn(); closeMenu(); btn.focus(); onChange(i, t); }); menu.appendChild(r); rows.push(r);
+    });
+    var st = { btn: btn, menu: menu };
+    btn.addEventListener('click', function (e) { e.stopPropagation(); var was = openMenu === st; closeMenu(); if (!was) { menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); openMenu = st; } });
+    paintBtn(); wrap.appendChild(btn); wrap.appendChild(menu); return wrap;
+  }
+  /* a topic / sub-topic that came with the view switch (?topic=…&sub=…): checked against the catalog, otherwise ignored */
+  (function () { var q = new URLSearchParams(location.search), t = q.get('topic'), s = q.get('sub'), tl = G && G.topics && G.topics[scope.domain]; if (!t || !tl) return; var ent = tl.filter(function (x) { return x.name === t; })[0]; if (!ent) return; scope.topic = t; if (s && (ent.subs || []).indexOf(s) > -1) scope.sub = s; })();
+  var crumbs = document.getElementById('crumbs'), chipsEl = document.getElementById('chips');
+  var domNames = ORDER.map(function (k) { return DOM[k].n; }), domIdx = ORDER.indexOf(scope.domain);
+  function topicsOf(key) { return ['הכל'].concat(G && G.topics && G.topics[key] ? G.topics[key].map(function (t) { return t.name; }) : []); }
+  function subsOf(key, ti) { return (G && G.topics && G.topics[key] && ti) ? (G.topics[key][ti - 1].subs || []) : []; }
+  function sepEl() { var s = ico('M6 1L2 7l4 6', 'sep'); s.setAttribute('viewBox', '0 0 8 14'); return s; }   /* the chevron is drawn in an 8x14 box, as on the search results page (in the 24 box it came out a tiny dot) */
+  var topicMenu;
+  function buildChips(key, ti, si) {
+    chipsEl.textContent = ''; var list = subsOf(key, ti); chipsEl.hidden = !list.length;
+    ['הכל'].concat(list).forEach(function (c, i) { var b = el('button', 'chp' + (i === (si || 0) ? ' is-sel' : ''), c); b.type = 'button'; b.addEventListener('click', function () { scope = { domain: key, topic: scope.topic, sub: i ? c : null }; focusMode = 'domain'; closeCard(); [].forEach.call(chipsEl.children, function (x) { x.classList.toggle('is-sel', x === b); }); applyFocus(true); }); chipsEl.appendChild(b); });
+  }
+  function buildTopic(key, selected) {
+    return menuBtn(topicsOf(key), selected, function (ti, t) { scope = { domain: key, topic: ti ? t : null, sub: null }; focusMode = 'domain'; closeCard(); buildChips(key, ti, 0); applyFocus(true); });
+  }
+  function buildCrumbs(ti, si) {
+    crumbs.textContent = ''; var key = ORDER[domIdx];
+    var home = el('a', 'crumb', 'ראשי'); home.href = '../figma-hero/index.html'; crumbs.appendChild(home); crumbs.appendChild(sepEl());
+    crumbs.appendChild(menuBtn(domNames, domIdx, function (di) { domIdx = di; goScope({ domain: ORDER[di], topic: null, sub: null }); }, function (i) { return ORDER[i]; }));
+    crumbs.appendChild(sepEl()); topicMenu = buildTopic(key, ti || 0); crumbs.appendChild(topicMenu); buildChips(key, ti || 0, si || 0);
+  }
+  function syncCrumbs() {   /* the breadcrumbs follow the scope, when it was changed from the map */
+    domIdx = ORDER.indexOf(scope.domain); var ti = scope.topic ? topicsOf(scope.domain).indexOf(scope.topic) : 0, si = scope.sub ? subsOf(scope.domain, ti).indexOf(scope.sub) + 1 : 0; buildCrumbs(Math.max(0, ti), Math.max(0, si));
+  }
+  syncCrumbs();   /* the crumbs start on the scope (a topic / sub-topic may have come with the view switch) */
+
+  /* ---------- population filter: a button, a count, a clear button and a dialog of 8 dimensions (as in the prototype; it does not filter the sample data) ---------- */
+  var DIMS = [
+    ['גיל ושלב חיים', ['ילדים (0–5)', 'ילדים (6–12)', 'בני נוער (12–18)', 'צעירים (18–30)', 'מבוגרים (30–65)', 'אזרחים ותיקים (65+)']],
+    ['מבנה משפחה ומשק בית', ['משפחות חד-הוריות', 'משפחות מרובות ילדים', 'זוגות ללא ילדים', 'משקי בית של יחידים', 'משפחות מורחבות']],
+    ['מצב כלכלי', ['הכנסה נמוכה', 'הכנסה בינונית', 'הכנסה גבוהה', 'מקבלי קצבאות']],
+    ['תעסוקה', ['מועסקים', 'מובטלים', 'עצמאים', 'מחוץ לכוח העבודה']],
+    ['תפקוד ומוגבלות', ['אנשים עם מוגבלות', 'מוגבלות שכלית התפתחותית', 'מוגבלות פיזית', 'מוגבלות נפשית']],
+    ['קבוצות חברתיות/דמוגרפיות', ['חרדים', 'ערבים', 'עולים חדשים', 'יוצאי אתיופיה', 'נשים']],
+    ['גאוגרפיה וסביבת מגורים', ['אזור המרכז', 'פריפריה', 'ערים', 'יישובים כפריים']],
+    ['מצבי חיים וסיכון', ['ילדים בסיכון', 'נשים נפגעות אלימות', 'חסרי דיור', 'משפחות במשבר']]
+  ];
+  var POP_KEY = 'jdc-populations-v2', applied = {}, draft = {};
+  /* arriving from a Node page's locate button (?fresh=1): a fresh start, the population filter is cleared; the flag is dropped from the address so a refresh does not clear later choices */
+  try { var qf = new URLSearchParams(location.search); if (qf.get('fresh')) { sessionStorage.removeItem(POP_KEY); qf.delete('fresh'); history.replaceState(null, '', location.pathname + (qf.toString() ? '?' + qf.toString() : '') + location.hash); } } catch (e) { /* ignore */ }
+  try { var pv = JSON.parse(sessionStorage.getItem(POP_KEY)); if (pv && typeof pv === 'object') applied = pv; } catch (e) { applied = {}; }
+  function totals(s) { var d = 0, f = 0; Object.keys(s).forEach(function (k) { if (s[k] && s[k].length) { d++; f += s[k].length; } }); return { d: d, f: f }; }
+  var popBox = document.getElementById('pop'), dlg = document.getElementById('dlg'), scrim = document.getElementById('scrim');
+  var trig = el('button', 'filt'), cnt = el('span', 'cnt'), clr = el('button', 'xbtn'), openCombo = null;
+  trig.type = 'button'; trig.setAttribute('aria-haspopup', 'dialog'); trig.appendChild(ico('M3 7h12M19 7h2M3 17h2M9 17h12|M15 4v6|M9 14v6')); trig.appendChild(el('span', '', 'אוכלוסיות')); trig.appendChild(cnt);
+  clr.type = 'button'; clr.setAttribute('aria-label', 'ניקוי סינון אוכלוסיות'); clr.appendChild(ico('M6 6l12 12M18 6L6 18')); popBox.appendChild(trig); popBox.appendChild(clr);
+  function syncPop() { var t = totals(applied); cnt.textContent = t.f; cnt.hidden = !t.f; clr.hidden = !t.f; trig.classList.toggle('is-active', t.f > 0); }
+  /* a field's menu opens downwards and may extend beyond the dialog's box; only when the window has no room below it opens upwards instead */
+  function placeMenu(menu) {
+    menu.style.top = ''; menu.style.bottom = ''; menu.style.marginTop = ''; menu.style.marginBottom = '';
+    var r = menu.getBoundingClientRect(), f = menu.parentNode.getBoundingClientRect();
+    if (r.bottom > innerHeight - 12 && f.top - r.height - 4 > 12) { menu.style.top = 'auto'; menu.style.bottom = '100%'; menu.style.marginTop = '0'; menu.style.marginBottom = '4px'; }
+  }
+  function closeCombo() { if (openCombo) { openCombo.menu.hidden = true; openCombo.box.setAttribute('aria-expanded', 'false'); openCombo = null; } }
+  var okBtn, fields;
+  function buildDlg() {
+    dlg.textContent = '';
+    var head = el('div', 'dlg__head'), cb = el('button', 'xbtn'); head.appendChild(el('h2', '', 'בחירת אוכלוסיות')); cb.type = 'button'; cb.setAttribute('aria-label', 'סגירה'); cb.appendChild(ico('M6 6l12 12M18 6L6 18')); cb.addEventListener('click', closeDlg); head.appendChild(cb); dlg.appendChild(head);
+    var grid = el('div', 'dlg__grid'); fields = DIMS.map(function (d, di) {
+      var f = el('div', 'fld'), box = el('button', 'cbx'), vs = el('span', 'vs'), menu = el('div', 'cmenu'), inputs = [];
+      box.type = 'button'; box.setAttribute('aria-haspopup', 'listbox'); box.setAttribute('aria-expanded', 'false'); menu.hidden = true;
+      d[1].forEach(function (opt) { var lab = el('label'), inp = el('input'); inp.type = 'checkbox'; inp.value = opt; inp.addEventListener('change', function () { var cur = (draft[di] || []).filter(function (x) { return x !== opt; }); if (inp.checked) cur.push(opt); draft[di] = cur; paintF(); sumOk(); }); lab.appendChild(inp); lab.appendChild(el('span', '', opt)); menu.appendChild(lab); inputs.push(inp); });
+      function paintF() { vs.textContent = ''; var cur = draft[di] || []; if (!cur.length) vs.appendChild(el('span', 'ph', 'בחירת אפשרויות')); cur.forEach(function (o) { vs.appendChild(el('b', '', o)); }); inputs.forEach(function (i2) { i2.checked = cur.indexOf(i2.value) > -1; }); }
+      box.appendChild(vs); box.appendChild(ico('M6 9l6 6 6-6'));
+      box.addEventListener('click', function (e) { e.stopPropagation(); var was = openCombo && openCombo.menu === menu; closeCombo(); if (!was) { menu.hidden = false; box.setAttribute('aria-expanded', 'true'); openCombo = { box: box, menu: menu }; placeMenu(menu); } });
+      menu.addEventListener('click', function (e) { e.stopPropagation(); });
+      f.appendChild(el('span', '', d[0])); f.appendChild(box); f.appendChild(menu); grid.appendChild(f); return { paint: paintF, box: box };
+    });
+    dlg.appendChild(grid);
+    var foot = el('div', 'dlg__foot'), rs = el('button', 'lnk', 'ניקוי'); okBtn = el('button', 'ok'); okBtn.type = 'button'; rs.type = 'button';
+    rs.addEventListener('click', function () { draft = {}; fields.forEach(function (f) { f.paint(); }); sumOk(); });
+    okBtn.addEventListener('click', function () { applied = draft; try { sessionStorage.setItem(POP_KEY, JSON.stringify(applied)); } catch (e) { /* not remembered */ } syncPop(); closeDlg(); });
+    foot.appendChild(okBtn); foot.appendChild(rs); dlg.appendChild(foot);
+  }
+  function sumOk() { var t = totals(draft); okBtn.textContent = t.f ? 'אישור (' + t.f + ' מאפיינים ב-' + t.d + ' ממדים)' : 'אישור'; }
+  function openDlg() { closeMenu(); buildDlg(); draft = {}; Object.keys(applied).forEach(function (k) { draft[k] = (applied[k] || []).slice(); }); fields.forEach(function (f) { f.paint(); }); sumOk(); scrim.hidden = false; dlg.hidden = false; fields[0].box.focus(); }
+  function closeDlg() { closeCombo(); scrim.hidden = true; dlg.hidden = true; trig.focus(); }
+  trig.addEventListener('click', function (e) { e.stopPropagation(); openDlg(); });
+  scrim.addEventListener('click', closeDlg); dlg.addEventListener('click', closeCombo);
+  document.addEventListener('keydown', function (e) { if (e.key !== 'Escape' || dlg.hidden) return; if (openCombo) closeCombo(); else closeDlg(); });
+  clr.addEventListener('click', function () { applied = {}; try { sessionStorage.setItem(POP_KEY, JSON.stringify(applied)); } catch (e) { /* ignore */ } syncPop(); });
+  syncPop();
+
+  /* ---------- legend (all five groups of the prototype, collapsible) ---------- */
+  var lg = document.getElementById('legend');
+  function dotK(key, c2) { return glowDot(key, c2 === 'comp'); }
+  function tgS(c2, key) { var t = el('span', 'tg ' + c2); t.appendChild(dotK(key)); return t; }
+  function line(style, arrow) { var s = sv('svg', { viewBox: '0 0 34 10', class: 'ln', 'aria-hidden': 'true' }); var p = sv('path', { d: arrow ? 'M2 5H29' : 'M2 5H32', stroke: '#868686', 'stroke-width': style === 'part' ? 1 : 1.2, fill: 'none' }, s); if (style === 'dash') p.setAttribute('stroke-dasharray', '5 4'); if (style === 'dot') p.setAttribute('stroke-dasharray', '1.5 3.5'); if (style === 'part') p.setAttribute('opacity', '.7'); if (arrow) sv('path', { d: 'M27 1.5L32 5l-5 3.5', stroke: '#868686', 'stroke-width': 1.4, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, s); return s; }
+  function group(title, rows) { var g = el('div', 'lg'), ul = el('ul'); g.appendChild(el('h4', '', title)); rows.forEach(function (r) { var li = el('li'); li.appendChild(r[0]); li.appendChild(el('span', '', r[1])); ul.appendChild(li); }); g.appendChild(ul); lg.appendChild(g); }
+  group('צמתים', [[tgS('o', 'wellbeing'), 'תוצאה (עם מסגרת)'], [dotK('wellbeing'), 'מדד (ללא מסגרת)'], [dotK('wellbeing', 'comp'), 'מדד מורכב'], [tgS('f', 'econ'), 'תוצאה מחוץ לתחום הנוכחי']]);
+  group('תחומים', ORDER.map(function (k) { return [dotK(k), DOM[k].n]; }));
+  group('קשר בין תוצאות', [[line('solid', true), 'ישיר'], [line('dash', true), 'עקיף']]);
+  group('כיסוי תוצאה–מדד', [[line('solid'), 'קיים'], [line('dash'), 'קיים עם פער'], [line('dot'), 'חסר']]);
+  group('מדד מורכב', [[line('part'), 'הרכב (תתי-מדדים)']]);
+  var lgTog = document.getElementById('legend-tog'), lgBox = document.getElementById('legendpop'), LG_KEY = 'jdc-s2-legend-seen';
+  function setLg(open) { lgTog.setAttribute('aria-expanded', String(open)); lgBox.hidden = !open; }
+  lgTog.addEventListener('click', function (e) { e.stopPropagation(); setLg(lgTog.getAttribute('aria-expanded') !== 'true'); });
+  document.addEventListener('click', function (e) { if (!lgBox.hidden && !lgBox.contains(e.target)) setLg(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lgBox.hidden) { setLg(false); lgTog.focus(); } });
+  var seen = false; try { seen = sessionStorage.getItem(LG_KEY) === '1'; sessionStorage.setItem(LG_KEY, '1'); } catch (e) { /* ignore */ }
+  setLg(!seen);   /* open once, on the first visit of the session; after that it opens with one click */
+
+  /* ---------- map controls: full screen, layers (as in the prototype: a button), zoom, focus domain / all ---------- */
+  document.getElementById('b-full').addEventListener('click', function () { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); });
+  function zoomAt(f, cx, cy, animate) { var s2 = Math.max(.06, Math.min(1.8, view.s * f)), k = s2 / view.s; manual = true; markFocus(); setView(s2, cx - (cx - view.tx) * k, cy - (cy - view.ty) * k, animate); }
+  document.getElementById('b-in').addEventListener('click', function () { zoomAt(1.3, vp.clientWidth / 2, vp.clientHeight / 2, true); });
+  document.getElementById('b-out').addEventListener('click', function () { zoomAt(1 / 1.3, vp.clientWidth / 2, vp.clientHeight / 2, true); });
+  vp.addEventListener('wheel', function (e) { e.preventDefault(); stopGlide(); var r = vp.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY * 0.0016), e.clientX - r.left, e.clientY - r.top, false); }, { passive: false });
+  var pan = null, REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  vp.addEventListener('pointerdown', function (e) { if (e.button || (e.target.closest && (e.target.closest('.node') || e.target.closest('.cl') || e.target.closest('.cx')))) return; stopGlide(); glide.trail = []; pan = { x: e.clientX, y: e.clientY, tx: view.tx, ty: view.ty, moved: false }; vp.setPointerCapture(e.pointerId); });
+  vp.addEventListener('pointermove', function (e) { if (!pan) return; var dx = e.clientX - pan.x, dy = e.clientY - pan.y; if (!pan.moved && Math.abs(dx) + Math.abs(dy) < 4) return; pan.moved = true; vp.classList.add('is-pan'); manual = true; markFocus(); setView(view.s, pan.tx + dx, pan.ty + dy, false);
+    glide.trail.push({ t: performance.now(), x: e.clientX, y: e.clientY }); if (glide.trail.length > 8) glide.trail.shift(); });
+  function endPan() {
+    var was = pan; pan = null; vp.classList.remove('is-pan');
+    var tr = glide.trail; if (!was || !was.moved || REDUCED || tr.length < 2) return;
+    var now = performance.now(), last = tr[tr.length - 1]; if (now - last.t > 70) return;   /* the pointer rested before it was released: no glide */
+    var first = tr.filter(function (p) { return last.t - p.t <= 90; })[0] || tr[0], dt = Math.max(1, last.t - first.t);
+    var vx = (last.x - first.x) / dt, vy = (last.y - first.y) / dt, sp = Math.hypot(vx, vy);   /* px per ms */
+    if (sp < .12) return;
+    if (sp > 2.4) { vx *= 2.4 / sp; vy *= 2.4 / sp; }
+    var prevT = now;
+    (function frame(t) {
+      var d = Math.min(40, t - prevT); prevT = t;
+      setView(view.s, view.tx + vx * d, view.ty + vy * d, false);
+      var k = Math.exp(-d / 260); vx *= k; vy *= k;   /* friction: the speed halves about every 180ms */
+      if (Math.hypot(vx, vy) > .02) glide.raf = requestAnimationFrame(frame); else glide.raf = 0;
+    })(now);
+  }
+  vp.addEventListener('pointerup', endPan); vp.addEventListener('pointercancel', function () { pan = null; vp.classList.remove('is-pan'); });
+  /* focus: "תחום" moves the camera to the chosen domain (topic / sub-topic); "הכל" to the whole catalog. Nothing is hidden. */
+  fDom.addEventListener('click', function () { focusMode = 'domain'; applyFocus(true); }); fAll.addEventListener('click', function () { focusMode = 'all'; applyFocus(true); });
+  var bq = document.getElementById('bq');
+  bq.addEventListener('input', function () { query = bq.value.trim(); paint(); });
+  bq.addEventListener('keydown', function (e) { if (e.key !== 'Enter' || !query) return; var hit = NODES.filter(function (n) { return (showInd || n.kind === 'outcome') && nameOf(n).indexOf(query) > -1; })[0]; if (hit) { select(hit.id); var p = posOf(hit); fitBox(p[0] - 260, p[1] - 160, p[0] + 260, p[1] + 160, 1.1, true); } });
+  var sw = document.getElementById('sw-ind');
+  sw.addEventListener('click', function () { showInd = !showInd; sw.setAttribute('aria-checked', String(showInd)); clearTimeout(sw.__t);
+    if (!showInd) { world.classList.remove('is-ind-in'); world.classList.add('is-ind-out'); sw.__t = setTimeout(function () { world.classList.add('no-ind'); world.classList.remove('is-ind-out'); }, 220); }   /* fade out, then hide */
+    else { world.classList.remove('is-ind-out', 'no-ind'); world.classList.add('is-ind-in'); sw.__t = setTimeout(function () { world.classList.remove('is-ind-in'); }, 300); }   /* show, fading in */ if (!showInd && sel && isInd(sel)) select(sel); paint(); });
+  /* the header search: collapsed to an icon; click or focus opens it, leaving it empty closes it again */
+  (function () {
+    var form = document.querySelector('.find'), inp = form.querySelector('input'); form.classList.add('is-collapsed');
+    function open() { form.classList.remove('is-collapsed'); inp.focus(); }
+    function shut() { if (!inp.value.trim()) form.classList.add('is-collapsed'); }
+    form.addEventListener('click', function () { if (form.classList.contains('is-collapsed')) open(); });
+    form.setAttribute('role', 'search'); inp.addEventListener('blur', shut);
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Escape') { inp.value = ''; inp.blur(); } });
+  })();
+  var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (!manual) { if (focusMode === 'all') focusAll(false); else focusScope(false); } placeCard(); }, 120); });
+  /* the parts of a composite open around it when it is selected: they take the nearest free spots (below first), never on top of another node or the composite itself */
+  function placeParts() {
+    var GAP = 14, box = {};
+    Object.keys(els).forEach(function (id) { var g = els[id], part = g.classList.contains('is-part'), wasHid = part && !g.classList.contains('is-open'); if (wasHid) g.classList.add('is-open'); box[id] = [g.offsetWidth || 120, g.offsetHeight || 30]; if (wasHid) g.classList.remove('is-open'); });
+    var fixed = []; NODES.forEach(function (n) { if (n.child) return; var p = LAY[n.id]; fixed.push({ id: n.id, x: p[0], y: p[1], w: box[n.id][0], h: box[n.id][1] }); });
+    function hit(a, b, m) { return Math.abs(a.x - b.x) < (a.w + b.w) / 2 + m && Math.abs(a.y - b.y) < (a.h + b.h) / 2 + m; }
+    NODES.forEach(function (c) {
+      if (!c.children) return;
+      var cp = LAY[c.id], placed = [];
+      c.children.forEach(function (ch) {
+        var w = box[ch[0]][0], h = box[ch[0]][1], best = null, bestCost = 1e9;
+        for (var dy = -300; dy <= 300; dy += 24) for (var dx = -700; dx <= 700; dx += 40) {
+          var me = { x: cp[0] + dx, y: cp[1] + dy, w: w, h: h }, ok = true;
+          for (var i = 0; i < fixed.length && ok; i++) if (hit(me, fixed[i], GAP)) ok = false;
+          for (var j = 0; j < placed.length && ok; j++) if (hit(me, placed[j], GAP)) ok = false;
+          if (!ok) continue;
+          var cost = Math.hypot(dx / 1.6, dy) + (dy < 0 ? 70 : 0);
+          if (cost < bestCost) { bestCost = cost; best = me; }
+        }
+        if (!best) best = { x: cp[0] + ch[1], y: cp[1] + ch[2], w: w, h: h };
+        placed.push(best); PART_AT[ch[0]] = [best.x, best.y]; els[ch[0]].style.left = best.x + 'px'; els[ch[0]].style.top = best.y + 'px';
+      });
+    });
+  }
+  /* revealing the composition: a control of its own, next to the composite (and in its card); it does not open or close the card */
+  function toggleComp(id) {
+    expanded[id] = !expanded[id]; if (!expanded[id]) delete expanded[id];
+    paint();
+    if (expanded[id]) {   /* bring the revealed components into view when they fall outside the free area */
+      var c = nodeOf[id], list = [c].concat(c.children.map(function (x) { return nodeOf[x[0]]; })), b = bboxOf(list), vr = vp.getBoundingClientRect(), s = view.s;
+      var x0 = view.tx + b[0] * s, x1 = view.tx + b[2] * s, y0 = view.ty + b[1] * s, y1 = view.ty + b[3] * s, top = vr.width <= 640 ? 184 : 96;
+      if (x0 < 20 || x1 > vr.width - 20 || y0 < top || y1 > vr.height - 84) fitBox(b[0], b[1], b[2], b[3], s, true);
+    }
+  }
+  var PLUS = 'M12 5v14M5 12h14', MINUS = 'M5 12h14';
+  function buildExpanders() {   /* a plain "+" to the right of the composite's colour dot; it becomes "−" once the components are revealed */
+    NODES.forEach(function (c) {
+      if (c.kind !== 'composite' || !c.children) return;
+      var g = els[c.id], p = LAY[c.id], b = el('button', 'cx'); b.type = 'button'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-label', 'פריסת רכיבי המדד');
+      b.appendChild(ico(PLUS)); b.style.left = (p[0] + g.offsetWidth / 2 + 20) + 'px'; b.style.top = p[1] + 'px';
+      b.addEventListener('click', function (e) { e.stopPropagation(); toggleComp(c.id); });
+      var t = 0; function show() { clearTimeout(t); b.classList.add('is-hov'); } function hide() { clearTimeout(t); t = setTimeout(function () { b.classList.remove('is-hov'); }, 260); }
+      [g, b].forEach(function (x) { x.addEventListener('mouseenter', show); x.addEventListener('mouseleave', hide); }); g.addEventListener('focus', show); g.addEventListener('blur', hide);
+      world.appendChild(b); chips[c.id] = b;
+    });
+  }
+  /* ---------- the springy feel (as in the prototype's magnetic map) ----------
+     relations are springs (stiff inside a topic, looser between domains), every node has a "home" it drifts back to,
+     a hovered node holds still while its neighbours lean toward it, and a node can be dragged: its neighbours follow
+     elastically, and where it is dropped becomes its new home. The loop runs only while something is moving. */
+  var MAG = { topic: 0.03, domain: 0.02, cross: 0.01, home: 0.02, lean: 0.006, leanPx: 14, damp: 0.84, maxV: 90, hoverDelay: 140, dragPx: 5 };
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var alpha = 0, HOME = {}, VEL = {}, plinks = [], adj = {}, partOff = {}, pinned = null, hoverId = null, hoverT = 0, physOn = false, lastDrag = false;
+  function initPhysics() {
+    NODES.forEach(function (n) { HOME[n.id] = [LAY[n.id][0], LAY[n.id][1]]; VEL[n.id] = [0, 0]; adj[n.id] = []; if (n.children) n.children.forEach(function (c) { partOff[c[0]] = [PART_AT[c[0]][0] - LAY[n.id][0], PART_AT[c[0]][1] - LAY[n.id][1]]; }); });
+    G.edges.forEach(function (e) {
+      var a = nodeOf[e[0]], b = nodeOf[e[1]]; if (e[2] === 'part' || !a || !b || a.child || b.child || !HOME[a.id] || !HOME[b.id]) return;
+      var k = a.domain !== b.domain ? MAG.cross : (a.topic !== b.topic ? MAG.domain : MAG.topic);
+      plinks.push({ a: a.id, b: b.id, k: k, rest: Math.hypot(HOME[a.id][0] - HOME[b.id][0], HOME[a.id][1] - HOME[b.id][1]) }); adj[a.id].push(b.id); adj[b.id].push(a.id);
+    });
+    NODES.forEach(function (n) {
+      var g = els[n.id]; if (!g) return;
+      g.addEventListener('pointerdown', function (e) { startDrag(e, n.id, g); });
+      g.addEventListener('mouseenter', function () { clearTimeout(hoverT); hoverT = setTimeout(function () { setHoverNode(n.id); }, MAG.hoverDelay); });
+      g.addEventListener('mouseleave', function () { clearTimeout(hoverT); setHoverNode(null); });
+    });
+  }
+  function movePos(id, x, y) {
+    var p = LAY[id]; p[0] = x; p[1] = y; var g = els[id]; g.style.left = x + 'px'; g.style.top = y + 'px';
+    var n = nodeOf[id]; if (n.children) n.children.forEach(function (c) { var o = partOff[c[0]], q = PART_AT[c[0]]; q[0] = x + o[0]; q[1] = y + o[1]; els[c[0]].style.left = q[0] + 'px'; els[c[0]].style.top = q[1] + 'px'; });
+    var ch = chips[id]; if (ch) { ch.style.left = (x + g.offsetWidth / 2 + 20) + 'px'; ch.style.top = y + 'px'; }
+  }
+  function redrawEdges(ids) {
+    ids.forEach(function (id) { (edgesOf[id] || []).forEach(function (p) { p.setAttribute('d', edgeD(nodeOf[p.__a], nodeOf[p.__b])); }); var n = nodeOf[id]; if (n.children) n.children.forEach(function (c) { (edgesOf[c[0]] || []).forEach(function (p) { p.setAttribute('d', edgeD(nodeOf[p.__a], nodeOf[p.__b])); }); }); });
+  }
+  function setHoverNode(id) { if (hoverId === id || RM) return; hoverId = id; if (id && !pinned) kick(); }
+  function kick() { if (physOn) return; physOn = true; requestAnimationFrame(step); }
+  function step() {
+    var ids = NODES.map(function (n) { return n.id; }), acc = {}, moved = [], energy = 0, cap = MAG.leanPx / view.s;
+    ids.forEach(function (id) { acc[id] = [0, 0]; });
+    var heat = pinned ? 1 : alpha;   /* the relations pull hard while a node is held, then let go gradually: the neighbours return home, the dropped node stays */
+    plinks.forEach(function (l) {
+      var A = LAY[l.a], B = LAY[l.b], dx = B[0] - A[0], dy = B[1] - A[1], d = Math.hypot(dx, dy) || 1, f = l.k * heat * (d - l.rest) / d;
+      acc[l.a][0] += f * dx; acc[l.a][1] += f * dy; acc[l.b][0] -= f * dx; acc[l.b][1] -= f * dy;
+    });
+    ids.forEach(function (id) { var P = LAY[id], H = HOME[id]; acc[id][0] += (H[0] - P[0]) * MAG.home; acc[id][1] += (H[1] - P[1]) * MAG.home; });
+    if (hoverId && !pinned && LAY[hoverId]) adj[hoverId].forEach(function (m) {   /* the neighbours of a hovered node lean toward it, a few pixels at most */
+      var P = LAY[m], H = HOME[m]; if (Math.hypot(P[0] - H[0], P[1] - H[1]) > cap) return;
+      acc[m][0] += (LAY[hoverId][0] - P[0]) * MAG.lean; acc[m][1] += (LAY[hoverId][1] - P[1]) * MAG.lean;
+    });
+    ids.forEach(function (id) {
+      if (id === pinned || id === hoverId) { VEL[id][0] = VEL[id][1] = 0; return; }   /* the dragged and the hovered node hold still */
+      var v = VEL[id], P = LAY[id]; v[0] = (v[0] + acc[id][0]) * MAG.damp; v[1] = (v[1] + acc[id][1]) * MAG.damp;
+      var sp = Math.hypot(v[0], v[1]); if (sp > MAG.maxV) { v[0] *= MAG.maxV / sp; v[1] *= MAG.maxV / sp; }
+      if (sp > 0.02) { movePos(id, P[0] + v[0], P[1] + v[1]); moved.push(id); energy += sp; }
+    });
+    if (pinned) moved.push(pinned);
+    if (moved.length) { redrawEdges(moved); if (sel && (moved.indexOf(sel) > -1 || (nodeOf[sel] && nodeOf[sel].child && moved.indexOf(parentOf[sel]) > -1))) placeCard(); }
+    if (!pinned) { alpha *= 0.965; if (alpha < 0.01) alpha = 0; }
+    if (energy > 0.15 || pinned || alpha > 0) requestAnimationFrame(step); else physOn = false;
+  }
+  function startDrag(e, id, g) {
+    if (e.button || RM) return;
+    if (e.target.closest && e.target.closest('.gd')) return;   /* never from the colour dot, wherever it is (alone or inside a label) */
+    var lab = g.querySelector('span'); if (!lab || getComputedStyle(lab).display === 'none') return;   /* only a node's label can be dragged: a bare colour dot (far / mid zoom) cannot */
+    var st = { x: e.clientX, y: e.clientY, px: LAY[id][0], py: LAY[id][1], on: false, id: e.pointerId };
+    function mv(ev) {
+      var dx = ev.clientX - st.x, dy = ev.clientY - st.y;
+      if (!st.on) { if (Math.hypot(dx, dy) < MAG.dragPx) return; st.on = true; pinned = id; g.classList.add('is-drag'); vp.classList.add('is-nodedrag'); hideTip(); try { g.setPointerCapture(st.id); } catch (_) {} kick(); }
+      movePos(id, st.px + dx / view.s, st.py + dy / view.s); kick();
+    }
+    function up(ev) {
+      window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+      if (st.on) { HOME[id] = [LAY[id][0], LAY[id][1]]; alpha = 0.12; pinned = null; g.classList.remove('is-drag'); vp.classList.remove('is-nodedrag'); lastDrag = true; setTimeout(function () { lastDrag = false; }, 0); kick(); }
+    }
+    window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);   /* on the window: a quick drag leaves the node before the first move arrives */
+  }
+  /* arriving with ?node=<id> (from "הצגה במפת התחום" / "איתור במפה"): the map opens on that node, its data card shown, the camera framed around it */
+  function focusFromUrl() {
+    var id = new URLSearchParams(location.search).get('node'), n = id && nodeOf[id]; if (!n) return;
+    var pid = parentOf[id]; if (pid) { expanded[pid] = true; paint(); }   /* a component: its composition is unfolded so the node is there to be seen */
+    var p = posOf(n); if (!p) return;
+    manual = true; markFocus(); fitBox(p[0] - 260, p[1] - 160, p[0] + 260, p[1] + 160, 1.1, false); select(id);
+  }
+  function start() { paintTint(); world.dataset.lod = 'near'; placeParts(); buildExpanders(); paintStyles(); buildEdges(); initPhysics(); buildLabels(); markFocus(); paint(); focusScope(false); focusFromUrl(); }
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(start);
+})();
+</script>
+</body>
+</html>
